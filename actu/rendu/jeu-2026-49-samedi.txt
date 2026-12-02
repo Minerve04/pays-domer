@@ -1,0 +1,8 @@
+format: devinez
+nom: La collégiale Saint-Pierre
+commune: Aire-sur-la-Lys
+indice: Une grande église, hors de Saint-Omer.
+photo: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/0_Aire-sur-la-Lys_-_Coll%C3%A9giale_Saint-Pierre_%281%29.JPG/1920px-0_Aire-sur-la-Lys_-_Coll%C3%A9giale_Saint-Pierre_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+credit: Photo : Jean-Pol GRANDMONT / Wikimedia Commons (CC BY-SA 3.0)
+---
+jeu
