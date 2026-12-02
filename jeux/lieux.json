@@ -1,1 +1,102 @@
-@PLACEHOLDER@
+{
+ "_lisezmoi": "Jeu du week-end Pays d'Omer (scénario Make « Devinez où c'est »). Samedi 10 h : photo d'aujourd'hui sans le nom + indice. Dimanche 10 h : la réponse, avec une carte postale ancienne du même lieu si une image du domaine public correspond. mode : publier ou brouillon (brouillon = e-mail seulement). forcer : vide, samedi ou dimanche (tests). Les indices ne contiennent aucune date ni affirmation historique.",
+ "mode": "brouillon",
+ "forcer": "",
+ "consigne_photo": "Tu es le photo-éditeur de Pays d'Omer. Ci-dessus : le lieu, la commune et la réponse brute de Wikimedia Commons. Choisis au plus 3 photos RÉCENTES (en couleur, pas de carte postale, pas de gravure, pas de plan) qui montrent clairement et joliment CE lieu, dans la commune indiquée (Pas-de-Calais). Refuse les homonymes et les photos d'un autre lieu. Préfère les vues larges et lumineuses. Réponds UNIQUEMENT en JSON : {\"photos\": [{\"url\": \"thumburl exacte\", \"auteur\": \"auteur court sans HTML\", \"licence\": \"licence courte\"}]}",
+ "consigne_controle": "Regarde la photo jointe. Elle doit servir au jeu « Devinez où c'est » sur le lieu indiqué ci-dessus. ok = oui seulement si : 1) elle montre clairement ce lieu (tu le reconnais à ses caractéristiques) ; 2) elle est nette, lumineuse, agréable ; 3) aucun panneau, aucune inscription lisible ne donne la réponse ; 4) aucun visage reconnaissable au premier plan. Réponds UNIQUEMENT en JSON : {\"ok\": \"oui ou non\", \"description\": \"ce que montre la photo, une phrase\", \"raison\": \"pourquoi\"}",
+ "consigne_ancienne": "Tu es l'archiviste de Pays d'Omer. Ci-dessus : le lieu, la commune et la réponse brute de Wikimedia Commons. Choisis au plus 3 CARTES POSTALES ANCIENNES ou photographies anciennes qui montrent CE lieu précis (pas un autre monument de la ville). Elles doivent être dans le domaine public : la licence (LicenseShortName) doit indiquer Public domain, domaine public, PD ou CC0. Refuse tout le reste. Si rien ne convient, liste vide. Réponds UNIQUEMENT en JSON : {\"photos\": [{\"url\": \"thumburl exacte\", \"auteur\": \"auteur ou éditeur court sans HTML, ou Carte postale ancienne\", \"licence\": \"licence courte\"}]}",
+ "consigne_controle_ancienne": "Regarde l'image jointe. ok = oui seulement si : 1) c'est une carte postale ou une photographie ancienne (noir et blanc, sépia ou colorisée d'époque) ; 2) elle montre bien le lieu indiqué ci-dessus, reconnaissable ; 3) elle est lisible. Ne devine pas : dans le doute, non. Réponds UNIQUEMENT en JSON : {\"ok\": \"oui ou non\", \"description\": \"ce que montre l'image, une phrase\", \"raison\": \"pourquoi\"}",
+ "lieux": [
+  {
+   "nom": "Hôtel de ville de Saint-Omer",
+   "commune": "Saint-Omer",
+   "indice": "Les Audomarois le surnomment le « moulin à café ».",
+   "recherche": "Hôtel de ville Saint-Omer place Foch",
+   "recherche_ancienne": "Saint-Omer hôtel de ville carte postale"
+  },
+  {
+   "nom": "Ascenseur à bateaux des Fontinettes",
+   "commune": "Arques",
+   "indice": "On y faisait monter et descendre les péniches.",
+   "recherche": "Ascenseur à bateaux des Fontinettes",
+   "recherche_ancienne": "Fontinettes ascenseur carte postale"
+  },
+  {
+   "nom": "Cathédrale Notre-Dame de Saint-Omer",
+   "commune": "Saint-Omer",
+   "indice": "Un lieu de culte de Saint-Omer.",
+   "recherche": "Cathédrale Notre-Dame de Saint-Omer",
+   "recherche_ancienne": "Saint-Omer cathédrale carte postale"
+  },
+  {
+   "nom": "La Coupole",
+   "commune": "Helfaut",
+   "indice": "Un immense dôme de béton, devenu un centre d'histoire.",
+   "recherche": "La Coupole Helfaut",
+   "recherche_ancienne": ""
+  },
+  {
+   "nom": "Ruines de l'abbaye Saint-Bertin",
+   "commune": "Saint-Omer",
+   "indice": "Des ruines célèbres, à Saint-Omer.",
+   "recherche": "Abbaye Saint-Bertin Saint-Omer ruines",
+   "recherche_ancienne": "Saint-Omer Saint-Bertin carte postale"
+  },
+  {
+   "nom": "Le marais audomarois",
+   "commune": "Audomarois",
+   "indice": "On s'y déplace en bacôve.",
+   "recherche": "Marais audomarois",
+   "recherche_ancienne": "Saint-Omer faubourg marais carte postale"
+  },
+  {
+   "nom": "Le Bailliage d'Aire-sur-la-Lys",
+   "commune": "Aire-sur-la-Lys",
+   "indice": "Un bâtiment à arcades, sur une Grand-Place.",
+   "recherche": "Bailliage Aire-sur-la-Lys",
+   "recherche_ancienne": "Aire-sur-la-Lys bailliage carte postale"
+  },
+  {
+   "nom": "Le jardin public de Saint-Omer",
+   "commune": "Saint-Omer",
+   "indice": "Un grand jardin de centre-ville.",
+   "recherche": "Jardin public Saint-Omer",
+   "recherche_ancienne": "Saint-Omer jardin public carte postale"
+  },
+  {
+   "nom": "Le blockhaus d'Éperlecques",
+   "commune": "Éperlecques",
+   "indice": "Un immense bunker caché dans la forêt.",
+   "recherche": "Blockhaus d'Éperlecques",
+   "recherche_ancienne": ""
+  },
+  {
+   "nom": "La chapelle des Jésuites",
+   "commune": "Saint-Omer",
+   "indice": "Une chapelle en briques, au cœur de Saint-Omer.",
+   "recherche": "Chapelle des Jésuites Saint-Omer",
+   "recherche_ancienne": "Saint-Omer chapelle Jésuites carte postale"
+  },
+  {
+   "nom": "La collégiale Saint-Pierre",
+   "commune": "Aire-sur-la-Lys",
+   "indice": "Une grande église, hors de Saint-Omer.",
+   "recherche": "Collégiale Saint-Pierre Aire-sur-la-Lys",
+   "recherche_ancienne": "Aire-sur-la-Lys collégiale Saint-Pierre carte postale"
+  },
+  {
+   "nom": "L'hôtel Sandelin",
+   "commune": "Saint-Omer",
+   "indice": "Un hôtel particulier devenu musée.",
+   "recherche": "Hôtel Sandelin Saint-Omer",
+   "recherche_ancienne": "Saint-Omer hôtel Sandelin carte postale"
+  },
+  {
+   "nom": "La gare de Saint-Omer",
+   "commune": "Saint-Omer",
+   "indice": "Des voyageurs y passent tous les jours.",
+   "recherche": "Gare de Saint-Omer",
+   "recherche_ancienne": "Saint-Omer gare carte postale"
+  }
+ ]
+}
