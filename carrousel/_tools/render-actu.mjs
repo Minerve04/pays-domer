@@ -89,6 +89,63 @@ function une(meta, post) {
 <div style="flex:1 1 auto;box-sizing:border-box;padding:52px 80px 52px;display:flex;flex-direction:column;justify-content:space-between"><div style="${SERIF}font-weight:300;font-size:34px;line-height:1.25;color:${C.ink}">${nb(meta.chapo || "")}</div>${footer("paysdomer.fr")}</div></div>`;
 }
 
+
+// ---- Formats « jeu & nostalgie » (scénario Make du week-end) ----
+// Champs : format: devinez | reponse ; nom ; commune ; indice ; photo (URL) ; credit ; ancienne (URL, facultatif) ; credit_ancienne ; video: oui
+const img = (u, extra = "") => `<div style="position:absolute;inset:0;background:#222 url('${esc(u)}') center/cover no-repeat;${extra}"></div>`;
+const bandeau = (t, txt) => `<div style="position:absolute;left:0;right:0;top:0;padding:56px 70px 44px;background:linear-gradient(${C.ink}F2,${C.ink}CC 70%,${C.ink}00);color:${C.paper}">${t}${txt}</div>`;
+function devinez(meta) {
+  return `<div id="corps" style="width:1080px;height:1350px;position:relative;overflow:hidden;${SANS}">${img(meta.photo)}
+${bandeau(head(THEMES.ink, "Le jeu du samedi"), `<h1 style="margin:34px 0 0;${SERIF}font-weight:500;font-size:104px;line-height:.95;letter-spacing:-.03em">Devinez <span style="font-weight:300;font-style:italic">où c'est</span>&nbsp;?</h1>`)}
+<div style="position:absolute;left:0;right:0;bottom:0;padding:120px 70px 46px;background:linear-gradient(${C.ink}00,${C.ink}D9 45%,${C.ink}F2);color:${C.paper}">
+<div style="font-size:22px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${C.ochre}">Indice</div>
+<div style="${SERIF}font-weight:300;font-size:44px;line-height:1.15;margin:10px 0 28px">${nb(meta.indice || "C'est dans l'Audomarois.")}</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${C.mist}"><div>Réponse demain · paysdomer.fr</div><div style="text-transform:none;letter-spacing:0;font-weight:400;font-size:15px">${esc(meta.credit || "")}</div></div></div></div>`;
+}
+function etiquette(txt, couleur) { return `<div style="position:absolute;left:40px;top:34px;padding:10px 18px;background:${couleur};color:${C.ink};font-size:20px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">${esc(txt)}</div>`; }
+function credit(txt) { return `<div style="position:absolute;right:16px;bottom:10px;font-size:14px;color:#fff;text-shadow:0 1px 3px #000">${esc(txt || "")}</div>`; }
+function reponse(meta, W = 1080, H = 1350) {
+  const haut = 300;
+  const titre = `<div id="corps" style="height:${haut}px;box-sizing:border-box;padding:50px 70px 0;background:${C.ink};color:${C.paper};position:relative;overflow:hidden">${head(THEMES.ink, "La réponse")}
+<div style="margin-top:26px;font-size:21px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${C.ochre}">${esc(meta.commune || "")}</div>
+<h1 class="f" style="margin:8px 0 0;${SERIF}font-weight:500;font-size:var(--fs);line-height:1;letter-spacing:-.02em">${nb(meta.nom || "")}</h1>${rings(THEMES.ink)}</div>`;
+  const reste = H - haut;
+  const corps = meta.ancienne
+    ? `<div style="position:relative;height:${reste / 2}px">${img(meta.ancienne)}${etiquette("Autrefois", C.ochre)}${credit(meta.credit_ancienne)}</div><div style="height:6px;background:${C.paper}"></div><div style="position:relative;height:${reste / 2 - 6}px">${img(meta.photo)}${etiquette("Aujourd'hui", C.tealLight)}${credit(meta.credit)}</div>`
+    : `<div style="position:relative;height:${reste}px">${img(meta.photo)}${credit(meta.credit)}</div>`;
+  return `<div style="width:${W}px;height:${H}px;overflow:hidden;background:${C.paper};${SANS}">${titre}${corps}</div>`;
+}
+// Vidéo verticale 1080x1920 (Reel) : carton titre, autrefois, aujourd'hui, carton de fin.
+async function video(page, meta, out) {
+  const { execFileSync } = await import("node:child_process");
+  const dir = out.replace(/\.mp4$/, "-frames");
+  fs.mkdirSync(dir, { recursive: true });
+  await page.setViewportSize({ width: 1080, height: 1920 });
+  const carton = (h1, sous) => `<div style="width:1080px;height:1920px;box-sizing:border-box;padding:0 90px;display:flex;flex-direction:column;justify-content:center;gap:40px;background:${C.ink};color:${C.paper};${SANS}position:relative;overflow:hidden">${rings(THEMES.ink)}<div style="font-size:26px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:${C.ochre}">${esc(sous)}</div><h1 style="margin:0;${SERIF}font-weight:500;font-size:110px;line-height:1;letter-spacing:-.03em">${h1}</h1><div style="font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${C.mist}">Pays d'Omer · La lettre de l'Audomarois</div></div>`;
+  const plein = (u, lab, cr, col) => `<div style="width:1080px;height:1920px;position:relative;overflow:hidden">${img(u)}<div style="position:absolute;left:60px;top:120px;padding:14px 26px;background:${col};color:${C.ink};font:700 34px 'Public Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase">${esc(lab)}</div><div style="position:absolute;right:24px;bottom:24px;font:400 20px 'Public Sans',sans-serif;color:#fff;text-shadow:0 1px 3px #000">${esc(cr || "")}</div></div>`;
+  const vues = [carton(nb(meta.nom || ""), meta.commune || "Audomarois")];
+  if (meta.ancienne) vues.push(plein(meta.ancienne, "Autrefois", meta.credit_ancienne, C.ochre));
+  vues.push(plein(meta.photo, "Aujourd'hui", meta.credit, C.tealLight));
+  vues.push(carton(`Vous <span style="font-weight:300;font-style:italic">reconnaissez</span>&nbsp;?`, "Suivez Pays d'Omer"));
+  const pngs = [];
+  for (let k = 0; k < vues.length; k++) {
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${fontCss} html,body{margin:0}</style></head><body>${vues[k]}</body></html>`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const f = `${dir}/v${k}.png`; await page.screenshot({ path: f, clip: { x: 0, y: 0, width: 1080, height: 1920 } }); pngs.push(f);
+  }
+  const d = 3.5, x = 0.8, fps = 30, args = ["-y"];
+  pngs.forEach((f) => args.push("-i", f));
+  let filt = pngs.map((_, k) => `[${k}:v]scale=1188:2112,zoompan=z='min(1+0.0009*on,1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${Math.round(d * fps)}:s=1080x1920:fps=${fps},setsar=1,format=yuv420p[s${k}]`).join(";");
+  let prev = "s0";
+  for (let k = 1; k < pngs.length; k++) { filt += `;[${prev}][s${k}]xfade=transition=fade:duration=${x}:offset=${(k * (d - x)).toFixed(2)}[x${k}]`; prev = `x${k}`; }
+  args.push("-filter_complex", filt, "-map", `[${prev}]`, "-r", String(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out);
+  execFileSync("ffmpeg", args, { stdio: "inherit" });
+  fs.rmSync(dir, { recursive: true, force: true });
+  try { execFileSync("git", ["add", out]); } catch (e) { console.log("git add", e.message); }
+  await page.setViewportSize({ width: 1080, height: 1350 });
+  console.log("ok", out);
+}
+
 const files = process.argv.slice(2).filter((f) => f.endsWith(".txt"));
 if (!files.length) { console.log("Aucun fichier .txt"); process.exit(0); }
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -96,11 +153,11 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 for (const f of files) {
   const { meta, post } = parse(fs.readFileSync(f, "utf8"));
   const matin = meta.creneau === "matin" || meta.categorie === "essentiel";
-  const body = matin ? essentiel(meta, post) : une(meta, post);
-  await page.setContent(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${fontCss} html,body{margin:0;padding:0;background:#fff}</style></head><body>${body}</body></html>`, { waitUntil: "load" });
+  const body = meta.format === "devinez" ? devinez(meta) : meta.format === "reponse" ? reponse(meta) : matin ? essentiel(meta, post) : une(meta, post);
+  await page.setContent(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${fontCss} html,body{margin:0;padding:0;background:#fff}</style></head><body>${body}</body></html>`, { waitUntil: meta.format ? "networkidle" : "load" });
   await page.evaluate(() => document.fonts.ready);
   // Taille de texte la plus grande qui tient dans le cadre.
-  const tailles = matin ? [38, 36, 34, 32, 30, 28, 26, 24] : [120, 108, 98, 90, 82, 74, 66, 58];
+  const tailles = meta.format === "reponse" ? [84, 74, 64, 56, 48, 42] : matin ? [38, 36, 34, 32, 30, 28, 26, 24] : [120, 108, 98, 90, 82, 74, 66, 58];
   for (const fs_ of tailles) {
     const deborde = await page.evaluate((v) => {
       document.querySelectorAll(".f").forEach((e) => e.style.setProperty("--fs", v + "px"));
@@ -113,5 +170,6 @@ for (const f of files) {
   const out = f.replace(/\.txt$/, ".jpg");
   await page.screenshot({ path: out, type: "jpeg", quality: 88, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
   console.log("ok", out);
+  if (meta.video === "oui") { try { await video(page, meta, f.replace(/\.txt$/, ".mp4")); } catch (e) { console.log("vidéo impossible :", e.message); } }
 }
 await browser.close();
