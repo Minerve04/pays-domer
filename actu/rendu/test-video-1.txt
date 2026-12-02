@@ -1,0 +1,8 @@
+format: reponse
+nom: La collégiale Saint-Pierre
+commune: Aire-sur-la-Lys
+photo: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/0_Aire-sur-la-Lys_-_Coll%C3%A9giale_Saint-Pierre_%281%29.JPG/1920px-0_Aire-sur-la-Lys_-_Coll%C3%A9giale_Saint-Pierre_%281%29.JPG
+credit: Jean-Pol GRANDMONT / Wikimedia Commons (CC BY-SA 3.0)
+video: oui
+---
+test
