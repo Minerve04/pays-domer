@@ -115,6 +115,15 @@ function reponse(meta, W = 1080, H = 1350) {
     : `<div style="position:relative;height:${reste}px">${img(meta.photo)}${credit(meta.credit)}</div>`;
   return `<div style="width:${W}px;height:${H}px;overflow:hidden;background:${C.paper};${SANS}">${titre}${corps}</div>`;
 }
+// Visages d'Omer : portrait (photo envoyée par la personne) + bandeau nom, activité, commune.
+function portrait(meta) {
+  return `<div id="corps" style="width:1080px;height:1350px;position:relative;overflow:hidden;${SANS}">${img(meta.photo)}
+<div style="position:absolute;left:0;right:0;top:0;padding:50px 70px 90px;background:linear-gradient(${C.ink}D9,${C.ink}00)">${head(THEMES.ink, "Visages d'Omer")}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:140px 70px 50px;background:linear-gradient(${C.ink}00,${C.ink}E6 40%,${C.ink}F7);color:${C.paper}">
+<div style="font-size:22px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${C.ochre}">${esc(meta.commune || "")}</div>
+<h1 style="margin:10px 0 8px;${SERIF}font-weight:500;font-size:84px;line-height:1;letter-spacing:-.02em">${nb(meta.nom || "")}</h1>
+<div style="${SERIF}font-weight:300;font-style:italic;font-size:38px;line-height:1.2;color:${C.tealLight}">${nb(meta.activite || "")}</div></div></div>`;
+}
 // Vidéo verticale 1080x1920 (Reel) : carton titre, autrefois, aujourd'hui, carton de fin.
 async function video(page, meta, out) {
   const { execFileSync } = await import("node:child_process");
@@ -154,7 +163,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 for (const f of files) {
   const { meta, post } = parse(fs.readFileSync(f, "utf8"));
   const matin = meta.creneau === "matin" || meta.categorie === "essentiel";
-  const body = meta.format === "devinez" ? devinez(meta) : meta.format === "reponse" ? reponse(meta) : matin ? essentiel(meta, post) : une(meta, post);
+  const body = meta.format === "devinez" ? devinez(meta) : meta.format === "reponse" ? reponse(meta) : meta.format === "portrait" ? portrait(meta) : matin ? essentiel(meta, post) : une(meta, post);
   await page.setContent(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${fontCss} html,body{margin:0;padding:0;background:#fff}</style></head><body>${body}</body></html>`, { waitUntil: meta.format ? "networkidle" : "load" });
   await page.evaluate(() => document.fonts.ready);
   // Taille de texte la plus grande qui tient dans le cadre.
