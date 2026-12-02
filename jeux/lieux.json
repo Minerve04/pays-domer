@@ -12,21 +12,21 @@
    "commune": "Saint-Omer",
    "indice": "Les Audomarois le surnomment le « moulin à café ».",
    "recherche": "Hôtel de ville Saint-Omer place Foch",
-   "recherche_ancienne": "Saint-Omer hôtel de ville carte postale"
+   "recherche_ancienne": "Saint-Omer hôtel de ville"
   },
   {
    "nom": "Ascenseur à bateaux des Fontinettes",
    "commune": "Arques",
    "indice": "On y faisait monter et descendre les péniches.",
    "recherche": "Ascenseur à bateaux des Fontinettes",
-   "recherche_ancienne": "Fontinettes ascenseur carte postale"
+   "recherche_ancienne": "Fontinettes ascenseur"
   },
   {
    "nom": "Cathédrale Notre-Dame de Saint-Omer",
    "commune": "Saint-Omer",
    "indice": "Un lieu de culte de Saint-Omer.",
    "recherche": "Cathédrale Notre-Dame de Saint-Omer",
-   "recherche_ancienne": "Saint-Omer cathédrale carte postale"
+   "recherche_ancienne": "Saint-Omer cathédrale"
   },
   {
    "nom": "La Coupole",
@@ -40,28 +40,28 @@
    "commune": "Saint-Omer",
    "indice": "Des ruines célèbres, à Saint-Omer.",
    "recherche": "Abbaye Saint-Bertin Saint-Omer ruines",
-   "recherche_ancienne": "Saint-Omer Saint-Bertin carte postale"
+   "recherche_ancienne": "Saint-Omer Saint-Bertin"
   },
   {
    "nom": "Le marais audomarois",
    "commune": "Audomarois",
    "indice": "On s'y déplace en bacôve.",
    "recherche": "Marais audomarois",
-   "recherche_ancienne": "Saint-Omer faubourg marais carte postale"
+   "recherche_ancienne": "Saint-Omer marais bacôve"
   },
   {
    "nom": "Le Bailliage d'Aire-sur-la-Lys",
    "commune": "Aire-sur-la-Lys",
    "indice": "Un bâtiment à arcades, sur une Grand-Place.",
    "recherche": "Bailliage Aire-sur-la-Lys",
-   "recherche_ancienne": "Aire-sur-la-Lys bailliage carte postale"
+   "recherche_ancienne": "Aire-sur-la-Lys bailliage"
   },
   {
    "nom": "Le jardin public de Saint-Omer",
    "commune": "Saint-Omer",
    "indice": "Un grand jardin de centre-ville.",
    "recherche": "Jardin public Saint-Omer",
-   "recherche_ancienne": "Saint-Omer jardin public carte postale"
+   "recherche_ancienne": "Saint-Omer jardin public"
   },
   {
    "nom": "Le blockhaus d'Éperlecques",
@@ -75,28 +75,28 @@
    "commune": "Saint-Omer",
    "indice": "Une chapelle en briques, au cœur de Saint-Omer.",
    "recherche": "Chapelle des Jésuites Saint-Omer",
-   "recherche_ancienne": "Saint-Omer chapelle Jésuites carte postale"
+   "recherche_ancienne": "Saint-Omer chapelle Jésuites"
   },
   {
    "nom": "La collégiale Saint-Pierre",
    "commune": "Aire-sur-la-Lys",
    "indice": "Une grande église, hors de Saint-Omer.",
    "recherche": "Collégiale Saint-Pierre Aire-sur-la-Lys",
-   "recherche_ancienne": "Aire-sur-la-Lys collégiale Saint-Pierre carte postale"
+   "recherche_ancienne": "Aire-sur-la-Lys collégiale Saint-Pierre"
   },
   {
    "nom": "L'hôtel Sandelin",
    "commune": "Saint-Omer",
    "indice": "Un hôtel particulier devenu musée.",
    "recherche": "Hôtel Sandelin Saint-Omer",
-   "recherche_ancienne": "Saint-Omer hôtel Sandelin carte postale"
+   "recherche_ancienne": "Saint-Omer hôtel Sandelin"
   },
   {
    "nom": "La gare de Saint-Omer",
    "commune": "Saint-Omer",
    "indice": "Des voyageurs y passent tous les jours.",
    "recherche": "Gare de Saint-Omer",
-   "recherche_ancienne": "Saint-Omer gare carte postale"
+   "recherche_ancienne": "Saint-Omer gare"
   }
  ]
 }
