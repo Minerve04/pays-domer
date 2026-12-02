@@ -1,1 +1,133 @@
-@PLACEHOLDER@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visages d'Omer — Racontez-nous votre métier | Pays d'Omer</title>
+<meta name="description" content="Commerçant, artisan, bénévole, agriculteur : Pays d'Omer vous consacre un portrait sur Facebook, Instagram et LinkedIn. Cinq minutes suffisent.">
+<meta property="og:title" content="Visages d'Omer — votre portrait sur Pays d'Omer">
+<meta property="og:description" content="Commerçant, artisan, bénévole : racontez-nous votre métier en 5 minutes, on publie votre portrait.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://paysdomer.fr/og-cover.png">
+<link rel="canonical" href="https://paysdomer.fr/visages.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#122E26">
+<style>
+  :root{--marine:#14263A;--blanc:#FBFBF9;--sarcelle:#2F6E78;--gris:#5D6B72;--filet:#E0E4E2}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--blanc);color:var(--marine);font-family:"Liberation Sans",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:32px 20px 64px}
+  header{text-align:center;padding-bottom:18px}
+  .logotype{font-family:"Liberation Serif",Georgia,serif;font-size:34px;font-weight:700}
+  .logotype a{color:inherit;text-decoration:none}
+  .filet-marque{width:64px;height:2px;background:var(--sarcelle);margin:10px auto 8px}
+  .signature{font-size:10.5px;letter-spacing:3px;color:var(--gris);text-transform:uppercase}
+  .filet-eau{margin:26px 0;height:2px;background:var(--marine)}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sarcelle);font-weight:700;text-align:center}
+  h1{font-family:"Liberation Serif",Georgia,serif;font-size:34px;line-height:1.2;text-align:center;margin:8px 0 14px}
+  .intro{color:var(--gris);font-size:16.5px;text-align:center;margin-bottom:28px}
+  form{display:flex;flex-direction:column;gap:16px}
+  label{font-size:13px;font-weight:700;letter-spacing:.5px}
+  label small{font-weight:400;color:var(--gris)}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1px solid var(--filet);padding:12px 13px;font-size:15px;font-family:inherit;color:var(--marine);background:#fff;outline:none;margin-top:6px}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--sarcelle)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .photo-zone{border:1px dashed var(--sarcelle);padding:18px;text-align:center;margin-top:6px;cursor:pointer;background:#fff}
+  .photo-zone img{max-width:100%;max-height:320px;display:none;margin:0 auto 8px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:400;letter-spacing:0}
+  .check input{margin-top:4px}
+  .hp{position:absolute;left:-9999px}
+  button{background:var(--marine);color:var(--blanc);border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:15px}
+  button:hover{background:var(--sarcelle)}
+  button:disabled{opacity:.5;cursor:wait}
+  .msg{display:none;padding:18px;border-top:2px solid var(--sarcelle);background:#fff;text-align:center;font-size:15px}
+  .rgpd{font-size:11.5px;color:var(--gris)}
+  footer{margin-top:44px;text-align:center;font-size:12px}
+  footer a{color:var(--gris);text-decoration:none;margin:0 8px}
+  @media(max-width:560px){.duo{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logotype"><a href="/">Pays d&rsquo;Omer</a></div>
+  <div class="filet-marque"></div>
+  <div class="signature">La lettre de l&rsquo;Audomarois</div>
+</header>
+<div class="filet-eau"></div>
+<div class="kicker">Visages d&rsquo;Omer</div>
+<h1>Racontez-nous votre métier, on fait votre portrait.</h1>
+<p class="intro">Commerçant, artisan, agriculteur, bénévole, soignant, enseignant&nbsp;: chaque semaine, Pays d&rsquo;Omer présente une personne qui fait vivre l&rsquo;Audomarois, sur Facebook, Instagram et LinkedIn. C&rsquo;est gratuit et cela prend cinq minutes.</p>
+
+<form id="f" novalidate>
+  <div class="duo">
+    <label>Prénom et nom<input type="text" name="nom" required maxlength="60"></label>
+    <label>Commune<input type="text" name="commune" required maxlength="40" placeholder="ex. Arques"></label>
+  </div>
+  <div class="duo">
+    <label>Votre activité<input type="text" name="activite" required maxlength="70" placeholder="ex. Boulangère"></label>
+    <label>Établissement <small>(facultatif)</small><input type="text" name="etablissement" maxlength="70" placeholder="ex. Au Bon Pain, rue de Calais"></label>
+  </div>
+  <label>Depuis quand faites-vous ce métier, et comment y êtes-vous arrivé&nbsp;?<textarea name="q1" required maxlength="500"></textarea></label>
+  <label>Qu&rsquo;est-ce que vous aimez le plus dans votre travail, ici&nbsp;?<textarea name="q2" required maxlength="500"></textarea></label>
+  <label>Votre adresse ou votre coin préféré dans l&rsquo;Audomarois&nbsp;? <small>(facultatif)</small><textarea name="q3" maxlength="300"></textarea></label>
+  <label>Une photo de vous, si possible au travail
+    <div class="photo-zone" id="zone"><img id="apercu" alt="Aperçu de la photo"><span id="zt">Touchez ici pour choisir une photo</span></div>
+    <input type="file" id="photo" accept="image/*" style="display:none">
+  </label>
+  <div class="duo">
+    <label>E-mail ou téléphone <small>(non publié)</small><input type="text" name="contact" required maxlength="80"></label>
+    <label>Votre page Facebook ou Instagram <small>(facultatif)</small><input type="text" name="reseau" maxlength="80" placeholder="pour vous identifier"></label>
+  </div>
+  <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off">
+  <label class="check"><input type="checkbox" name="consent" value="oui" required> J&rsquo;autorise Pays d&rsquo;Omer à publier ma photo et mes réponses (éventuellement raccourcies, sans rien y ajouter) sur ses pages Facebook, Instagram, LinkedIn et sur paysdomer.fr. Je confirme être la personne photographiée, ou avoir l&rsquo;accord des personnes visibles.</label>
+  <button type="submit" id="btn">Envoyer mon portrait</button>
+  <p class="rgpd">Vos réponses servent uniquement à publier votre portrait. Votre contact n&rsquo;est jamais publié. Vous pouvez demander le retrait de votre portrait à tout moment&nbsp;: contact@paysdomer.fr.</p>
+</form>
+<div class="msg" id="ok"><b>Merci&nbsp;!</b> Votre portrait est bien reçu. Il sera publié un mardi prochain&nbsp;: nous vous prévenons avant.</div>
+<div class="msg" id="err">L&rsquo;envoi n&rsquo;a pas abouti. Réessayez, ou écrivez-nous à contact@paysdomer.fr.</div>
+
+<footer><div class="filet-eau"></div><a href="/">Accueil</a><a href="/mentions-legales.html">Mentions légales</a></footer>
+</div>
+<script>
+var HOOK = "https://hook.eu1.make.com/muamohrkxqne1ny4fmtrsauuqhj8el0d";
+var b64 = "";
+var zone = document.getElementById("zone"), inp = document.getElementById("photo");
+zone.addEventListener("click", function(){ inp.click(); });
+inp.addEventListener("change", function(){
+  var f = inp.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var max = 1600, w = im.width, h = im.height, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      var url = c.toDataURL("image/jpeg", 0.85);
+      b64 = url.split(",")[1];
+      var a = document.getElementById("apercu"); a.src = url; a.style.display = "block";
+      document.getElementById("zt").textContent = "Changer de photo";
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+});
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, d = {action: "depot"};
+  ["nom","commune","activite","etablissement","q1","q2","q3","contact","reseau","site"].forEach(function(k){ d[k] = (f[k].value || "").trim(); });
+  d.consent = f.consent.checked ? "oui" : "non";
+  if (!d.nom || !d.commune || !d.activite || !d.q1 || !d.q2 || !d.contact) { alert("Merci de remplir les champs obligatoires."); return; }
+  if (!b64) { alert("Ajoutez une photo, c'est elle qui fait le portrait."); return; }
+  if (d.consent !== "oui") { alert("Cochez l'autorisation de publication."); return; }
+  d.photo_b64 = b64;
+  var btn = document.getElementById("btn"); btn.disabled = true; btn.textContent = "Envoi…";
+  fetch(HOOK, {method: "POST", mode: "no-cors", body: new URLSearchParams(d)})
+    .then(function(){ f.style.display = "none"; document.getElementById("ok").style.display = "block"; window.scrollTo(0, 0); })
+    .catch(function(){ document.getElementById("err").style.display = "block"; btn.disabled = false; btn.textContent = "Envoyer mon portrait"; });
+});
+</script>
+</body>
+</html>
