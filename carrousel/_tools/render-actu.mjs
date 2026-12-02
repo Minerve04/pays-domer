@@ -138,7 +138,8 @@ async function video(page, meta, out) {
   let filt = pngs.map((_, k) => `[${k}:v]scale=1188:2112,zoompan=z='min(1+0.0009*on,1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${Math.round(d * fps)}:s=1080x1920:fps=${fps},setsar=1,format=yuv420p[s${k}]`).join(";");
   let prev = "s0";
   for (let k = 1; k < pngs.length; k++) { filt += `;[${prev}][s${k}]xfade=transition=fade:duration=${x}:offset=${(k * (d - x)).toFixed(2)}[x${k}]`; prev = `x${k}`; }
-  args.push("-filter_complex", filt, "-map", `[${prev}]`, "-r", String(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out);
+  args.push("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo");
+  args.push("-filter_complex", filt, "-map", `[${prev}]`, "-map", `${pngs.length}:a`, "-shortest", "-r", String(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out);
   execFileSync("ffmpeg", args, { stdio: "inherit" });
   fs.rmSync(dir, { recursive: true, force: true });
   try { execFileSync("git", ["add", out]); } catch (e) { console.log("git add", e.message); }
