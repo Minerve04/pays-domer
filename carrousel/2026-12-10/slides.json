@@ -1,0 +1,91 @@
+{
+ "rubrique": "Saint-Omer en chiffres",
+ "slides": [
+  {
+   "type": "cover",
+   "numero": "7",
+   "serie": "Série · La bière",
+   "titre": "Saint-Omer",
+   "sousTitre": "en chiffres",
+   "teasers": [
+    {"n": "1866", "l": "fondation de la brasserie"},
+    {"n": "≈ 3 M", "l": "hectolitres par an à Saint-Omer"},
+    {"n": "4", "l": "brasseries artisanales"}
+   ]
+  },
+  {
+   "type": "kpi",
+   "fond": "papier",
+   "surtitre": "La Brasserie de Saint-Omer",
+   "chiffre": "1866",
+   "unite": "année de fondation",
+   "reperes": [
+    {"n": "≈ 50", "l": "salariés à la reprise par André Pecqueur, en 1986"},
+    {"n": "800", "l": "salariés dans le groupe en 2026"}
+   ],
+   "texte": "Quarante ans après sa reprise, elle est devenue le premier brasseur indépendant de France. **Cent soixante ans de brassage à Saint-Omer.**",
+   "source": "Sources : La Gazette Nord-Pas-de-Calais, 28 mai 2026 · LSA"
+  },
+  {
+   "type": "kpi",
+   "fond": "marine",
+   "surtitre": "La production à Saint-Omer",
+   "chiffre": "≈ 3 M",
+   "unite": "hectolitres par an",
+   "reperes": [
+    {"n": "0,22 m³", "l": "d'eau par hectolitre brassé en 2024"},
+    {"n": "800 000 m³", "l": "de prélèvement annuel autorisé dans la nappe de la craie"}
+   ],
+   "texte": "Soit 300 millions de litres par an, pour une seule usine. **La consommation d'eau reste sous le plafond de 0,35 m³ par hectolitre.**",
+   "source": "Source : DREAL Hauts-de-France, inspection du 5 novembre 2025 (Géorisques)",
+   "taille": 220
+  },
+  {
+   "type": "teal",
+   "surtitre": "Goudale, à Arques",
+   "chiffre": "2016",
+   "unite": "ouverture de l'usine",
+   "accroche": "Quelque 80 millions d'euros investis, 36 000 m² de bâtiments sur 13 hectares, dans la zone de la Porte multimodale de l'Aa.",
+   "reperes": [
+    {"n": "1,9 M", "l": "hectolitres brassés chaque année à Arques"},
+    {"n": "71", "l": "pays livrés par la brasserie en 2019"}
+   ],
+   "source": "Sources : Delta FM, 12 décembre 2017 · La Gazette, 26 mars 2019 · Office de tourisme"
+  },
+  {
+   "type": "stats",
+   "surtitre": "Saint-Omer et Goudale réunis",
+   "chiffre": "5,5 M",
+   "unite": "hectolitres\npar an",
+   "stats": [
+    {"n": "800", "l": "salariés sur trois entités"},
+    {"n": "≈ 90", "l": "recettes de bière"},
+    {"n": "≈ 750", "l": "références commercialisées"}
+   ],
+   "texte": "Le groupe crée trois ou quatre bières nouvelles par an. **Sur ses 250 camions, une centaine partent chaque jour vers le Royaume-Uni.**",
+   "source": "Source : La Gazette Nord-Pas-de-Calais, 28 mai 2026"
+  },
+  {
+   "type": "cards",
+   "surtitre": "Les brasseurs artisanaux",
+   "cartes": [
+    {"kicker": "Pays de Saint-Omer", "chiffre": "4", "unite": "brasseries artisanales", "n2": "230", "l2": "ans de sommeil à Clairmarais\navant la relance de 2020"},
+    {"kicker": "France", "chiffre": "2 500", "unite": "brasseries en 2025", "n2": "213", "l2": "ouvertures, 209 fermetures\nen 2025"}
+   ],
+   "texte": "Clairmarais, Helfaut et Escœuilles brassent à petite échelle. **Le Nord comptait 2 000 brasseries vers 1900, 16 en 1986.**",
+   "source": "Sources : Office de tourisme du Pays de Saint-Omer (sélection) · Brasseurs de France, bilan 2025 · Département du Nord"
+  },
+  {
+   "type": "sources",
+   "titre": "Chaque chiffre\na une source.",
+   "sources": [
+    {"n": "02", "t": "La Gazette Nord-Pas-de-Calais, « Brasserie de Saint-Omer : l'indépendance comme moteur de croissance », 28 mai 2026 · LSA, portrait d'André Pecqueur"},
+    {"n": "03", "t": "DREAL Hauts-de-France, rapport d'inspection ICPE de la Brasserie de Saint-Omer, 5 novembre 2025, publié sur georisques.gouv.fr"},
+    {"n": "04", "t": "Delta FM, 12 décembre 2017 · La Gazette, « La brasserie Goudale investit encore pour l'avenir », 26 mars 2019 · Office de tourisme du Pays de Saint-Omer"},
+    {"n": "05", "t": "La Gazette Nord-Pas-de-Calais, 28 mai 2026, encadré « En chiffres »"},
+    {"n": "06", "t": "Office de tourisme du Pays de Saint-Omer, « Les meilleures bières audomaroises » · Brasseurs de France, bilan économique 2025, 3 février 2026 · Département du Nord, « Les routes de la bière »"}
+   ],
+   "prochain": "L'Audomarois en chiffres : Noël dans l'Audomarois"
+  }
+ ]
+}
