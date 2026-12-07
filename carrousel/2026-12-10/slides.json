@@ -69,23 +69,23 @@
    "type": "cards",
    "surtitre": "Les brasseurs artisanaux",
    "cartes": [
-    {"kicker": "Pays de Saint-Omer", "chiffre": "4", "unite": "brasseries artisanales", "n2": "230", "l2": "ans de sommeil à Clairmarais\navant la relance de 2020"},
+    {"kicker": "Pays de Saint-Omer", "chiffre": "4", "unite": "brasseries artisanales", "n2": "230", "l2": "ans de sommeil\navant la relance de 2020"},
     {"kicker": "France", "chiffre": "2 500", "unite": "brasseries en 2025", "n2": "213", "l2": "ouvertures, 209 fermetures\nen 2025"}
    ],
    "texte": "Clairmarais, Helfaut et Escœuilles brassent à petite échelle. **Le Nord comptait 2 000 brasseries vers 1900, 16 en 1986.**",
-   "source": "Sources : Office de tourisme du Pays de Saint-Omer (sélection) · Brasseurs de France, bilan 2025 · Département du Nord"
+   "source": "Sources : Office de tourisme du Pays de Saint-Omer · Brasseurs de France · Département du Nord"
   },
   {
    "type": "sources",
    "titre": "Chaque chiffre\na une source.",
    "sources": [
-    {"n": "02", "t": "La Gazette Nord-Pas-de-Calais, « Brasserie de Saint-Omer : l'indépendance comme moteur de croissance », 28 mai 2026 · LSA, portrait d'André Pecqueur"},
-    {"n": "03", "t": "DREAL Hauts-de-France, rapport d'inspection ICPE de la Brasserie de Saint-Omer, 5 novembre 2025, publié sur georisques.gouv.fr"},
-    {"n": "04", "t": "Delta FM, 12 décembre 2017 · La Gazette, « La brasserie Goudale investit encore pour l'avenir », 26 mars 2019 · Office de tourisme du Pays de Saint-Omer"},
+    {"n": "02", "t": "La Gazette Nord-Pas-de-Calais, 28 mai 2026 · LSA, portrait d'André Pecqueur"},
+    {"n": "03", "t": "DREAL Hauts-de-France, rapport d'inspection ICPE du 5 novembre 2025 (georisques.gouv.fr)"},
+    {"n": "04", "t": "Delta FM, 12 décembre 2017 · La Gazette, 26 mars 2019 · Office de tourisme du Pays de Saint-Omer"},
     {"n": "05", "t": "La Gazette Nord-Pas-de-Calais, 28 mai 2026, encadré « En chiffres »"},
-    {"n": "06", "t": "Office de tourisme du Pays de Saint-Omer, « Les meilleures bières audomaroises » · Brasseurs de France, bilan économique 2025, 3 février 2026 · Département du Nord, « Les routes de la bière »"}
+    {"n": "06", "t": "Office de tourisme du Pays de Saint-Omer · Brasseurs de France, bilan 2025 (3 février 2026) · Département du Nord"}
    ],
-   "prochain": "L'Audomarois en chiffres : Noël dans l'Audomarois"
+   "prochain": "L'Audomarois en chiffres : Noël"
   }
  ]
 }
