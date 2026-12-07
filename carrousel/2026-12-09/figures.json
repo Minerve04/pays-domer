@@ -1,0 +1,24 @@
+{
+ "numero": 1,
+ "prochain": "Votre commune en 5 chiffres : Éperlecques",
+ "source_url": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-62040",
+ "commune": {
+  "nom": "Arques", "code": "62040", "slug": "arques",
+  "millesime_rp": 2023, "periode_variation": "2017-2023", "millesime_etat_civil": 2025, "millesime_filosofi": 2023, "millesime_sirene": 2024,
+  "population": 9431, "densite": 420.8, "variation_pct": -0.6, "solde_naturel_pct": -0.3, "solde_apparent_pct": -0.3,
+  "menages": 4205, "naissances": 84, "deces": 118,
+  "logements": 4462, "residences_principales_pct": 94.1, "residences_secondaires_pct": 1.0, "vacants_pct": 4.8, "proprietaires_pct": 58.2,
+  "niveau_vie_median": 21840, "pauvrete_pct": 22,
+  "emplois": 10123, "salarie_pct": 95.2, "activite_pct": 71.6, "chomage_pct": 13.8,
+  "etablissements": 304
+ },
+ "agglo": {
+  "nom": "CA du Pays de Saint-Omer", "code": "200069037",
+  "population": 104207, "densite": 191.7, "variation_pct": -0.2, "solde_naturel_pct": 0.0, "solde_apparent_pct": -0.3,
+  "menages": 45227, "naissances": 913, "deces": 1082,
+  "logements": 49816, "residences_principales_pct": 90.6, "residences_secondaires_pct": 2.3, "vacants_pct": 7.2, "proprietaires_pct": 63.6,
+  "niveau_vie_median": 23440, "pauvrete_pct": 17.6,
+  "emplois": 43039, "salarie_pct": 89.4, "activite_pct": 72.7, "chomage_pct": 12.5,
+  "etablissements": 2998
+ }
+}
