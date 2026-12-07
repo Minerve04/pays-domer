@@ -1,0 +1,166 @@
+{
+ "rubrique": "Votre commune en 5 chiffres",
+ "slides": [
+  {
+   "type": "cover",
+   "numero": "1",
+   "serie": "Série · Arques",
+   "kicker": "Votre commune en chiffres · chaque mercredi",
+   "titre": "Arques",
+   "sousTitre": "en 5 chiffres",
+   "titleSize": 128,
+   "teasers": [
+    {
+     "n": "9 431",
+     "l": "habitants en 2023"
+    },
+    {
+     "n": "10 123",
+     "l": "emplois dans la commune"
+    },
+    {
+     "n": "4,8 %",
+     "l": "de logements vides"
+    }
+   ]
+  },
+  {
+   "type": "kpi",
+   "fond": "papier",
+   "surtitre": "Les habitants",
+   "chiffre": "9 431",
+   "unite": "habitants en 2023",
+   "reperes": [
+    {
+     "n": "−0,6 %",
+     "l": "par an entre 2017 et 2023"
+    },
+    {
+     "n": "421",
+     "l": "habitants au km², 2,2 fois l'agglomération (192)"
+    }
+   ],
+   "texte": "Arques perd environ 57 habitants par an. **En 2025, 84 naissances pour 118 décès.**",
+   "source": "Source : INSEE, recensement de la population 2023 · état civil 2025",
+   "taille": 300
+  },
+  {
+   "type": "teal",
+   "surtitre": "L'emploi",
+   "chiffre": "10 123",
+   "unite": "emplois dans la commune",
+   "accroche": "Plus d'emplois que d'habitants : 1,1 emploi par habitant, contre 0,4 dans l'agglomération.",
+   "reperes": [
+    {
+     "n": "95 %",
+     "l": "d'emplois salariés"
+    },
+    {
+     "n": "13,8 %",
+     "l": "de chômage des 15-64 ans, 12,5 % dans l'agglomération"
+    }
+   ],
+   "source": "Source : INSEE, recensement de la population 2023",
+   "taille": 250
+  },
+  {
+   "type": "stats",
+   "surtitre": "Le logement",
+   "chiffre": "4 462",
+   "unite": "logements",
+   "stats": [
+    {
+     "n": "94 %",
+     "l": "de résidences principales"
+    },
+    {
+     "n": "4,8 %",
+     "l": "de logements vacants"
+    },
+    {
+     "n": "58 %",
+     "l": "de propriétaires"
+    },
+    {
+     "n": "4 205",
+     "l": "ménages"
+    }
+   ],
+   "texte": "Un parc occupé à l'année. **Moins de logements vides qu'ailleurs dans l'agglomération : 4,8 % contre 7,2 %.**",
+   "source": "Source : INSEE, recensement de la population 2023"
+  },
+  {
+   "type": "bars",
+   "surtitre": "Le niveau de vie",
+   "chiffre": "21 840",
+   "unite": "€ par an",
+   "sousUnite": "niveau de vie médian par personne, 2023",
+   "taille": 200,
+   "barres": [
+    {
+     "l": "Arques",
+     "pct": 0.931740614334471,
+     "v": "21 840 €",
+     "fort": true
+    },
+    {
+     "l": "Agglo",
+     "pct": 1,
+     "v": "23 440 €"
+    }
+   ],
+   "texte": "Un habitant sur 5 vit sous le seuil de pauvreté, contre 17,6 % dans l'agglomération.",
+   "source": "Source : INSEE-DGFiP, Filosofi 2023"
+  },
+  {
+   "type": "cards",
+   "surtitre": "Les entreprises",
+   "cartes": [
+    {
+     "kicker": "Arques",
+     "chiffre": "304",
+     "unite": "établissements fin 2024",
+     "n2": "10 %",
+     "l2": "des établissements\nde l'agglomération"
+    },
+    {
+     "kicker": "Pays de Saint-Omer",
+     "chiffre": "2 998",
+     "unite": "établissements fin 2024",
+     "n2": "53",
+     "l2": "communes,\n104 207 habitants"
+    }
+   ],
+   "texte": "Arques, c'est 9,1 % de la population de l'agglomération et 24 % de ses emplois. **Un pôle qui fait travailler bien au-delà de ses frontières.**",
+   "source": "Source : INSEE, répertoire Sirene fin 2024 · recensement 2023"
+  },
+  {
+   "type": "sources",
+   "titre": "Chaque chiffre\na une source.",
+   "sources": [
+    {
+     "n": "02",
+     "t": "INSEE, recensement de la population 2023 (populations légales, évolution 2017-2023) · état civil 2025"
+    },
+    {
+     "n": "03",
+     "t": "INSEE, recensement 2023 : emploi au lieu de travail, activité et chômage des 15-64 ans"
+    },
+    {
+     "n": "04",
+     "t": "INSEE, recensement 2023 : logements, résidences principales, vacance, statut d'occupation"
+    },
+    {
+     "n": "05",
+     "t": "INSEE-DGFiP, Fichier localisé social et fiscal (Filosofi) 2023"
+    },
+    {
+     "n": "06",
+     "t": "INSEE, répertoire Sirene, établissements actifs fin 2024 · insee.fr, comparateur de territoires, commune 62040"
+    }
+   ],
+   "prochainLabel": "Mercredi prochain",
+   "prochain": "Votre commune en 5 chiffres : Éperlecques"
+  }
+ ]
+}
