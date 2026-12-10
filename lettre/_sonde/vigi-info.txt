@@ -1,0 +1,15 @@
+404 https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld (34353 car.)
+
+DÉBUT : <!-- VIGICRUES 1.12.7 -->
+<!doctype html>
+<html lang="fr">
+
+	<head>
+		<meta charset="utf-8">
+		<title>
+			Erreur, page non trouvée.			:
+			Vigicrues.gouv.fr
+		</title>
+
+		<meta content="IE=edge" http-equiv="X-UA-Compatible">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrin
