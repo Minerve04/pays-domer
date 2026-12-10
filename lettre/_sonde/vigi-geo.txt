@@ -1,1 +1,5 @@
-TypeError: fetch failed
+200 https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson (2245257 car.)
+
+DÉBUT : {"type":"FeatureCollection","name":"template-vigicrues-v1.1-WGS84.geojson","bbox":[-4.1486,42.4018,8.2333,50.8871],
+"features":[
+{"type":"Feature","properties":{"CdTCC":"TCC22","id":"764","CdEntCru":"CO1","typentcru":"8","lbentcru":"Golo aval","acroentcru":"CO1","cddient_1":"FRL","dhcentcru":"2020\/
