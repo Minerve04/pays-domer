@@ -102,8 +102,8 @@ async function entreprises() {
   }
   log("entreprises", `${res.length} annonces lues, ${crea.length} créations, ${ventes.length} ventes de fonds depuis le ${depuis}`);
   let h = "";
-  if (crea.length) h += titre("Nouvelles entreprises") + lignes(crea.slice(0, 8));
-  if (ventes.length) h += titre("Fonds de commerce vendus") + lignes(ventes.slice(0, 5));
+  if (crea.length) h += titre("Créations d'entreprises et d'établissements") + lignes(crea.slice(0, 8));
+  if (ventes.length) h += titre("Ventes et cessions de fonds") + lignes(ventes.slice(0, 5));
   if (h) h += note("Source : Bodacc, bulletin officiel des annonces civiles et commerciales, parutions des dix derniers jours. Sociétés uniquement.");
   return h;
 }
