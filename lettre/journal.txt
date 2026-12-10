@@ -1,8 +1,9 @@
-2026-12-10T11:32:46.783Z
+2026-12-10T11:39:24.175Z
 revue : 7 liens retenus sur 11
 entreprises : 304 annonces lues, 4 créations, 3 ventes de fonds depuis le 2026-11-30
 dvf : 2026 : HTTP 404
 dvf : Éperlecques 2025 : 25 maisons, 0 appartements, jusqu'au 2025-12-11
-radar : 4 conseils, 0 enquêtes (veille du 2026-12-10)
+radar : 1 conseils, 0 enquêtes (veille du 2026-12-10)
 carburant : 14 stations dans l'agglo, 3 carburants
-aa : 0,52 m, −1&nbsp;cm en sept jours
+aa : vigilance indisponible : fetch failed
+aa : 0,52 m, −1&nbsp;cm en sept jours, vigilance ?
