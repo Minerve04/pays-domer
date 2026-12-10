@@ -1,0 +1,16 @@
+{
+ "_lisezmoi": "Un chiffre à deviner par semaine (numéro de semaine ISO modulo la longueur de la liste). Chaque chiffre vient d'un carrousel « en chiffres » déjà publié et sourcé. La réponse est donnée dans la lettre de la semaine suivante.",
+ "premiere_lettre": "2026-12-11",
+ "liste": [
+  {"q": "Combien de communes compte l'agglomération du Pays de Saint-Omer ?", "choix": ["38", "53", "71"], "r": "53", "detail": "53 communes.", "source": "L'Audomarois en chiffres nº 1"},
+  {"q": "Combien de monuments historiques protégés compte Saint-Omer ?", "choix": ["12", "26", "41"], "r": "26", "detail": "26 monuments historiques.", "source": "Saint-Omer en chiffres nº 6"},
+  {"q": "Combien de tuyaux compte l'orgue de la cathédrale de Saint-Omer ?", "choix": ["1 294", "3 294", "6 294"], "r": "3 294", "detail": "3 294 tuyaux.", "source": "Saint-Omer en chiffres nº 6"},
+  {"q": "Combien de tombes du Commonwealth compte Saint-Omer ?", "choix": ["874", "2 874", "8 874"], "r": "2 874", "detail": "2 874 tombes.", "source": "Saint-Omer en chiffres nº 4"},
+  {"q": "Quelle est la superficie du marais audomarois ?", "choix": ["370 hectares", "3 700 hectares", "37 000 hectares"], "r": "3 700 hectares", "detail": "3 700 hectares.", "source": "L'Audomarois en chiffres nº 1"},
+  {"q": "Combien d'emplois compte l'Audomarois ?", "choix": ["28 400", "48 400", "68 400"], "r": "48 400", "detail": "48 400 emplois.", "source": "L'Audomarois en chiffres nº 5"},
+  {"q": "Combien de locaux commerciaux compte le centre-ville de Saint-Omer ?", "choix": ["213", "513", "913"], "r": "513", "detail": "513 locaux commerciaux, dont 114 vitrines vides.", "source": "Saint-Omer en chiffres nº 2"},
+  {"q": "Quelle est la surface du bassin versant de l'Aa ?", "choix": ["65 km²", "665 km²", "6 650 km²"], "r": "665 km²", "detail": "665 km².", "source": "L'Audomarois en chiffres nº 3"},
+  {"q": "Combien de manuscrits anciens garde la bibliothèque de Saint-Omer ?", "choix": ["80", "800", "8 000"], "r": "800", "detail": "800 manuscrits anciens.", "source": "Saint-Omer en chiffres nº 6"},
+  {"q": "Combien de commerces l'annuaire Pays d'Omer recense-t-il dans l'agglomération ?", "choix": ["343", "843", "1 843"], "r": "843", "detail": "843 commerces, dans 38 communes.", "source": "Hors-série Nos commerces en rosace"}
+ ]
+}

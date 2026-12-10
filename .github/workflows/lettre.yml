@@ -1,0 +1,46 @@
+name: Lettre — blocs automatiques du vendredi
+
+on:
+  schedule:
+    - cron: "40 3 * * 5"   # vendredi 4 h 40 ou 5 h 40 à Paris, avant l'envoi de 8 h
+  workflow_dispatch:
+  push:
+    branches: [lettre-blocs]
+    paths:
+      - "lettre/_tools/blocs.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lettre
+  cancel-in-progress: false
+
+jobs:
+  blocs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Blocs
+        run: node lettre/_tools/blocs.mjs ${{ github.ref_name != 'main' && '--sonde' || '' }}
+      - name: En cas d'échec, lettre sans blocs
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import re
+          p = "newsletter-latest.html"; t = open(p, encoding="utf-8").read()
+          open(p, "w", encoding="utf-8").write(re.sub(r"<!--BLOCS-->.*?<!--/BLOCS-->", "<!--BLOCS-->\n<!--/BLOCS-->", t, flags=re.S))
+          PY
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "paysdomer-bot"
+          git config user.email "bot@paysdomer.fr"
+          git add newsletter-latest.html lettre
+          git diff --cached --quiet && exit 0
+          git commit -m "Lettre : blocs automatiques"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
