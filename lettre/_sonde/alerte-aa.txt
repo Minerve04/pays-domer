@@ -1,2 +1,0 @@
-/*O_o*/
-google.visualization.Query.setResponse({"version":"0.6","reqId":"0","status":"ok","sig":"923014901","table":{"cols":[{"id":"W","label":"","type":"string"}],"rows":[{"c":[{"v":"Alerte Aa : niveau lu [1], dernier notifié [3], envoi [oui], test [oui], le 2026-12-10 13:09"}]},{"c":[{"v":"1"}]}],"parsedNumHeaders":0}});
