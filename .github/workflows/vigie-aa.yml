@@ -1,0 +1,49 @@
+name: Vigie de l'Aa — vigilance crues
+
+on:
+  schedule:
+    - cron: "25 */2 * * *"   # toutes les deux heures
+  workflow_dispatch:
+  push:
+    branches: [lettre-blocs]
+    paths:
+      - "lettre/_tools/vigie.mjs"
+      - "lettre/_tools/vigie-test.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigie-aa
+  cancel-in-progress: false
+
+jobs:
+  vigie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Niveau de vigilance
+        id: v
+        run: |
+          if [ "${{ github.ref_name }}" != "main" ] && [ -f lettre/_tools/vigie-test.txt ]; then export SIMULER="$(cat lettre/_tools/vigie-test.txt)"; fi
+          node lettre/_tools/vigie.mjs
+      - name: Commit
+        if: steps.v.outputs.change == 'oui'
+        run: |
+          git config user.name "paysdomer-bot"
+          git config user.email "bot@paysdomer.fr"
+          git add data/aa-vigilance.json
+          git commit -m "Vigie de l'Aa : changement de vigilance"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Inscription de test (branche de test seulement)
+        if: steps.v.outputs.alerte == 'oui' && steps.v.outputs.test == 'oui' && github.ref_name != 'main'
+        run: curl -s -m 30 -X POST "https://hook.eu1.make.com/b01dyy5stb8wdq8k6syxxv1m9y7sn3to" --data-urlencode "email=thomas@minerve.ai" --data-urlencode "score=" --data-urlencode "titre=" --data-urlencode "source=alerte-aa"
+      - name: E-mail d'alerte (après le délai de cache de GitHub)
+        if: steps.v.outputs.alerte == 'oui'
+        run: |
+          sleep 330
+          curl -s -m 60 -X POST "https://hook.eu1.make.com/gmrjphno4lv5nqsdqgxv8bwglx9iynty" --data-urlencode "branche=${{ github.ref_name }}"

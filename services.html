@@ -153,15 +153,15 @@
   </div>
 
   <div class="nl-box" id="nl-box">
-    <div class="nl-kicker">La lettre de l&rsquo;Audomarois</div>
-    <p class="nl-text">L&rsquo;essentiel de l&rsquo;Audomarois, chaque semaine dans ta boîte mail.</p>
+    <div class="nl-kicker">Alerte collecte des déchets</div>
+    <p class="nl-text">Un e-mail quand l&rsquo;agglomération annonce une collecte décalée ou une déchèterie fermée. Tu recevras aussi la lettre du vendredi.</p>
     <form class="nl-form" onsubmit="submitEmail(event)">
       <input type="email" id="nl-email" placeholder="ton@email.fr" required>
-      <button type="submit" id="nl-btn">Recevoir la lettre</button>
+      <button type="submit" id="nl-btn">Recevoir l&rsquo;alerte</button>
     </form>
-    <p class="nl-rgpd">Jamais partagée, désinscription à tout moment.</p>
+    <p class="nl-rgpd">Relevé automatique des actualités de ca-pso.fr. Adresse jamais partagée, désinscription à tout moment.</p>
   </div>
-  <p class="nl-merci" id="nl-merci">Bien reçu — à très vite dans ta boîte mail.</p>
+  <p class="nl-merci" id="nl-merci">Bien reçu — tu seras prévenu au prochain changement de collecte.</p>
 
   <footer>
     <div class="filet-eau"></div>
@@ -299,7 +299,7 @@ function submitEmail(ev){
   if(!email) return;
   const btn = document.getElementById("nl-btn");
   btn.disabled = true; btn.textContent = "Envoi…";
-  const body = new URLSearchParams({email:email, score:"", titre:"", source:"services"});
+  const body = new URLSearchParams({email:email, score:"", titre:"", source:"alerte-dechets"});
   fetch(WEBHOOK,{method:"POST",body:body,mode:"no-cors"}).finally(()=>{
     document.getElementById("nl-box").style.display="none";
     document.getElementById("nl-merci").style.display="block";

@@ -152,15 +152,15 @@
   </div>
 
   <div class="nl-box" id="nl-box">
-    <div class="nl-kicker">La lettre de l&rsquo;Audomarois</div>
-    <p class="nl-text">L&rsquo;eau, le marais et les histoires de fond de l&rsquo;Audomarois — chaque semaine dans ta boîte mail.</p>
+    <div class="nl-kicker">Alerte crue par e-mail</div>
+    <p class="nl-text">Un e-mail dès que Vigicrues place l&rsquo;Aa en vigilance jaune, orange ou rouge, et un autre quand la vigilance est levée. Tu recevras aussi la lettre du vendredi.</p>
     <form class="nl-form" onsubmit="submitEmail(event)">
       <input type="email" id="nl-email" placeholder="ton@email.fr" required>
-      <button type="submit" id="nl-btn">Recevoir la lettre</button>
+      <button type="submit" id="nl-btn">Recevoir l&rsquo;alerte</button>
     </form>
-    <p class="nl-rgpd">Jamais partagée, désinscription à tout moment.</p>
+    <p class="nl-rgpd">Service d&rsquo;information, pas un dispositif d&rsquo;alerte officiel : l&rsquo;e-mail peut arriver jusqu&rsquo;à deux heures après Vigicrues. Adresse jamais partagée, désinscription à tout moment.</p>
   </div>
-  <p class="nl-merci" id="nl-merci">Bien reçu — à très vite dans ta boîte mail.</p>
+  <p class="nl-merci" id="nl-merci">Bien reçu — tu seras prévenu au prochain changement de vigilance.</p>
 
   <footer>
     <div class="filet-eau"></div>
@@ -284,7 +284,7 @@ function submitEmail(ev){
   if(!email) return;
   const btn = document.getElementById("nl-btn");
   btn.disabled = true; btn.textContent = "Envoi…";
-  const body = new URLSearchParams({email:email, score:"", titre:"", source:"vigie_aa"});
+  const body = new URLSearchParams({email:email, score:"", titre:"", source:"alerte-aa"});
   fetch(WEBHOOK,{method:"POST",body:body,mode:"no-cors"}).finally(()=>{
     document.getElementById("nl-box").style.display="none";
     document.getElementById("nl-merci").style.display="block";
