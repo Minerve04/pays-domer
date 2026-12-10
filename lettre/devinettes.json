@@ -1,6 +1,6 @@
 {
  "_lisezmoi": "Un chiffre à deviner par semaine (numéro de semaine ISO modulo la longueur de la liste). Chaque chiffre vient d'un carrousel « en chiffres » déjà publié et sourcé. La réponse est donnée dans la lettre de la semaine suivante.",
- "premiere_lettre": "2026-12-11",
+ "premiere_semaine": "2026-50",
  "liste": [
   {"q": "Combien de communes compte l'agglomération du Pays de Saint-Omer ?", "choix": ["38", "53", "71"], "r": "53", "detail": "53 communes.", "source": "L'Audomarois en chiffres nº 1"},
   {"q": "Combien de monuments historiques protégés compte Saint-Omer ?", "choix": ["12", "26", "41"], "r": "26", "detail": "26 monuments historiques.", "source": "Saint-Omer en chiffres nº 6"},

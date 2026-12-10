@@ -16,6 +16,10 @@ const COMMUNES = new Map(calendrier.map(c => [norm(c.nom), c.nom]));
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
 const euro = n => Math.round(n).toLocaleString("fr-FR").replace(/[  ]/g, "&nbsp;") + "&nbsp;€";
 const jour = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+const jourAn = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+const LIEUX = new RegExp("\\b(" + [...COMMUNES.keys(), "AUDOMAROIS", "AUDOMAROISE", "AUDOMAROISES", "CAPSO", "SCRA", "USPSO"].join("|") + ")\\b");
+const propre = s => /[a-zà-ÿ]/.test(s) ? s : String(s).toLowerCase().replace(/(^|[\s\-'’])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Rue|Avenue|Route|Place|Boulevard|Chemin|Du|De|Des|La|Le|Les|D|L)\b/g, (m, w, i) => i ? w.toLowerCase() : w);
+const court = (s, n) => { s = String(s).trim(); if (s.length <= n) return s; const c = s.slice(0, n); return c.slice(0, c.lastIndexOf(" ")).replace(/[ ,;:]+$/, "") + "…"; };
 const mediane = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const isoJours = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 function semaineISO(d = new Date()) {
@@ -54,7 +58,7 @@ async function revue() {
       const media = dec(g(/<source[^>]*>([\s\S]*?)<\/source>/)), url = dec(g(/<link>([\s\S]*?)<\/link>/)), date = new Date(g(/<pubDate>([\s\S]*?)<\/pubDate>/));
       let t = dec(g(/<title>([\s\S]*?)<\/title>/));
       if (media && t.endsWith(" - " + media)) t = t.slice(0, -(media.length + 3));
-      if (!t || !url || !MEDIAS.test(media) || EXCLUS.test(t) || !(Date.now() - date < 7 * 864e5)) continue;
+      if (!t || !url || !MEDIAS.test(media) || EXCLUS.test(t) || !LIEUX.test(norm(t)) || !(Date.now() - date < 7 * 864e5)) continue;
       const cle = norm(t).split(" ").slice(0, 6).join(" ");
       if (vus.has(cle) || (parMedia[media] || 0) >= 3) continue;
       vus.add(cle); parMedia[media] = (parMedia[media] || 0) + 1; out.push({ t, url, media, date });
@@ -71,9 +75,13 @@ async function revue() {
 // ——— 2. Nouveaux commerces et entreprises : BODACC (annonces légales), sociétés uniquement. ———
 async function entreprises() {
   const depuis = isoJours(10);
-  const j = await lireJSON(`https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?limit=100&order_by=${E("dateparution desc")}&where=${E(`numerodepartement="62" and dateparution>="${depuis}" and (cp like "625*" or cp like "621*" or cp like "622*" or cp like "629*" or cp like "628*")`)}`, "bodacc");
-  const crea = [], ventes = [];
-  for (const r of j.results || []) {
+  const res = [];
+  for (let off = 0; off < 1000; off += 100) {
+    const j = await lireJSON(`https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records?limit=100&offset=${off}&order_by=${E("dateparution desc")}&where=${E(`numerodepartement="62" and dateparution>="${depuis}" and (familleavis="creation" or familleavis="vente" or familleavis="immatriculation")`)}`, "bodacc");
+    res.push(...(j.results || [])); if ((j.results || []).length < 100) break;
+  }
+  const crea = [], ventes = [], vus = new Set();
+  for (const r of res) {
     const commune = COMMUNES.get(norm(r.ville));
     if (!commune) continue;
     const fam = `${r.familleavis || ""} ${r.familleavis_lib || ""}`;
@@ -81,13 +89,14 @@ async function entreprises() {
     const p = obj(r.listepersonnes).personne || {}, e = obj(r.listeetablissements).etablissement || {};
     const pers = Array.isArray(p) ? p[0] : p, etab = Array.isArray(e) ? e[0] : e;
     if (pers && pers.typePersonne && pers.typePersonne !== "pm") continue; // pas de personnes physiques
-    const nom = pers?.denomination || r.commercant; if (!nom) continue;
-    const act = String(etab?.activite || pers?.activite || "").split(/[.;]/)[0].slice(0, 110);
+    const nom = pers?.denomination || r.commercant; if (!nom || vus.has(nom)) continue; vus.add(nom);
+    if (/civile immobili/i.test(pers?.formeJuridique || "")) continue; // les SCI ne sont pas des commerces
+    const act = court(String(etab?.activite || pers?.activite || "").split(/[.;]/)[0], 110);
     const item = { t: esc(nom), m: [esc(commune), esc(act)].filter(Boolean).join(" &middot; ") };
     if (/vente|cession/i.test(fam)) ventes.push(item);
     else if (/cr[ée]ation|immatriculation/i.test(fam)) crea.push(item);
   }
-  log("entreprises", `${crea.length} créations, ${ventes.length} ventes de fonds depuis le ${depuis}`);
+  log("entreprises", `${res.length} annonces lues, ${crea.length} créations, ${ventes.length} ventes de fonds depuis le ${depuis}`);
   let h = "";
   if (crea.length) h += titre("Nouvelles entreprises") + lignes(crea.slice(0, 8));
   if (ventes.length) h += titre("Fonds de commerce vendus") + lignes(ventes.slice(0, 5));
@@ -133,13 +142,16 @@ async function ventesImmo() {
   if (ap.n >= 5) items.push({ t: `${ap.n} appartements vendus, prix médian ${euro(ap.prix)}`, m: `soit ${euro(ap.m2)} le m² (médiane)` });
   if (!items.length) items.push({ t: `${ma.n + ap.n} ventes de logements enregistrées`, m: "Trop peu de ventes pour donner un prix médian fiable." });
   return titre(`Ça s'est vendu à ${esc(c.nom)}`) + lignes(items)
-    + note(`Ventes de ${an} enregistrées jusqu'au ${jour(fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples.`);
+    + note(`Ventes de ${an} enregistrées jusqu'au ${jourAn(fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples.`);
 }
 
 // ——— 4. Votre commune a décidé : le Radar (pages officielles des mairies, de l'agglo et de la préfecture). ———
 async function radar() {
   const t = await lire("https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=R2:R2&headers=0", "radar");
-  const d = JSON.parse(JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).table.rows[0].c[0].v);
+  if (SONDE) await lire("https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=Q1:T1&headers=0", "radar-ligne1").catch(() => {});
+  const cell = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).table.rows?.[0]?.c?.[0]?.v;
+  if (!cell) { log("radar", "cellule vide, bloc omis"); return ""; }
+  const d = JSON.parse(cell);
   const f = (a, meta) => (a || []).slice(0, 4).map(x => ({ t: x.u ? lien(x.u, esc(x.t)) : esc(x.t), m: meta(x).filter(Boolean).map(esc).join(" &middot; ") }));
   const cons = f(d.conseils, x => [x.c]), enq = f(d.enquetes, x => [x.c, x.p]);
   log("radar", `${cons.length} conseils, ${enq.length} enquêtes (veille du ${d.maj})`);
@@ -163,7 +175,7 @@ async function carburant() {
   for (const [cle, nom] of [["gazole", "Gazole"], ["e10", "SP95-E10"], ["sp98", "SP98"]]) {
     const ok = st.filter(s => +s[`${cle}_prix`] > 0 && Date.now() - new Date(s[`${cle}_maj`]) < 5 * 864e5).sort((a, b) => a[`${cle}_prix`] - b[`${cle}_prix`]);
     if (!ok.length) continue; const s = ok[0];
-    items.push({ t: `${nom} : ${(+s[`${cle}_prix`]).toFixed(3).replace(".", ",")}&nbsp;€ le litre`, m: `${esc(s.adresse)}, ${esc(COMMUNES.get(norm(s.ville)))} &middot; prix relevé le ${jour(s[`${cle}_maj`])}` });
+    items.push({ t: `${nom} : ${(+s[`${cle}_prix`]).toFixed(3).replace(".", ",")}&nbsp;€ le litre`, m: `${esc(propre(s.adresse))}, ${esc(COMMUNES.get(norm(s.ville)))} &middot; prix relevé le ${jour(s[`${cle}_maj`])}` });
   }
   log("carburant", `${st.length} stations dans l'agglo, ${items.length} carburants`);
   return items.length ? titre("Le carburant le moins cher de l'agglo") + lignes(items) + note("Source : prix-carburants.gouv.fr, prix déclarés par les stations. Ils peuvent avoir changé depuis le relevé.") : "";
@@ -188,7 +200,7 @@ function devinette() {
   const D = JSON.parse(readFileSync("lettre/devinettes.json", "utf8"));
   const q = L[n % L.length], hier = L[(n - 1 + L.length) % L.length];
   const items = [{ t: esc(q.q), m: q.choix.map((c, i) => `${"ABC"[i]}. ${esc(c)}`).join(" &nbsp;&middot;&nbsp; ") + " &nbsp;&middot;&nbsp; Réponse vendredi prochain." }];
-  if (D.premiere_lettre !== new Date().toISOString().slice(0, 10)) items.push({ t: `La réponse de la semaine dernière : ${esc(hier.r)}`, m: `${esc(hier.q)} ${esc(hier.detail)} (${esc(hier.source)})` });
+  if (D.premiere_semaine !== `${new Date().getUTCFullYear()}-${n}`) items.push({ t: `La réponse de la semaine dernière : ${esc(hier.r)}`, m: `${esc(hier.q)} ${esc(hier.detail)} (${esc(hier.source)})` });
   return titre("Le chiffre à deviner") + lignes(items);
 }
 
