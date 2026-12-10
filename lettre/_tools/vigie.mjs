@@ -18,5 +18,6 @@ if (!LIB[niveau]) { console.log("Niveau illisible, rien de changé :", niveau); 
 console.log(`Aa : vigilance ${LIB[niveau]} (avant : ${LIB[ancien.niveau] || "inconnue"})`);
 if (niveau === ancien.niveau) process.exit(0);
 writeFileSync(F, JSON.stringify({ niveau, libelle: LIB[niveau], depuis: new Date().toISOString(), avant: ancien.niveau, test }, null, 1) + "\n");
+writeFileSync("data/aa-vigilance.txt", `${niveau} ${test}\n`); // version courte lue par le scénario d'envoi
 const alerte = niveau >= 2 || ancien.niveau >= 2 ? "oui" : "non";
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `change=oui\nalerte=${alerte}\ntest=${test}\n`);

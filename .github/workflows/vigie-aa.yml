@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "paysdomer-bot"
           git config user.email "bot@paysdomer.fr"
-          git add data/aa-vigilance.json
+          git add data/aa-vigilance.json data/aa-vigilance.txt
           git commit -m "Vigie de l'Aa : changement de vigilance"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
           exit 1
@@ -47,3 +47,12 @@ jobs:
         run: |
           sleep 330
           curl -s -m 60 -X POST "https://hook.eu1.make.com/gmrjphno4lv5nqsdqgxv8bwglx9iynty" --data-urlencode "branche=${{ github.ref_name }}"
+      - name: Sonde du scénario d'envoi (branche de test seulement)
+        if: steps.v.outputs.alerte == 'oui' && github.ref_name != 'main'
+        run: |
+          sleep 45
+          mkdir -p lettre/_sonde
+          curl -s -m 30 "https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=W1:W2&headers=0" > lettre/_sonde/alerte-aa.txt
+          git add lettre/_sonde/alerte-aa.txt
+          git commit -m "Sonde : alerte Aa" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
