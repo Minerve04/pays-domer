@@ -30,8 +30,12 @@ function semaineISO(d = new Date()) {
 
 let nSonde = 0;
 async function lire(url, nom) {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(45000) });
-  const t = await r.text();
+  let r, t, err;
+  for (let essai = 0; essai < 3; essai++) { // trois essais : certaines sources publiques répondent mal par moments
+    try { r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(45000) }); t = await r.text(); if (r.status < 500) break; } catch (e) { err = e; r = null; }
+    await new Promise(ok => setTimeout(ok, 4000 * (essai + 1)));
+  }
+  if (!r) throw err;
   if (SONDE) { mkdirSync("lettre/_sonde", { recursive: true }); writeFileSync(`lettre/_sonde/${String(++nSonde).padStart(2, "0")}-${nom}.txt`, `${r.status} ${url}\n\n${t.slice(0, 8000)}`); }
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return t;
@@ -200,7 +204,7 @@ async function aa() {
   } catch (e) { log("aa", `vigilance indisponible : ${e.message}`); }
   log("aa", `${m} m, ${tend}, vigilance ${vigi || "?"}`);
   return titre("L'Aa à Wizernes") + lignes([{ t: `${m}&nbsp;m à l'échelle de la station${tend ? `, ${tend}` : ""}`, m: `${vigi ? `Vigilance crues sur le tronçon Aa : ${vigi} &middot; ` : ""}Mesure du ${jour(dernier.date_obs)} &middot; ${lien("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "<span style='text-decoration:underline;color:#6B7A72;'>L'Aa en direct, quatre stations</span>")}` }])
-    + note("Source : Hub'Eau, hydrométrie temps réel. Hauteur à l'échelle de la station, sans valeur d'alerte. Vigilance : Vigicrues, à vérifier sur vigicrues.gouv.fr.");
+    + note(`Source : Hub'Eau, hydrométrie temps réel. Hauteur à l'échelle de la station, sans valeur d'alerte. ${vigi ? "Vigilance relevée sur Vigicrues à la fabrication de la lettre : elle peut avoir changé, vérifiez sur vigicrues.gouv.fr." : "La vigilance officielle est sur vigicrues.gouv.fr."}`);
 }
 
 // ——— 7. Le chiffre à deviner (réponse la semaine suivante). ———

@@ -2,7 +2,8 @@ name: Lettre — blocs automatiques du vendredi
 
 on:
   schedule:
-    - cron: "40 3 * * 5"   # vendredi 4 h 40 ou 5 h 40 à Paris, avant l'envoi de 8 h
+    - cron: "40 3 * * 5"   # vendredi 4 h 40 (hiver) ou 5 h 40 (été) à Paris
+    - cron: "10 5 * * 5"   # second passage une heure et demie plus tard, avant l'envoi de 8 h
   workflow_dispatch:
   push:
     branches: [lettre-blocs]
