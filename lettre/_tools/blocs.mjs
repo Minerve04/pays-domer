@@ -204,6 +204,19 @@ function devinette() {
   return titre("Le chiffre à deviner") + lignes(items);
 }
 
+// ——— Sonde (branche de test seulement) : formats Vigicrues et cellule des alertes déchets ———
+if (SONDE) {
+  for (const [nom, u] of [["vigi-info", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld"], ["vigi-tron", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json"], ["vigi-geo", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson"], ["vigi-terr", "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json"]]) {
+    try {
+      const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(45000) }); const t = await r.text();
+      let ex = `${r.status} ${u} (${t.length} car.)\n\nDÉBUT : ${t.slice(0, 1500)}\n`;
+      for (const m of [...t.matchAll(/Aa\b|Audomarois|Hem\b|Lys/g)].slice(0, 8)) ex += `\n… ${t.slice(Math.max(0, m.index - 500), m.index + 500)} …\n`;
+      writeFileSync(`lettre/_sonde/${nom}.txt`, ex);
+    } catch (e) { writeFileSync(`lettre/_sonde/${nom}.txt`, String(e)); }
+  }
+  await lire("https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=N1:N2&headers=0", "dechets").catch(() => {});
+}
+
 // ——— Assemblage ———
 const blocs = [["revue", revue], ["entreprises", entreprises], ["dvf", ventesImmo], ["radar", radar], ["carburant", carburant], ["aa", aa], ["devinette", devinette]];
 let html = "";
