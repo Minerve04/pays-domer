@@ -153,6 +153,9 @@ async function radar() {
   if (!cell) { log("radar", "cellule vide, bloc omis"); return ""; }
   const d = JSON.parse(cell);
   const f = (a, meta) => (a || []).slice(0, 4).map(x => ({ t: x.u ? lien(x.u, esc(x.t)) : esc(x.t), m: meta(x).filter(Boolean).map(esc).join(" &middot; ") }));
+  // garde-fou de dates : pas de « prochain conseil » déjà passé, pas de compte rendu de plus de quatre mois
+  const auj = new Date().toISOString().slice(0, 10), vieux = isoJours(120);
+  d.conseils = (d.conseils || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && (/prochain/i.test(x.t) ? x.d >= auj : x.d >= vieux && x.d <= auj)).sort((a, b) => b.d.localeCompare(a.d));
   const cons = f(d.conseils, x => [x.c]), enq = f(d.enquetes, x => [x.c, x.p]);
   log("radar", `${cons.length} conseils, ${enq.length} enquêtes (veille du ${d.maj})`);
   let h = "";
@@ -189,9 +192,15 @@ async function aa() {
   if (!dernier || Date.now() - new Date(dernier.date_obs) > 864e5) { log("aa", "pas de mesure récente"); return ""; }
   const m = (dernier.resultat_obs / 1000).toFixed(2).replace(".", ","), cm = avant ? Math.round((dernier.resultat_obs - avant.resultat_obs) / 10) : null;
   const tend = cm === null ? "" : cm === 0 ? "stable sur sept jours" : `${cm > 0 ? "+" : "−"}${Math.abs(cm)}&nbsp;cm en sept jours`;
-  log("aa", `${m} m, ${tend}`);
-  return titre("L'Aa à Wizernes") + lignes([{ t: `${m}&nbsp;m à l'échelle de la station${tend ? `, ${tend}` : ""}`, m: `Mesure du ${jour(dernier.date_obs)} &middot; ${lien("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "<span style='text-decoration:underline;color:#6B7A72;'>L'Aa en direct, quatre stations</span>")}` }])
-    + note("Source : Hub'Eau, hydrométrie temps réel. Hauteur à l'échelle de la station, sans valeur d'alerte : la vigilance officielle est sur vigicrues.gouv.fr.");
+  let vigi = "";
+  try {
+    const g = await lireJSON("https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson", "vigicrues");
+    const niv = g.features.find(x => x.properties?.CdEntCru === "AP5" && x.properties?.lbentcru === "Aa")?.properties?.NivInfViCr;
+    vigi = { 1: "verte (pas de vigilance particulière)", 2: "jaune", 3: "orange", 4: "rouge" }[niv] || "";
+  } catch (e) { log("aa", `vigilance indisponible : ${e.message}`); }
+  log("aa", `${m} m, ${tend}, vigilance ${vigi || "?"}`);
+  return titre("L'Aa à Wizernes") + lignes([{ t: `${m}&nbsp;m à l'échelle de la station${tend ? `, ${tend}` : ""}`, m: `${vigi ? `Vigilance crues sur le tronçon Aa : ${vigi} &middot; ` : ""}Mesure du ${jour(dernier.date_obs)} &middot; ${lien("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "<span style='text-decoration:underline;color:#6B7A72;'>L'Aa en direct, quatre stations</span>")}` }])
+    + note("Source : Hub'Eau, hydrométrie temps réel. Hauteur à l'échelle de la station, sans valeur d'alerte. Vigilance : Vigicrues, à vérifier sur vigicrues.gouv.fr.");
 }
 
 // ——— 7. Le chiffre à deviner (réponse la semaine suivante). ———
@@ -206,10 +215,10 @@ function devinette() {
 
 // ——— Sonde (branche de test seulement) : formats Vigicrues et cellule des alertes déchets ———
 if (SONDE) {
-  for (const [nom, u] of [["vigi-info", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld"], ["vigi-tron", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json"], ["vigi-geo", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson"], ["vigi-terr", "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json"]]) {
+  for (const [nom, u] of [["vigi-info", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld"], ["vigi-tron", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json"], ["vigi-geo", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson"], ["vigi-ap5", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP5&TypEntVigiCru=8"]]) {
     try {
       const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(45000) }); const t = await r.text();
-      let ex = `${r.status} ${u} (${t.length} car.)\n\nDÉBUT : ${t.slice(0, 1500)}\n`;
+      let ex = `${r.status} ${u} (${t.length} car.)\n\nDÉBUT : ${t.slice(0, nom === "vigi-ap5" ? 6000 : 300)}\n`; if (nom !== "vigi-ap5") { writeFileSync(`lettre/_sonde/${nom}.txt`, ex); continue; }
       for (const m of [...t.matchAll(/Aa\b|Audomarois|Hem\b|Lys/g)].slice(0, 8)) ex += `\n… ${t.slice(Math.max(0, m.index - 500), m.index + 500)} …\n`;
       writeFileSync(`lettre/_sonde/${nom}.txt`, ex);
     } catch (e) { writeFileSync(`lettre/_sonde/${nom}.txt`, String(e)); }
