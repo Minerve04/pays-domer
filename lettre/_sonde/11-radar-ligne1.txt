@@ -1,4 +1,0 @@
-200 https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=Q1:T1&headers=0
-
-/*O_o*/
-google.visualization.Query.setResponse({"version":"0.6","reqId":"0","status":"ok","sig":"1164268714","table":{"cols":[{"id":"Q","label":"","type":"string"},{"id":"R","label":"","type":"string"},{"id":"S","label":"","type":"string"},{"id":"T","label":"","type":"string"}],"rows":[{"c":[null,{"v":"Radar MAJ 2026-12-10 12:31"},null,{"v":"Newsletter générée le 2026-12-04 07:00"}]}],"parsedNumHeaders":0}});

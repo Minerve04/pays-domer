@@ -241,3 +241,5 @@ const F = "newsletter-latest.html", page = readFileSync(F, "utf8"), A = "<!--BLO
 if (!page.includes(A) || !page.includes(B)) throw new Error("Repères <!--BLOCS--> absents du gabarit");
 writeFileSync(F, page.slice(0, page.indexOf(A) + A.length) + `\n<!-- générés le ${new Date().toISOString()} -->\n` + html + "\n" + page.slice(page.indexOf(B)));
 writeFileSync("lettre/journal.txt", `${new Date().toISOString()}\n${journal.join("\n")}\n`);
+
+// gabarit : blocs placés après le bouton agenda
