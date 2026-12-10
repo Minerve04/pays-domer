@@ -215,6 +215,7 @@ function devinette() {
 
 // ——— Sonde (branche de test seulement) : formats Vigicrues et cellule des alertes déchets ———
 if (SONDE) {
+  mkdirSync("lettre/_sonde", { recursive: true });
   for (const [nom, u] of [["vigi-info", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld"], ["vigi-tron", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json"], ["vigi-geo", "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson"], ["vigi-ap5", "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP5&TypEntVigiCru=8"]]) {
     try {
       const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(45000) }); const t = await r.text();
