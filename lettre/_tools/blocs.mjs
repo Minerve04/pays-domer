@@ -214,14 +214,16 @@ async function meteo() {
 const ABACUS = "https://abacus.jasoncameron.dev";
 async function question() {
   const L = JSON.parse(readFileSync("lettre/questions.json", "utf8")).liste, n = semaineISO();
-  const q = L[n % L.length], avant = L[(n - 1 + L.length) % L.length], tag = iso(NOW).replace(/-/g, ""), tagAvant = isoJours(7).replace(/-/g, "");
+  // une semaine sur deux : semaines impaires la question, semaines paires le chiffre à deviner
+  const rang = k => L[(Math.floor(k / 2) + 5) % L.length], actif = n % 2 === 1;
+  const q = rang(n), avant = rang(n - 1), tag = iso(NOW).replace(/-/g, ""), tagAvant = isoJours(7).replace(/-/g, "");
   let votes = null;
-  try {
+  if (!actif) try {
     votes = [];
     for (let i = 0; i < 3; i++) { const r = await fetch(`${ABACUS}/get/paysdomer/v-${tagAvant}-${i}`, { headers: UA, signal: AbortSignal.timeout(15000) }); votes.push(r.ok ? +(await r.json()).value || 0 : 0); }
   } catch (e) { votes = null; log("question", `résultats indisponibles : ${e.message}`); }
   log("question", `${q.id} ; semaine précédente : ${votes ? votes.join("/") : "?"}`);
-  return { tag, q, avant: votes && votes.reduce((a, b) => a + b, 0) >= 3 ? { q: avant, votes } : null };
+  return { tag, q, actif, avant: votes && votes.reduce((a, b) => a + b, 0) >= 3 ? { q: avant, votes } : null };
 }
 
 // ——— Une photo libre de la commune de la semaine : Wikimedia Commons, licence et auteur vérifiés, toujours crédités. ———
@@ -306,7 +308,7 @@ async function aa() {
 function jeu() {
   const D = JSON.parse(readFileSync("lettre/devinettes.json", "utf8")), L = D.liste, n = semaineISO();
   const premiere = D.premiere_semaine === `${NOW.getUTCFullYear()}-${n}`;
-  return { q: L[n % L.length], hier: premiere ? null : L[(n - 1 + L.length) % L.length] };
+  return { q: L[Math.floor(n / 2) % L.length], hier: null };
 }
 
 // ═══════════════════════ LA MISE EN PAGE (charte « Presse chic ») ═══════════════════════
@@ -473,10 +475,9 @@ ${corps}
   if (D.palmares) {
     const P = D.palmares, vente = x => x.n >= 5;
     const CRIT = [
-      { t: "Où le mètre carré est le plus cher", v: x => x.m2, ok: vente, f: v => `${euro(v)} le m²`, bas: "Le moins cher" },
       { t: "Où il se vend le plus de maisons", v: x => x.n / x.pop * 1000, ok: vente, f: v => `${v.toFixed(1).replace(".", ",")} pour 1&nbsp;000 habitants`, bas: "Le marché le plus calme" },
       { t: "Les communes les plus peuplées", v: x => x.pop, ok: () => true, f: v => `${nb(v)} habitants`, bas: "La moins peuplée" },
-      { t: "Où les maisons se vendent le plus cher", v: x => x.prix, ok: vente, f: v => euro(v), bas: "La moins chère" },
+      { t: "Où le mètre carré est le plus cher", v: x => x.m2, ok: vente, f: v => `${euro(v)} le m²`, bas: "Le moins cher" },
     ], cr = CRIT[semaineISO() % CRIT.length];
     const cl = P.communes.filter(cr.ok).map(x => ({ ...x, val: cr.v(x) })).sort((a, b) => b.val - a.val);
     if (cl.length >= 8) {
@@ -496,9 +497,8 @@ ${corps}
     const VITRINE = /restaura|caf[ée]|\bbar\b|brasserie|boulang|p[âa]tisser|boucher|traiteur|pizz|tacos|snack|[ée]picerie|alimenta|coiff|esth[ée]ti|beaut[ée]|institut|fleur|librair|pr[êe]t-[àa]-porter|v[êe]tement|chaussur|bijou|optique|pharmac|garage|r[ée]paration|tabac|commerce de d[ée]tail|vente au d[ée]tail|boutique|magasin|h[ôo]tel|g[îi]te|salle de sport|fitness|toilettage|jardin|\bcave\b|\bvins?\b|bi[èe]re|brasseur/i;
     const vit = x => VITRINE.test(x.act) || VITRINE.test(x.nom);
     const items = [...e.crea.filter(vit).slice(0, 3).map(x => ({ ...x, k: "Ouverture" })), ...e.ventes.filter(vit).slice(0, 2).map(x => ({ ...x, k: "Changement de propriétaire" }))];
-    h += rubrique("Ça bouge", items.length ? "Les enseignes qui ouvrent ou changent de main" : "");
-    if (items.length) h += lignes(items.map(x => ({ k: `${x.k} &middot; ${esc(x.commune)}`, t: esc(propre(x.nom)), m: esc(court(x.act.replace(/…$/, ""), 70)) })));
-    h += note(`${pluriel(e.crea.length, "société créée", "sociétés créées")} et ${pluriel(e.ventes.length, "fonds cédé", "fonds cédés")} dans l'agglo en dix jours${items.length ? ". Seules les enseignes ouvertes au public sont listées" : ", aucune enseigne ouverte au public parmi eux"}. Source : Bodacc, bulletin officiel des annonces civiles et commerciales.`);
+    if (items.length) h += rubrique("Ça bouge", "Les enseignes qui ouvrent ou changent de main") + lignes(items.map(x => ({ k: `${x.k} &middot; ${esc(x.commune)}`, t: esc(propre(x.nom)), m: esc(court(x.act.replace(/…$/, ""), 70)) })));
+    if (items.length) h += note(`${pluriel(e.crea.length, "société créée", "sociétés créées")} et ${pluriel(e.ventes.length, "fonds cédé", "fonds cédés")} dans l'agglo en dix jours${items.length ? ". Seules les enseignes ouvertes au public sont listées" : ", aucune enseigne ouverte au public parmi eux"}. Source : Bodacc, bulletin officiel des annonces civiles et commerciales.`);
   }
 
   // — Votre commune a décidé —
@@ -516,23 +516,21 @@ ${corps}
   }
 
   // — La question aux lecteurs : un clic, résultat la semaine suivante —
-  if (D.question) {
+  const resultat = () => { const Q = D.question; if (!Q?.avant) return ""; const tot = Q.avant.votes.reduce((a, b) => a + b, 0), g = Q.avant.votes.indexOf(Math.max(...Q.avant.votes)); return `<tr><td class='px' style='padding:14px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>La semaine dernière, à «&nbsp;${esc(Q.avant.q.q)}&nbsp;», vous avez répondu <b style='color:${C.vert};'>${esc(Q.avant.q.choix[g].toLowerCase())}</b> à ${Math.round(Q.avant.votes[g] / tot * 100)}&nbsp;% (${tot}&nbsp;réponses).</p></td></tr>`; };
+  if (D.question?.actif) {
     const Q = D.question;
     h += rubrique("La question de la semaine", esc(Q.q.q));
     h += `<tr><td class='px' style='padding:12px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${Q.q.choix.map((c, i) => `<tr><td style='padding:0 0 6px;'><a href='https://paysdomer.fr/jeux/question.html?s=${Q.tag}&amp;q=${esc(Q.q.id)}&amp;c=${i}' style='display:block;background:${C.blanc};border:1px solid ${C.or};padding:13px 16px;${SERIF}font-size:17px;color:${C.vert};text-decoration:none;'>${esc(c)}<span style='float:right;color:${C.or};'>&rarr;</span></a></td></tr>`).join("")}</table></td></tr>`;
-    if (Q.avant) {
-      const tot = Q.avant.votes.reduce((a, b) => a + b, 0), g = Q.avant.votes.indexOf(Math.max(...Q.avant.votes));
-      h += `<tr><td class='px' style='padding:10px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>La semaine dernière, à «&nbsp;${esc(Q.avant.q.q)}&nbsp;», vous avez répondu <b style='color:${C.vert};'>${esc(Q.avant.q.choix[g].toLowerCase())}</b> à ${Math.round(Q.avant.votes[g] / tot * 100)}&nbsp;% (${tot}&nbsp;réponses).</p></td></tr>`;
-    }
-    h += note("Un clic suffit. Le vote est anonyme : seul le nombre de réponses par choix est compté. Résultat vendredi prochain.");
+    h += note("Un clic suffit. Le vote est anonyme : seul le nombre de réponses par choix est compté. Résultat dans la prochaine lettre.");
   }
 
   // — Le jeu : chaque réponse est un lien vers la page qui donne le résultat —
-  if (D.jeu) {
+  if (D.jeu && !D.question?.actif) {
     const q = D.jeu.q, L = JSON.parse(readFileSync("lettre/devinettes.json", "utf8")).liste, n = Math.max(0, L.findIndex(x => x.q === q.q));
     h += rubrique("Le chiffre à deviner", esc(q.q));
     h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${q.choix.map((c, i) => `<td width='33%' align='center' style='background:${C.vert};${i ? `border-left:3px solid ${C.creme};` : ""}'><a href='https://paysdomer.fr/jeux/chiffre.html?q=${n}&amp;c=${i}' style='display:block;padding:14px 4px;text-decoration:none;'><span style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1px;color:${C.or};'>${"ABC"[i]}</span><br><span style='${SERIF}font-size:19px;color:${C.creme};'>${esc(c).replace(/ /g, "&nbsp;")}</span></a></td>`).join("")}</tr></table></td></tr>`;
     h += note("Touchez votre réponse : le résultat s'affiche tout de suite, avec sa source.");
+    h += resultat();
   }
 
   const date = jourSem(iso(NOW)) + " " + NOW.getUTCFullYear();
@@ -606,7 +604,7 @@ let D;
 if (DONNEES) D = JSON.parse(readFileSync(DONNEES, "utf8"));
 else {
   D = {};
-  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["palmares", () => palmares(D.immo?.an)], ["meteo", meteo], ["question", question], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue], ["jeu", jeu]]) {
+  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["palmares", () => palmares(D.immo?.an)], ["meteo", meteo], ["question", question], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["jeu", jeu]]) {
     try { D[nom] = await f(); } catch (e) { D[nom] = null; log(nom, `ÉCHEC, rubrique omise : ${e.message}`); }
   }
   writeFileSync("lettre/derniere.json", JSON.stringify({ fabrication: NOW.toISOString(), ...D }, null, 1));
