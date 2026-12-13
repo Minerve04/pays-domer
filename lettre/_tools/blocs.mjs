@@ -90,7 +90,9 @@ async function agenda() {
 // ——— Revue de liens : titre, média, lien. Aucune réécriture. ———
 const MEDIAS = /voix du nord|nord littoral|delta ?fm|ind[ée]pendant du pas|[ée]cho de la lys|avenir de l.artois|actu\.fr|ici|france ?3|france bleu|phare dunkerquois|gazette nord/i;
 const EXCLUS = /tribunal|condamn|proc[èe]s|jug[ée]|prison|garde à vue|interpell|agress|viol|meurtr|homicide|poignard|coup de couteau|d[ée]c[èe]s|d[ée]c[ée]d|\bmort|tu[ée]e?s?\b|suicid|drogue|stup[ée]fiant|[ée]lection|municipales|l[ée]gislatives|candidat|d[ée]put[ée]|s[ée]nat|\bRN\b|\bLFI\b|\bLR\b|\bPS\b/i;
+const SPORT = /foot|rink|hockey|basket|rugby|hand ?ball|volley|tennis|cyclis|\bmatch|gambardella|coupe de france|championnat|\bscra\b|uspso|\bligue\b|victoire|d[ée]faite|\bnul\b|national [123]|r[ée]gional [123]|troph[ée]e|marathon|\btrail\b/i;
 async function revue() {
+  let nSport = 0;
   const req = ['"Saint-Omer" OR Audomarois when:7d', 'Arques OR Longuenesse OR Blendecques OR Wizernes OR "Aire-sur-la-Lys" "Pas-de-Calais" when:7d'];
   const vus = new Set(), parMedia = {}, out = [];
   for (const q of req) {
@@ -104,6 +106,7 @@ async function revue() {
       if (!t || !url || !MEDIAS.test(media) || EXCLUS.test(t) || !LIEUX.test(norm(t)) || !(NOW - date < 7 * 864e5)) continue;
       const cle = norm(t).split(" ").slice(0, 6).join(" ");
       if (vus.has(cle) || (parMedia[media] || 0) >= 2) continue;
+      if (SPORT.test(t)) { if (nSport >= 1) continue; nSport++; } // un seul titre de sport
       vus.add(cle); parMedia[media] = (parMedia[media] || 0) + 1; out.push({ t, url, media, date: date.toISOString() });
     }
   }
@@ -172,6 +175,53 @@ async function immo() {
   const d = { commune: c.nom, slug: c.slug, an, fin: dates[dates.length - 1], maisons: stat("Maison"), apparts: stat("Appartement") };
   log("dvf", `${c.nom} ${an} : ${d.maisons.n} maisons, ${d.apparts.n} appartements, jusqu'au ${d.fin}`);
   return d;
+}
+
+// ——— Le palmarès : les mêmes ventes de maisons, pour les 53 communes d'un coup. ———
+function ventesMaisons(rows) {
+  const mut = new Map();
+  for (const r of rows) { if (r.nature_mutation !== "Vente") continue; (mut.get(r.id_mutation) || mut.set(r.id_mutation, []).get(r.id_mutation)).push(r); }
+  const prix = [], m2 = [];
+  for (const l of mut.values()) {
+    const bati = l.filter(r => r.type_local === "Maison" || r.type_local === "Appartement");
+    if (bati.length !== 1 || bati[0].type_local !== "Maison" || l.some(r => /Local industriel/.test(r.type_local || ""))) continue;
+    const v = +bati[0].valeur_fonciere, s = +bati[0].surface_reelle_bati;
+    if (v > 10000 && s > 9) { prix.push(v); m2.push(v / s); }
+  }
+  return { n: prix.length, prix: prix.length ? mediane(prix) : 0, m2: m2.length ? mediane(m2) : 0 };
+}
+async function palmares(an) {
+  an = an || NOW.getUTCFullYear() - 1; const communes = []; let vides = 0;
+  const une = async c => {
+    let s = { n: 0, prix: 0, m2: 0 };
+    try { s = ventesMaisons(csv(await lire(`https://files.data.gouv.fr/geo-dvf/latest/csv/${an}/communes/62/${c.code}.csv`, "dvf-palmares"))); } catch (e) { vides++; }
+    communes.push({ nom: c.nom, slug: c.slug, pop: c.population_totale_2026, ...s });
+  };
+  for (let i = 0; i < calendrier.length; i += 6) await Promise.all(calendrier.slice(i, i + 6).map(une));
+  log("palmares", `${an} : ${communes.filter(x => x.n >= 5).length} communes avec au moins cinq ventes de maisons, ${vides} sans fichier`);
+  return communes.some(x => x.n >= 5) ? { an, communes } : null;
+}
+
+// ——— Météo du week-end à Saint-Omer (Open-Meteo, prévisions libres de droits avec mention). ———
+async function meteo() {
+  const j = await lireJSON("https://api.open-meteo.com/v1/forecast?latitude=50.75&longitude=2.26&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=4", "meteo");
+  const d = j.daily, jours = d.time.map((t, i) => ({ d: t, code: d.weather_code[i], tmin: d.temperature_2m_min[i], tmax: d.temperature_2m_max[i], pluie: d.precipitation_probability_max[i], rafales: d.wind_gusts_10m_max[i] }));
+  log("meteo", jours.map(x => `${x.d} code ${x.code} ${x.tmin}/${x.tmax}`).join(" ; "));
+  return jours.length ? jours : null;
+}
+
+// ——— La question aux lecteurs : un compteur anonyme par choix (service Abacus), aucun nom, aucune adresse. ———
+const ABACUS = "https://abacus.jasoncameron.dev";
+async function question() {
+  const L = JSON.parse(readFileSync("lettre/questions.json", "utf8")).liste, n = semaineISO();
+  const q = L[n % L.length], avant = L[(n - 1 + L.length) % L.length], tag = iso(NOW).replace(/-/g, ""), tagAvant = isoJours(7).replace(/-/g, "");
+  let votes = null;
+  try {
+    votes = [];
+    for (let i = 0; i < 3; i++) { const r = await fetch(`${ABACUS}/get/paysdomer/v-${tagAvant}-${i}`, { headers: UA, signal: AbortSignal.timeout(15000) }); votes.push(r.ok ? +(await r.json()).value || 0 : 0); }
+  } catch (e) { votes = null; log("question", `résultats indisponibles : ${e.message}`); }
+  log("question", `${q.id} ; semaine précédente : ${votes ? votes.join("/") : "?"}`);
+  return { tag, q, avant: votes && votes.reduce((a, b) => a + b, 0) >= 3 ? { q: avant, votes } : null };
 }
 
 // ——— Une photo libre de la commune de la semaine : Wikimedia Commons, licence et auteur vérifiés, toujours crédités. ———
@@ -333,7 +383,12 @@ function page(D) {
   if (A?.we) ess.push(`<b>${pluriel(A.we, "sortie", "sorties")}</b> ce week-end dans ${pluriel(A.communes, "commune", "communes")}${A.noel > 1 ? `, dont ${A.noel}&nbsp;marchés de Noël` : ""}.`);
   if (D.immo?.maisons.n >= 5) ess.push(`À ${esc(D.immo.commune)}, une maison s'est vendue <b>${euro(D.immo.maisons.prix)}</b> en prix médian.`);
   if (gazole) ess.push(`Le gazole le moins cher de l'agglo : <b>${prix3(gazole.prix)}&nbsp;€</b> à ${esc(gazole.ville)}.`);
-  if (D.aa) ess.push(`L'Aa est à <b>${metres(D.aa.mm)}&nbsp;m</b> à Wizernes${VIGI[D.aa.niv] ? `, vigilance ${VIGI[D.aa.niv][0]}` : ""}.`);
+  const CIEL = c => c === 0 ? "Ciel dégagé" : c === 1 ? "Peu nuageux" : c === 2 ? "Éclaircies" : c === 3 ? "Couvert" : c <= 48 ? "Brouillard" : c <= 57 ? "Bruine" : c <= 65 ? "Pluie" : c <= 67 ? "Pluie verglaçante" : c <= 77 ? "Neige" : c <= 82 ? "Averses" : c <= 86 ? "Averses de neige" : "Orage";
+  const samedi = iso(NOW.getTime() + 864e5), dimanche = iso(NOW.getTime() + 2 * 864e5);
+  const MW = (D.meteo || []).filter(x => x.d === samedi || x.d === dimanche);
+  const aaMonte = D.aa && (D.aa.niv >= 2 || D.aa.cm7 >= 10);
+  if (aaMonte) ess.push(`L'Aa est à <b>${metres(D.aa.mm)}&nbsp;m</b> à Wizernes${D.aa.cm7 > 0 ? `, en hausse de ${D.aa.cm7}&nbsp;cm en sept jours` : ""}${VIGI[D.aa.niv] ? `, vigilance ${VIGI[D.aa.niv][0]}` : ""}.`);
+  else if (MW[0]) ess.push(`Samedi : <b>${CIEL(MW[0].code).toLowerCase()}</b>, de ${Math.round(MW[0].tmin)} à ${Math.round(MW[0].tmax)}&nbsp;°C.`);
   if (D.entreprises && ess.length < 4) ess.push(`<b>${pluriel(D.entreprises.crea.length, "société créée", "sociétés créées")}</b> et ${pluriel(D.entreprises.ventes.length, "fonds cédé", "fonds cédés")} en dix jours.`);
   if (ess.length) h += `<tr><td class='px' style='padding:30px 40px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>L'essentiel en trente secondes</div><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:6px;'>${ess.slice(0, 4).map(l => `<tr><td width='18' valign='top' style='${SERIF}font-size:18px;line-height:1.5;color:${C.or};padding-top:6px;'>&bull;</td><td style='${SERIF}font-size:18px;line-height:1.5;color:${C.vert};padding-top:6px;'>${l}</td></tr>`).join("")}</table></td></tr>`;
 
@@ -366,28 +421,73 @@ function page(D) {
     const lieu = e => [e.c ? esc(e.c) : "", e.l && !/^\d/.test(e.l) ? esc(court(e.l.split(" - ")[0], 50)) : "", e.d2 > e.d1 ? `jusqu'au ${jour(e.d2 + "T12:00:00Z")}` : ""].filter(Boolean).join(" &middot; ");
     const carte = e => { const d = new Date(e.aff + "T12:00:00Z"); return `<tr><td style='padding:0 0 10px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td width='78' align='center' valign='middle' style='background:${C.vert};padding:16px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2px;color:${C.or};text-transform:uppercase;'>${JOURS[d.getUTCDay()]}</div><div style='${SERIF}font-size:32px;line-height:1.1;color:${C.creme};'>${d.getUTCDate()}</div></td><td valign='middle' style='padding:14px 16px;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${esc(e.k)}</div><div style='${SERIF}font-size:20px;line-height:1.25;color:${C.vert};margin-top:3px;'>${lien(e.u, esc(e.t))}</div><div style='${SANS}font-size:13px;line-height:1.45;color:${C.gris};margin-top:4px;'>${lieu(e)}</div></td></tr></table></td></tr>`; };
     h += `<tr><td class='px' style='padding:16px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${une.map(carte).join("")}</table></td></tr>`;
-    const deja = new Set(une.map(e => e.u));
-    const courtes = (t, items) => { const l = items.filter(e => !deja.has(e.u)); if (!l.length) return ""; return `<tr><td class='px' style='padding:14px 40px 0;'><div style='${SERIF}font-size:17px;font-style:italic;color:${C.sarcelle};padding-bottom:3px;'>${t}</div>${l.slice(0, 6).map(e => `<div style='${SANS}font-size:14.5px;line-height:1.45;color:${C.vert};padding:4px 0;'>${lien(e.u, esc(e.t))}<span style='color:${C.clair};'> &middot; ${esc(e.c)}</span></div>`).join("")}${l.length > 6 ? `<div style='${SANS}font-size:13px;color:${C.gris};padding:4px 0;'>et ${l.length - 6} autres dans ${souligne(AG, "l'agenda")}</div>` : ""}</td></tr>`; };
-    for (const j of A.parJour) h += courtes(jourSem(j.d), j.items);
-    h += courtes("Tout le week-end", A.long);
-    h += bouton(AG, "Tout l'agenda &rarr;");
+    const deja = new Set(une.map(e => e.u)), SO = "https://paysdomer.fr/sorties.html";
+    const reste = [...A.parJour.map(j => [jourSem(j.d), j.items.filter(e => !deja.has(e.u)).length, `j-${j.d}`]), ["Tout le week-end", A.long.filter(e => !deja.has(e.u)).length, "week-end"]].filter(x => x[1]);
+    if (reste.length) h += `<tr><td class='px' style='padding:8px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${reste.map(([t, n, a], i) => `<tr><td style='padding:10px 0;${i < reste.length - 1 ? `border-bottom:1px solid ${C.filet};` : ""}'><a href='${SO}#${a}' style='text-decoration:none;'><span style='${SERIF}font-size:17px;font-style:italic;color:${C.sarcelle};'>${t}</span><span style='${SANS}font-size:14px;color:${C.gris};'> &nbsp;&middot;&nbsp; ${n} autre${n > 1 ? "s" : ""} sortie${n > 1 ? "s" : ""}&nbsp;&rarr;</span></a></td></tr>`).join("")}</table></td></tr>`;
+    h += bouton(`${SO}?utm_source=lettre`, "Toutes les sorties de la semaine &rarr;");
     h += note(`Dates et lieux repris des fiches de l'Office de tourisme du Pays de Saint-Omer. Les trois sorties à la une sont tirées par une règle fixe : une par jour, en variant les genres. Vérifiez horaires et réservations sur chaque fiche.`);
+    // la page publique des sorties de la semaine, refaite à chaque fabrication
+    const sem = ev => `<ul>${ev.map(e => `<li><a href="${esc(e.u)}">${esc(e.t)}</a><span> · ${esc([e.k, e.c, e.d2 > e.d1 ? `jusqu'au ${texte(jour(e.d2 + "T12:00:00Z"))}` : ""].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`;
+    const tous = D.agenda.map(e => { const m = e.t.split(/\s*[|│]\s*/); return m.length > 1 ? { ...e, k: m[0].trim(), t: m.slice(1).join(" – ").trim() } : { ...e, k: "" }; });
+    const duree = e => (new Date(e.d2) - new Date(e.d1)) / 864e5, jours7 = [...Array(7)].map((_, i) => plus(A.ven, i));
+    let corps = "";
+    for (const d of jours7) { const l = tous.filter(e => duree(e) <= 14 && e.d1 === d); if (l.length) corps += `<h2 id="j-${d}">${jourSem(d)}</h2>${sem(l)}`; }
+    const enCours = tous.filter(e => duree(e) <= 14 && e.d1 < A.ven && e.d2 >= A.ven), longs = tous.filter(e => duree(e) > 14);
+    const weLong = tous.filter(e => duree(e) <= 14 && (e.d1 < A.ven || (e.d1 === A.ven && e.d2 >= A.dim)) && e.d2 >= A.ven);
+    if (weLong.length) corps += `<h2 id="week-end">Tout le week-end</h2>${sem(weLong)}`;
+    if (longs.length) corps += `<h2 id="long-cours">Visites et rendez-vous au long cours</h2>${sem(longs)}`;
+    writeFileSync("sorties.html", `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les sorties de la semaine dans l'Audomarois — Pays d'Omer</title>
+<meta name="description" content="Toutes les sorties de la semaine à Saint-Omer et dans l'Audomarois, jour par jour, d'après les fiches de l'Office de tourisme.">
+<link rel="icon" href="/favicon.ico">
+<style>body{margin:0;background:#EDEAE1;color:#12332B;font-family:Georgia,serif}.page{max-width:640px;margin:0 auto;padding:28px 16px 48px}.tete{background:#12332B;text-align:center;padding:30px 20px 26px}.tete a{color:#F7F2E8;text-decoration:none;font-size:34px}.tete div{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:4px;color:#C2A05A;text-transform:uppercase;margin-top:12px}.carte{background:#F7F2E8;border:1px solid #E2DCCB;padding:22px 26px 30px}h1{font-size:26px;font-weight:normal;margin:8px 0 4px}h2{font-size:19px;font-style:italic;font-weight:normal;color:#2F6E78;border-top:2px solid #C2A05A;padding-top:12px;margin:28px 0 6px}ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-bottom:1px solid #E4DDCC;font-size:17px;line-height:1.35}li a{color:#12332B;text-decoration:none}li span{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6B7A72}.note{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6B7A72}.bouton{display:inline-block;margin-top:10px;background:#C2A05A;color:#12332B;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:13px 24px}</style></head>
+<body><div class="page"><div class="tete"><a href="/">Pays d&rsquo;Omer</a><div>Les sorties de la semaine</div></div><div class="carte">
+<h1>${tous.length} rendez-vous, du ${texte(jour(A.ven + "T12:00:00Z"))} au ${texte(jour(jours7[6] + "T12:00:00Z"))}</h1>
+<p class="note">Dates et lieux repris des fiches de l'Office de tourisme du Pays de Saint-Omer, relevées le ${texte(jourAn(NOW))}. Vérifiez horaires et réservations sur la fiche de chaque événement.</p>
+${corps}
+<p class="note" style="margin-top:28px">Chaque vendredi, la lettre de Pays d'Omer choisit trois sorties et résume la semaine dans l'Audomarois.<br><a class="bouton" href="/lettre.html?utm_source=sorties">Recevoir la lettre</a></p>
+</div></div></body></html>
+`);
   }
 
-  // — Le tableau de bord : trois cadrans —
-  const cadrans = [];
-  for (const c of (D.carburant?.items || []).filter(x => x.nom !== "SP98").slice(0, 2)) cadrans.push({ k: c.nom, v: `${prix3(c.prix)}&nbsp;€`, m: `${esc(c.ville)}<br>relevé le ${jour(c.maj)}` });
-  if (D.aa) cadrans.push({ k: "L'Aa à Wizernes", v: `${metres(D.aa.mm)}&nbsp;m`, m: `${D.aa.cm7 === null ? "" : D.aa.cm7 === 0 ? "stable sur 7 jours<br>" : `${D.aa.cm7 > 0 ? "+" : "−"}${Math.abs(D.aa.cm7)}&nbsp;cm en 7 jours<br>`}${VIGI[D.aa.niv] ? `<span style='color:${VIGI[D.aa.niv][1]};'>&#9679;</span> vigilance ${VIGI[D.aa.niv][0]}` : ""}` });
-  if (cadrans.length) {
-    h += rubrique("Le tableau de bord");
-    h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${cadrans.map((c, i) => `<td width='${Math.floor(100 / cadrans.length)}%' valign='top' align='center' style='background:${C.blanc};border:1px solid ${C.filet};${i ? "border-left:0;" : ""}padding:16px 6px 14px;'><div style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${c.k}</div><div class='cadran' style='${SERIF}font-size:27px;line-height:1.2;color:${C.vert};padding-top:6px;'>${c.v}</div><div style='${SANS}font-size:11.5px;line-height:1.45;color:${C.gris};padding-top:6px;'>${c.m}</div></td>`).join("")}</tr></table></td></tr>`;
-    if (D.aa?.serie?.length > 20) {
+  // — Votre week-end pratique : la météo, le plein, et l'Aa seulement quand elle monte —
+  const tuile = (c, i, n) => `<td width='${Math.floor(100 / n)}%' valign='top' align='center' style='background:${C.blanc};border:1px solid ${C.filet};${i ? "border-left:0;" : ""}padding:16px 6px 14px;'><div style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${c.k}</div><div class='cadran' style='${SERIF}font-size:27px;line-height:1.2;color:${C.vert};padding-top:6px;'>${c.v}</div><div style='${SANS}font-size:11.5px;line-height:1.45;color:${C.gris};padding-top:6px;'>${c.m}</div></td>`;
+  const rangee = l => l.length ? `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${l.map((c, i) => tuile(c, i, l.length)).join("")}</tr></table></td></tr>` : "";
+  const ciel = MW.map(x => ({ k: x.d === samedi ? "Samedi" : "Dimanche", v: `${Math.round(x.tmin)}°&nbsp;/&nbsp;${Math.round(x.tmax)}°`, m: `<b style='color:${C.vert};'>${CIEL(x.code)}</b><br>pluie ${Math.round(x.pluie ?? 0)}&nbsp;% &middot; rafales ${Math.round(x.rafales ?? 0)}&nbsp;km/h` }));
+  const plein = (D.carburant?.items || []).slice(0, aaMonte ? 2 : 3).map(c => ({ k: c.nom, v: `${prix3(c.prix)}&nbsp;€`, m: `${esc(c.ville)}<br>relevé le ${jour(c.maj)}` }));
+  if (aaMonte) plein.push({ k: "L'Aa à Wizernes", v: `${metres(D.aa.mm)}&nbsp;m`, m: `${D.aa.cm7 > 0 ? "+" : "−"}${Math.abs(D.aa.cm7)}&nbsp;cm en 7 jours${VIGI[D.aa.niv] ? `<br><span style='color:${VIGI[D.aa.niv][1]};'>&#9679;</span> vigilance ${VIGI[D.aa.niv][0]}` : ""}` });
+  if (ciel.length || plein.length) {
+    h += rubrique("Votre week-end pratique");
+    h += `<tr><td style='font-size:0;line-height:0;height:4px;'>&nbsp;</td></tr>` + rangee(ciel) + rangee(plein);
+    if (aaMonte && D.aa.serie?.length > 20) {
       const f = `lettre/img/aa-${iso(NOW)}.png`, s = D.aa.serie;
       mkdirSync("lettre/img", { recursive: true }); writeFileSync(f, courbe(s));
       h += `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td style='padding:14px 16px 4px;'><span style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>L'Aa à Wizernes, sept derniers jours</span><span style='${SANS}font-size:12px;color:${C.gris};'> &nbsp;entre ${metres(Math.min(...s))} et ${metres(Math.max(...s))}&nbsp;m</span></td></tr><tr><td style='padding:0;'><img src='${BASE}/${f}' width='518' alt="Courbe de la hauteur de l'Aa à Wizernes sur sept jours" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></td></tr><tr><td style='padding:4px 16px 12px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SANS}font-size:11px;color:${C.clair};'>il y a sept jours</td><td align='right' style='${SANS}font-size:11px;color:${C.clair};'>${jour(D.aa.date)}</td></tr></table></td></tr></table></td></tr>`;
     }
-    const adr = (D.carburant?.items || []).map(c => `${c.nom} : ${esc(c.adresse)}, ${esc(c.ville)}${c.nom === "SP98" ? ` (${prix3(c.prix)}&nbsp;€)` : ""}`).join(" &middot; ");
-    h += note(`${adr ? `Stations les moins chères de l'agglo. ${adr}. Source : prix-carburants.gouv.fr, prix déclarés par les stations. ` : ""}${D.aa ? `L'Aa : hauteur à l'échelle de la station, mesure du ${jour(D.aa.date)} (Hub'Eau)${D.aa.niv ? ", vigilance relevée sur Vigicrues à la fabrication de la lettre" : ""}. ${souligne("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "L'Aa en direct")}.` : ""}`);
+    const adr = (D.carburant?.items || []).map(c => `${c.nom} : ${esc(c.adresse)}, ${esc(c.ville)}`).join(" &middot; ");
+    h += note(`${ciel.length ? "Météo : prévisions Open-Meteo pour Saint-Omer, relevées à la fabrication de la lettre. " : ""}${adr ? `Carburants : stations les moins chères de l'agglo, prix déclarés sur prix-carburants.gouv.fr. ${adr}. ` : ""}${D.aa ? `L'Aa est à ${metres(D.aa.mm)}&nbsp;m à Wizernes${aaMonte ? "" : ", sans hausse notable"} : ${souligne("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "l'Aa en direct")}.` : ""}`);
+  }
+
+  // — Le palmarès : les 53 communes classées sur un critère, différent chaque semaine —
+  if (D.palmares) {
+    const P = D.palmares, vente = x => x.n >= 5;
+    const CRIT = [
+      { t: "Où le mètre carré est le plus cher", v: x => x.m2, ok: vente, f: v => `${euro(v)} le m²`, bas: "Le moins cher" },
+      { t: "Où il se vend le plus de maisons", v: x => x.n / x.pop * 1000, ok: vente, f: v => `${v.toFixed(1).replace(".", ",")} pour 1&nbsp;000 habitants`, bas: "Le marché le plus calme" },
+      { t: "Les communes les plus peuplées", v: x => x.pop, ok: () => true, f: v => `${nb(v)} habitants`, bas: "La moins peuplée" },
+      { t: "Où les maisons se vendent le plus cher", v: x => x.prix, ok: vente, f: v => euro(v), bas: "La moins chère" },
+    ], cr = CRIT[semaineISO() % CRIT.length];
+    const cl = P.communes.filter(cr.ok).map(x => ({ ...x, val: cr.v(x) })).sort((a, b) => b.val - a.val);
+    if (cl.length >= 8) {
+      const max = cl[0].val, sem = D.immo?.commune, rs = cl.findIndex(x => x.nom === sem);
+      const ligne = (x, r, dernier) => `<tr><td width='34' valign='top' style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}${SERIF}font-size:22px;font-style:italic;color:${C.or};'>${r}</td><td style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SERIF}font-size:17px;color:${C.vert};'><a href='https://paysdomer.fr/commune/${esc(x.slug)}.html?utm_source=lettre' style='color:${C.vert};text-decoration:none;'>${esc(x.nom)}</a></td><td align='right' style='${SANS}font-size:13px;color:${C.gris};white-space:nowrap;'>${cr.f(x.val)}</td></tr></table><table role='presentation' width='${Math.max(4, Math.round(x.val / max * 100))}%' cellpadding='0' cellspacing='0' style='margin-top:6px;'><tr><td style='background:${C.sarcelle};height:5px;line-height:5px;font-size:0;'>&nbsp;</td></tr></table></td></tr>`;
+      h += rubrique("Le palmarès", cr.t);
+      h += `<tr><td class='px' style='padding:8px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${cl.slice(0, 5).map((x, i) => ligne(x, i + 1, i === 4)).join("")}</table></td></tr>`;
+      const bas = cl[cl.length - 1];
+      h += `<tr><td class='px' style='padding:12px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>${cr.bas} : <b style='color:${C.vert};'>${esc(bas.nom)}</b>, ${cr.f(bas.val)} (${cl.length}<sup>e</sup>).${rs >= 5 && rs < cl.length - 1 ? ` ${esc(sem)}, commune de la semaine, est ${rs + 1}<sup>e</sup>.` : ""}</p></td></tr>`;
+      h += note(`${cl.length} communes classées sur 53${cr.ok === vente ? ` : celles qui comptent moins de cinq ventes de maisons en ${P.an} sont écartées. Prix médians des maisons vendues en ${P.an}, source Demandes de valeurs foncières, calcul Pays d'Omer` : `. Population totale en vigueur en 2026, source Insee`}. ${souligne("https://paysdomer.fr/communes.html?utm_source=lettre", "Les 53 fiches communes")}.`);
+    }
   }
 
   // — Ça bouge : seulement les enseignes qu'un habitant peut croiser —
@@ -413,6 +513,18 @@ function page(D) {
     h += rubrique("Lu ailleurs");
     h += lignes(D.revue.map(a => ({ k: `${esc(a.media)} &middot; ${jour(a.date)}`, t: lien(a.url, esc(a.t)) })));
     h += note("Titres et liens repris tels quels. Les articles appartiennent aux journaux cités : certains sont réservés à leurs abonnés.");
+  }
+
+  // — La question aux lecteurs : un clic, résultat la semaine suivante —
+  if (D.question) {
+    const Q = D.question;
+    h += rubrique("La question de la semaine", esc(Q.q.q));
+    h += `<tr><td class='px' style='padding:12px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${Q.q.choix.map((c, i) => `<tr><td style='padding:0 0 6px;'><a href='https://paysdomer.fr/jeux/question.html?s=${Q.tag}&amp;q=${esc(Q.q.id)}&amp;c=${i}' style='display:block;background:${C.blanc};border:1px solid ${C.or};padding:13px 16px;${SERIF}font-size:17px;color:${C.vert};text-decoration:none;'>${esc(c)}<span style='float:right;color:${C.or};'>&rarr;</span></a></td></tr>`).join("")}</table></td></tr>`;
+    if (Q.avant) {
+      const tot = Q.avant.votes.reduce((a, b) => a + b, 0), g = Q.avant.votes.indexOf(Math.max(...Q.avant.votes));
+      h += `<tr><td class='px' style='padding:10px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>La semaine dernière, à «&nbsp;${esc(Q.avant.q.q)}&nbsp;», vous avez répondu <b style='color:${C.vert};'>${esc(Q.avant.q.choix[g].toLowerCase())}</b> à ${Math.round(Q.avant.votes[g] / tot * 100)}&nbsp;% (${tot}&nbsp;réponses).</p></td></tr>`;
+    }
+    h += note("Un clic suffit. Le vote est anonyme : seul le nombre de réponses par choix est compté. Résultat vendredi prochain.");
   }
 
   // — Le jeu : chaque réponse est un lien vers la page qui donne le résultat —
@@ -494,7 +606,7 @@ let D;
 if (DONNEES) D = JSON.parse(readFileSync(DONNEES, "utf8"));
 else {
   D = {};
-  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue], ["jeu", jeu]]) {
+  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["palmares", () => palmares(D.immo?.an)], ["meteo", meteo], ["question", question], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue], ["jeu", jeu]]) {
     try { D[nom] = await f(); } catch (e) { D[nom] = null; log(nom, `ÉCHEC, rubrique omise : ${e.message}`); }
   }
   writeFileSync("lettre/derniere.json", JSON.stringify({ fabrication: NOW.toISOString(), ...D }, null, 1));
