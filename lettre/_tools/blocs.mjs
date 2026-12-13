@@ -204,7 +204,7 @@ async function palmares(an) {
 
 // ——— Météo du week-end à Saint-Omer (Open-Meteo, prévisions libres de droits avec mention). ———
 async function meteo() {
-  const j = await lireJSON("https://api.open-meteo.com/v1/forecast?latitude=50.75&longitude=2.26&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=4", "meteo");
+  const j = await lireJSON("https://api.open-meteo.com/v1/forecast?latitude=50.75&longitude=2.26&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=8", "meteo");
   const d = j.daily, jours = d.time.map((t, i) => ({ d: t, code: d.weather_code[i], tmin: d.temperature_2m_min[i], tmax: d.temperature_2m_max[i], pluie: d.precipitation_probability_max[i], rafales: d.wind_gusts_10m_max[i] }));
   log("meteo", jours.map(x => `${x.d} code ${x.code} ${x.tmin}/${x.tmax}`).join(" ; "));
   return jours.length ? jours : null;
@@ -388,7 +388,7 @@ function page(D) {
   const MW = (D.meteo || []).filter(x => x.d === samedi || x.d === dimanche);
   const aaMonte = D.aa && (D.aa.niv >= 2 || D.aa.cm7 >= 10);
   if (aaMonte) ess.push(`L'Aa est à <b>${metres(D.aa.mm)}&nbsp;m</b> à Wizernes${D.aa.cm7 > 0 ? `, en hausse de ${D.aa.cm7}&nbsp;cm en sept jours` : ""}${VIGI[D.aa.niv] ? `, vigilance ${VIGI[D.aa.niv][0]}` : ""}.`);
-  else if (MW[0]) ess.push(`Samedi : <b>${CIEL(MW[0].code).toLowerCase()}</b>, de ${Math.round(MW[0].tmin)} à ${Math.round(MW[0].tmax)}&nbsp;°C.`);
+  else if (MW[0]) ess.push(`${jourSem(MW[0].d).split(" ")[0]} : <b>${CIEL(MW[0].code).toLowerCase()}</b>, de ${Math.round(MW[0].tmin)} à ${Math.round(MW[0].tmax)}&nbsp;°C.`);
   if (D.entreprises && ess.length < 4) ess.push(`<b>${pluriel(D.entreprises.crea.length, "société créée", "sociétés créées")}</b> et ${pluriel(D.entreprises.ventes.length, "fonds cédé", "fonds cédés")} en dix jours.`);
   if (ess.length) h += `<tr><td class='px' style='padding:30px 40px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>L'essentiel en trente secondes</div><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:6px;'>${ess.slice(0, 4).map(l => `<tr><td width='18' valign='top' style='${SERIF}font-size:18px;line-height:1.5;color:${C.or};padding-top:6px;'>&bull;</td><td style='${SERIF}font-size:18px;line-height:1.5;color:${C.vert};padding-top:6px;'>${l}</td></tr>`).join("")}</table></td></tr>`;
 
@@ -454,7 +454,7 @@ ${corps}
   // — Votre week-end pratique : la météo, le plein, et l'Aa seulement quand elle monte —
   const tuile = (c, i, n) => `<td width='${Math.floor(100 / n)}%' valign='top' align='center' style='background:${C.blanc};border:1px solid ${C.filet};${i ? "border-left:0;" : ""}padding:16px 6px 14px;'><div style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${c.k}</div><div class='cadran' style='${SERIF}font-size:27px;line-height:1.2;color:${C.vert};padding-top:6px;'>${c.v}</div><div style='${SANS}font-size:11.5px;line-height:1.45;color:${C.gris};padding-top:6px;'>${c.m}</div></td>`;
   const rangee = l => l.length ? `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${l.map((c, i) => tuile(c, i, l.length)).join("")}</tr></table></td></tr>` : "";
-  const ciel = MW.map(x => ({ k: x.d === samedi ? "Samedi" : "Dimanche", v: `${Math.round(x.tmin)}°&nbsp;/&nbsp;${Math.round(x.tmax)}°`, m: `<b style='color:${C.vert};'>${CIEL(x.code)}</b><br>pluie ${Math.round(x.pluie ?? 0)}&nbsp;% &middot; rafales ${Math.round(x.rafales ?? 0)}&nbsp;km/h` }));
+  const ciel = MW.map(x => ({ k: jourSem(x.d).split(" ")[0], v: `${Math.round(x.tmin)}°&nbsp;/&nbsp;${Math.round(x.tmax)}°`, m: `<b style='color:${C.vert};'>${CIEL(x.code)}</b><br>pluie ${Math.round(x.pluie ?? 0)}&nbsp;% &middot; rafales ${Math.round(x.rafales ?? 0)}&nbsp;km/h` }));
   const plein = (D.carburant?.items || []).slice(0, aaMonte ? 2 : 3).map(c => ({ k: c.nom, v: `${prix3(c.prix)}&nbsp;€`, m: `${esc(c.ville)}<br>relevé le ${jour(c.maj)}` }));
   if (aaMonte) plein.push({ k: "L'Aa à Wizernes", v: `${metres(D.aa.mm)}&nbsp;m`, m: `${D.aa.cm7 > 0 ? "+" : "−"}${Math.abs(D.aa.cm7)}&nbsp;cm en 7 jours${VIGI[D.aa.niv] ? `<br><span style='color:${VIGI[D.aa.niv][1]};'>&#9679;</span> vigilance ${VIGI[D.aa.niv][0]}` : ""}` });
   if (ciel.length || plein.length) {
@@ -481,7 +481,7 @@ ${corps}
     const cl = P.communes.filter(cr.ok).map(x => ({ ...x, val: cr.v(x) })).sort((a, b) => b.val - a.val);
     if (cl.length >= 8) {
       const max = cl[0].val, sem = D.immo?.commune, rs = cl.findIndex(x => x.nom === sem);
-      const ligne = (x, r, dernier) => `<tr><td width='34' valign='top' style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}${SERIF}font-size:22px;font-style:italic;color:${C.or};'>${r}</td><td style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SERIF}font-size:17px;color:${C.vert};'><a href='https://paysdomer.fr/commune/${esc(x.slug)}.html?utm_source=lettre' style='color:${C.vert};text-decoration:none;'>${esc(x.nom)}</a></td><td align='right' style='${SANS}font-size:13px;color:${C.gris};white-space:nowrap;'>${cr.f(x.val)}</td></tr></table><table role='presentation' width='${Math.max(4, Math.round(x.val / max * 100))}%' cellpadding='0' cellspacing='0' style='margin-top:6px;'><tr><td style='background:${C.sarcelle};height:5px;line-height:5px;font-size:0;'>&nbsp;</td></tr></table></td></tr>`;
+      const ligne = (x, r, dernier) => `<tr><td width='34' valign='top' style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}${SERIF}font-size:22px;font-style:italic;color:${C.or};'>${r}</td><td style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SERIF}font-size:17px;color:${C.vert};'><a href='https://paysdomer.fr/commune/${esc(x.slug)}.html?utm_source=lettre' style='color:${C.vert};text-decoration:none;'>${esc(x.nom)}</a></td><td align='right' style='${SANS}font-size:13px;color:${C.gris};white-space:nowrap;'>${cr.f(x.val)}${cr.ok === vente ? `<span style='color:${C.clair};'> &middot; ${x.n} ventes</span>` : ""}</td></tr></table><table role='presentation' width='${Math.max(4, Math.round(x.val / max * 100))}%' cellpadding='0' cellspacing='0' style='margin-top:6px;'><tr><td style='background:${C.sarcelle};height:5px;line-height:5px;font-size:0;'>&nbsp;</td></tr></table></td></tr>`;
       h += rubrique("Le palmarès", cr.t);
       h += `<tr><td class='px' style='padding:8px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${cl.slice(0, 5).map((x, i) => ligne(x, i + 1, i === 4)).join("")}</table></td></tr>`;
       const bas = cl[cl.length - 1];
