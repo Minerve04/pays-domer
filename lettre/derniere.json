@@ -1,5 +1,5 @@
 {
- "fabrication": "2026-12-13T17:20:41.982Z",
+ "fabrication": "2026-12-13T17:23:24.881Z",
  "agenda": [
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-parcours-de-visite-du-musee-sandelin-saint-omer-fr-3946094/",
@@ -484,11 +484,11 @@
  },
  "photo": {
   "commune": "Éperlecques",
-  "titre": "Éperlecques (Pas-de-Calais, Fr) city limit sign",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/%C3%89perlecques_%28Pas-de-Calais%2C_Fr%29_city_limit_sign.JPG/1280px-%C3%89perlecques_%28Pas-de-Calais%2C_Fr%29_city_limit_sign.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "page": "https://commons.wikimedia.org/wiki/File:%C3%89perlecques_(Pas-de-Calais,_Fr)_city_limit_sign.JPG",
-  "auteur": "Havang(nl)",
-  "licence": "CC0"
+  "titre": "Éperlecques Blockhaus face",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/%C3%89perlecques_Blockhaus_face.jpg/1280px-%C3%89perlecques_Blockhaus_face.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89perlecques_Blockhaus_face.jpg",
+  "auteur": "Velvet",
+  "licence": "CC BY-SA 4.0"
  },
  "carburant": {
   "stations": 14,
@@ -730,32 +730,7 @@
   ]
  },
  "radar": null,
- "revue": [
-  {
-   "t": "Football Gambardella : Saint-Omer veut faire sauter le bouchon rémois",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRVhJUTZrUmRhNTlrSms0MElzLTR6eWZ2LUtOT1FZN25PYTJHUmN0NzlmanR4azZ2cEdPdkhFZjFaY2NvNXJVZGdJUHJFdHRfNU5FY185VVdWVTZNcGw3dXRfRzVjWUJybkNwZ3NhbkEzM0ZyT1lEWndQRDhQb0toYlFwN2hmSEUxa1I0bUNWckNVblFHLUFTUm4walJxQVozWFhQdndfUEI1ODN4ZzQ2Ng?oc=5",
-   "media": "La Voix du Nord",
-   "date": "2026-12-12T13:15:04.000Z"
-  },
-  {
-   "t": "Foot, Saint-Omer : Cyrille Strobbe rend hommage à son staff, ses adjoints",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTXlySDlDTDhMTUZmTXl5aXlCZ3hsUXBpNERnZWRvMHNsNjBWRWl1MG9zR1NiNURZcGhGbW5JLWFLRXp4WEFiQ0t2U2NCZG9NVk1fMHdMQU5seEpvNlh6N20zV0RKYW1NMFFnYUFEdm9Ed2xCSzhXZl9wRXBVS0lBUWxqTk05azU4SlhjMXBLMlJ3T1ZWdTlR?oc=5",
-   "media": "Delta FM",
-   "date": "2026-12-11T16:17:00.000Z"
-  },
-  {
-   "t": "Rink-hockey : pour Saint-Omer, un nul qui vaut une victoire face à Igualada",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQnlMTkxJUkdXVS02bV9QaUlFVkt3a2h1ZERvZFlzYjRWOGZ4U2dNUDd4Mjd4RURxdV84ZGRtRzdNQ1ZOb2pWSWk1Ymt3VTA5cnRIcmNMNDlFX1FjUXpLODg3MDNWR213dVhwUVJtUC1hLXlfWFJJdm85bVNIUElVTklqcXFMVk9ta2E3dnYzUTZka3BUUlBlZEtnTVlRWG1HT0ttNjJRYVBqNXNLTUtXSmV0Y3JCTlVsVTU1Y0Q1TjRUZUE?oc=5",
-   "media": "La Voix du Nord",
-   "date": "2026-12-10T21:24:34.000Z"
-  },
-  {
-   "t": "Saint-Omer : Saint-Nicolas a rendu visite aux enfants",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOVozZVl3RGxtZEo3MnV0S0V1M1BFNFNsdHdaZEhlTzVYYnZwWG03Rlpoa000eVdRaFlrWk9hYzgzNTRWcU5HaC1XdzhRazNxVnZ2QWJsMkZEU29FdVZUQmFnVnlNQmtRRnE2OGxreVNlWGd3WW0wVXR5QkRlaWN2dUtUajRIbTNJTlF5Ym1DVU5hSHp5aU9Cb21VRlFoQ01YdVVVT1F3?oc=5",
-   "media": "Nord Littoral",
-   "date": "2026-12-08T16:41:10.000Z"
-  }
- ],
+ "revue": null,
  "jeu": {
   "q": {
    "q": "Combien de communes compte l'agglomération du Pays de Saint-Omer ?",
