@@ -1,0 +1,11 @@
+{
+ "_lisezmoi": "Questions aux lecteurs de la lettre du vendredi, une par semaine (rang = numéro de semaine ISO modulo la longueur de la liste). Trois choix chacune. Pas de question politique ou partisane. Les votes sont comptés sans donnée personnelle (compteur anonyme par choix).",
+ "liste": [
+  {"id": "q1", "q": "Que voulez-vous lire en plus dans cette lettre ?", "choix": ["Les travaux et la circulation", "Les offres d'emploi", "Les bonnes tables"]},
+  {"id": "q2", "q": "Le week-end, vous êtes plutôt…", "choix": ["Marais", "Centre-ville", "Forêt et campagne"]},
+  {"id": "q3", "q": "Pour vos courses du quotidien, vous allez surtout…", "choix": ["Au marché", "Chez les commerçants", "En grande surface"]},
+  {"id": "q4", "q": "Comment venez-vous le plus souvent à Saint-Omer ?", "choix": ["En voiture", "À pied ou à vélo", "En bus ou en train"]},
+  {"id": "q5", "q": "Quand lisez-vous cette lettre ?", "choix": ["Le vendredi matin", "Le vendredi soir", "Pendant le week-end"]},
+  {"id": "q6", "q": "Votre saison préférée dans l'Audomarois ?", "choix": ["Le printemps", "L'été", "L'automne ou l'hiver"]}
+ ]
+}

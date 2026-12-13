@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La question de la semaine — Pays d'Omer</title>
+<meta name="description" content="La question de la semaine de la lettre du vendredi de Pays d'Omer : votre réponse et celles des autres lecteurs.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<style>
+  body{margin:0;background:#EDEAE1;color:#12332B;font-family:Georgia,serif;}
+  .page{max-width:560px;margin:0 auto;padding:28px 16px 48px;}
+  .tete{background:#12332B;text-align:center;padding:30px 20px 26px;}
+  .tete a{color:#F7F2E8;text-decoration:none;font-size:34px;}
+  .tete div{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:4px;color:#C2A05A;text-transform:uppercase;margin-top:12px;}
+  .carte{background:#F7F2E8;border:1px solid #E2DCCB;padding:30px 26px 34px;}
+  .sur{font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2.5px;color:#C2A05A;text-transform:uppercase;}
+  h1{font-size:25px;line-height:1.3;font-weight:normal;margin:10px 0 22px;}
+  .choix a,.ligne{display:block;position:relative;margin-bottom:8px;border:1px solid #C2A05A;background:#FFFDF8;padding:14px 16px;font-size:18px;color:#12332B;text-decoration:none;overflow:hidden;}
+  .ligne.moi{border-width:2px;}
+  .barre{position:absolute;left:0;top:0;bottom:0;background:#DCE8E6;z-index:0;}
+  .ligne span{position:relative;z-index:1;}
+  .ligne .pc{float:right;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#2F6E78;font-weight:bold;}
+  .detail{font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6B7A72;margin:14px 0 0;}
+  .suite{margin-top:28px;border-top:1px solid #E4DDCC;padding-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6B7A72;}
+  .bouton{display:inline-block;margin-top:12px;background:#C2A05A;color:#12332B;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:13px 24px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tete"><a href="/">Pays d&rsquo;Omer</a><div>La question de la semaine</div></div>
+  <div class="carte">
+    <div class="sur">Votre avis en un clic</div>
+    <h1 id="q">…</h1>
+    <div id="zone" class="choix"></div>
+    <p class="detail" id="detail"></p>
+    <div class="suite">
+      Le vote est anonyme : seul le nombre de réponses par choix est compté, sans nom ni adresse. Le résultat paraît dans la lettre du vendredi suivant.
+      <br><a class="bouton" href="/lettre.html?utm_source=question">Recevoir la lettre</a>
+    </div>
+  </div>
+</div>
+<script>
+(async function(){
+  var API = "https://abacus.jasoncameron.dev", NS = "paysdomer";
+  var p = new URLSearchParams(location.search), s = (p.get("s") || "").replace(/[^0-9]/g, "").slice(0, 8), id = p.get("q") || "", c = p.has("c") ? parseInt(p.get("c"), 10) : -1;
+  var q = document.getElementById("q"), zone = document.getElementById("zone"), detail = document.getElementById("detail");
+  function lire(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  async function compte(action, i){ var r = await fetch(API + "/" + action + "/" + NS + "/v-" + s + "-" + i); if (!r.ok) return 0; return (await r.json()).value || 0; }
+  try {
+    var L = (await (await fetch("/lettre/questions.json")).json()).liste, d = L.find(function(x){ return x.id === id; });
+    if (!d || s.length !== 8) { q.textContent = "Cette question n'est plus ouverte."; return; }
+    q.textContent = d.q;
+    var cle = "pdo-vote-" + s, deja = lire(cle), moi = deja !== null ? parseInt(deja, 10) : -1;
+    if (moi < 0 && !(c >= 0 && c < d.choix.length)) {
+      d.choix.forEach(function(t, i){ var a = document.createElement("a"); a.textContent = t; a.href = "?s=" + s + "&q=" + id + "&c=" + i; zone.appendChild(a); });
+      return;
+    }
+    var votes = [0, 0, 0], ok = true;
+    try {
+      if (moi < 0) { moi = c; ecrire(cle, String(c)); await compte("hit", c); }
+      for (var i = 0; i < d.choix.length; i++) votes[i] = await compte("get", i);
+    } catch (e) { ok = false; }
+    var tot = votes.reduce(function(a, b){ return a + b; }, 0);
+    zone.className = "";
+    d.choix.forEach(function(t, i){
+      var l = document.createElement("div"); l.className = "ligne" + (i === moi ? " moi" : "");
+      var pc = tot ? Math.round(votes[i] / tot * 100) : 0;
+      var b = document.createElement("div"); b.className = "barre"; b.style.width = (ok && tot ? pc : 0) + "%";
+      var a = document.createElement("span"); a.textContent = t + (i === moi ? "  ✓" : "");
+      var n = document.createElement("span"); n.className = "pc"; n.textContent = ok && tot ? pc + " %" : "";
+      l.appendChild(b); l.appendChild(a); l.appendChild(n); zone.appendChild(l);
+    });
+    detail.textContent = ok ? "Merci. " + tot + (tot > 1 ? " réponses" : " réponse") + " pour l'instant." : "Merci, votre réponse est notée. Le décompte n'a pas pu être affiché.";
+  } catch (e) { q.textContent = "La question n'a pas pu être chargée."; }
+})();
+</script>
+</body>
+</html>
