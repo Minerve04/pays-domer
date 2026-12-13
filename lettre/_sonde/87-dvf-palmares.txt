@@ -1,0 +1,24 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62567.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-795630,2025-01-22,000001,Vente,800,,,VC VIEILLE RUE,0061,62890,62567,Mentque-Nortbécourt,62,,,62567000ZH0013,,,,,,,,,,,,,0,,,,,T,terres,,,2009,2.076913,50.764178
+2025-796379,2025-02-26,000001,Vente,115146.16,,,LE VIEUX MOULIN,B060,62890,62567,Mentque-Nortbécourt,62,,,625670000B0006,,,,,,,,,,,,,0,,,,,T,terres,,,5910,2.116043,50.778314
+2025-796379,2025-02-26,000001,Vente,115146.16,,,LE VIEUX MOULIN,B060,62890,62567,Mentque-Nortbécourt,62,,,625670000B0007,,,,,,,,,,,,,0,,,,,P,prés,,,3220,2.114418,50.777085
+2025-796581,2025-03-11,000001,Vente,209000,,,HAM DE NORTBECOURT,B036,62890,62567,Mentque-Nortbécourt,62,,,625670000C0137,,,,,,,,,,,,,0,,,,,J,jardins,,,590,2.091662,50.77055
+2025-796581,2025-03-11,000001,Vente,209000,,,HAM DE NORTBECOURT,B036,62890,62567,Mentque-Nortbécourt,62,,,625670000C0138,,,,,,,,,,,,,0,,,,,P,prés,,,570,2.091942,50.7705
+2025-796581,2025-03-11,000001,Vente,209000,66,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0560,,,,,,,,,,,,,0,1,Maison,171,6,S,sols,,,512,2.092344,50.770721
+2025-796581,2025-03-11,000001,Vente,209000,66,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0560,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,512,2.092344,50.770721
+2025-796581,2025-03-11,000001,Vente,209000,66,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0560,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,512,2.092344,50.770721
+2025-796581,2025-03-11,000001,Vente,209000,98,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0561,,,,,,,,,,,,,0,,,,,S,sols,,,488,2.092193,50.770643
+2025-796581,2025-03-11,000001,Vente,209000,98,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0561,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,195,2.092193,50.770643
+2025-799018,2025-05-19,000001,Vente,293000,,,LA WATTINE,B063,62890,62567,Mentque-Nortbécourt,62,,,625670000D0373,,,,,,,,,,,,,0,,,,,S,sols,,,327,2.066164,50.756382
+2025-799018,2025-05-19,000001,Vente,293000,195,,RUE DES FOURS LA WATTINE,0025,62890,62567,Mentque-Nortbécourt,62,,,625670000D0376,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,893,2.065877,50.756521
+2025-799018,2025-05-19,000001,Vente,293000,195,,RUE DES FOURS LA WATTINE,0025,62890,62567,Mentque-Nortbécourt,62,,,625670000D0376,,,,,,,,,,,,,0,1,Maison,152,6,S,sols,,,893,2.065877,50.756521
+2025-803009,2025-09-30,000001,Vente,239900,20,,RUE LAMBERT,0033,62890,62567,Mentque-Nortbécourt,62,,,625670000B0468,,,,,,,,,,,,,0,1,Maison,140,4,S,sols,,,821,2.09279,50.770532
+2025-803203,2025-10-13,000001,Vente,147000,,,LE VILLAGE,B062,62890,62567,Mentque-Nortbécourt,62,,,625670000A0223,,,,,,,,,,,,,0,,,,,P,prés,,,810,2.08309,50.782172
+2025-803203,2025-10-13,000001,Vente,147000,,,LE VILLAGE,B062,62890,62567,Mentque-Nortbécourt,62,,,625670000A0224,,,,,,,,,,,,,0,,,,,J,jardins,,,360,2.083507,50.781956
+2025-803203,2025-10-13,000001,Vente,147000,8,,RUE D AMONT,0003,62890,62567,Mentque-Nortbécourt,62,,,625670000A0225,,,,,,,,,,,,,0,1,Maison,91,6,S,sols,,,595,2.083629,50.781866
+2025-803349,2025-10-14,000001,Vente,170000,208,,RUE PRINCIPALE,0045,62890,62567,Mentque-Nortbécourt,62,,,625670000C0145,,,,,,,,,,,,,0,1,Maison,132,6,S,sols,,,1440,2.091248,50.770028
+2025-803349,2025-10-14,000001,Vente,170000,,,HAM DE NORTBECOURT,B036,62890,62567,Mentque-Nortbécourt,62,,,625670000C0703,,,,,,,,,,,,,0,,,,,S,sols,,,60,2.091075,50.769944
+2025-803780,2025-10-17,000001,Vente,8445,,,LE RIETZ A CAILLOUX,B051,62890,62567,Mentque-Nortbécourt,62,,,625670000C0283,,,,,,,,,,,,,0,,,,,T,terres,,,3560,2.097005,50.766076
+2025-803780,2025-10-17,000001,Vente,8445,,,LE RIETZ A CAILLOUX,B051,62890,62567,Mentque-Nortbécourt,62,,,625670000C0295,,,,,,,,,,,,,0,,,,,T,terres,,,2070,2.098091,50.765746

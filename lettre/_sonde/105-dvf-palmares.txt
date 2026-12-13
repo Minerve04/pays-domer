@@ -1,0 +1,15 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62095.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-796058,2025-02-20,000001,Vente,50000,33,,RTE DE BOULOGNE,0005,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0159,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1310,2.226701,50.540687
+2025-796058,2025-02-20,000001,Vente,50000,33,,RTE DE BOULOGNE,0005,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0159,,,,,,,,,,,,,0,1,Maison,71,4,S,sols,,,1310,2.226701,50.540687
+2025-796058,2025-02-20,000001,Vente,50000,,,LE VILLAGE,B018,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0160,,,,,,,,,,,,,0,,,,,J,jardins,POTAG,Jardin potager,620,2.226443,50.54048
+2025-796058,2025-02-20,000001,Vente,50000,,,LE VILLAGE,B018,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0161,,,,,,,,,,,,,0,,,,,S,sols,,,55,2.226499,50.54095
+2025-796058,2025-02-20,000001,Vente,50000,,,LE VILLAGE,B018,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0162,,,,,,,,,,,,,0,,,,,S,sols,,,1990,2.226181,50.540709
+2025-796058,2025-02-20,000001,Vente,50000,,,LE VILLAGE,B018,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0162,,,,,,,,,,,,,0,,,,,P,prés,,,2653,2.226181,50.540709
+2025-796060,2025-02-20,000001,Vente,73500,20,,RTE DE BOULOGNE,0005,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0108,,,,,,,,,,,,,0,1,Maison,70,3,S,sols,,,978,2.228297,50.540471
+2025-796469,2025-03-11,000001,Vente,1200,,,BOIS DE BEAUMETZ,B002,62960,62095,Beaumetz-lès-Aire,62,,,62095000ZE0044,,,,,,,,,,,,,0,,,,,P,prés,,,2139,2.226983,50.545917
+2025-796512,2025-02-26,000002,Vente,80000,7,,RUE D AIRE,0002,62960,62095,Beaumetz-lès-Aire,62,,,62095000AB0315,,,,,,,,,,,,,0,1,Maison,104,5,,,,,,2.230024,50.541366
+2025-797350,2025-04-07,000001,Vente,1500,,,ENTRE DEUX CHEMINS,B011,62960,62095,Beaumetz-lès-Aire,62,,,62095000ZC0014,,,,,,,,,,,,,0,,,,,T,terres,,,2232,2.20299,50.549681
+2025-802831,2025-09-09,000001,Vente,13120,,,FLAQUE AUX ANNETTES,B012,62960,62095,Beaumetz-lès-Aire,62,,,62095000ZH0050,,,,,,,,,,,,,0,,,,,T,terres,,,3963,2.213545,50.535261
+2025-802831,2025-09-09,000001,Vente,13120,,,FLAQUE AUX ANNETTES,B012,62960,62095,Beaumetz-lès-Aire,62,,,62095000ZH0050,,,,,,,,,,,,,0,,,,,T,terres,,,35668,2.213545,50.535261

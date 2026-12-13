@@ -1,0 +1,42 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62757.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-794931,2025-01-09,000001,Vente,126000,16,,RUE PASTEUR,0630,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AI0026,,,,,,,,,,,,,0,1,Maison,90,5,S,sols,,,300,2.240787,50.753807
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,2,Appartement,42,2,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,2,Appartement,65,3,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,2,Appartement,64,3,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,28,0,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,338,2.235182,50.755624
+2025-794935,2025-01-02,000001,Vente,195000,30,,RUE DE CALAIS,0120,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0051,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,338,2.235182,50.755624
+2025-794949,2025-01-07,000001,Vente,143900,2,,RUE ABEL BERTRAM,0020,62500,62757,Saint-Martin-lez-Tatinghem,62,,,627570000B0482,,,,,,,,,,,,,0,1,Maison,73,4,S,sols,,,297,2.240067,50.745876
+2025-794965,2025-01-16,000001,Vente,175516.66,1,,RUE DES FLANDRES,0360,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZD0078,,,8,,,,,,,,,,1,2,Appartement,64,3,,,,,,2.242702,50.74745
+2025-795091,2025-01-20,000001,Vente,400000,,,LE VILLAGE,B044,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AD0682,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,61,2.209403,50.744529
+2025-795091,2025-01-20,000001,Vente,400000,2,,ALL DES CERISIERS,0210,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AD0697,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,597,2.209215,50.744724
+2025-795091,2025-01-20,000001,Vente,400000,2,,ALL DES CERISIERS,0210,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AD0697,,,,,,,,,,,,,0,1,Maison,145,4,S,sols,,,597,2.209215,50.744724
+2025-795091,2025-01-20,000001,Vente,400000,,,ALL DES CERISIERS,0210,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AD0698,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,132,2.209384,50.744564
+2025-795091,2025-01-20,000001,Vente,400000,,,LE VILLAGE,B044,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AD0717,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,104,2.209415,50.744488
+2025-795370,2025-01-31,000001,Vente,900000,6363,,LE BRAS,B004,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZC0071,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,769,0,S,sols,,,1500,2.221233,50.758719
+2025-795370,2025-01-31,000001,Vente,900000,6363,,LE BRAS,B004,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZC0071,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,,0,S,sols,,,1500,2.221233,50.758719
+2025-795370,2025-01-31,000001,Vente,900000,6363,,LE BRAS,B004,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZC0071,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,406,0,S,sols,,,1500,2.221233,50.758719
+2025-795370,2025-01-31,000001,Vente,900000,6374,,LE BRAS,B004,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZC0072,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,,,S,sols,,,4195,2.220761,50.758555
+2025-795370,2025-01-31,000001,Vente,900000,6374,,LE BRAS,B004,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZC0072,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,421,0,S,sols,,,4195,2.220761,50.758555
+2025-795376,2025-01-29,000001,Vente,176000,33,,RUE PROFONDE,0871,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AE0203,,,,,,,,,,,,,0,1,Maison,137,6,S,sols,,,1105,2.20293,50.740461
+2025-795413,2025-02-04,000001,Vente,84120,,,LE FOND SQUIN,B007,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZB0054,,,,,,,,,,,,,0,,,,,T,terres,,,3455,2.219536,50.763559
+2025-795413,2025-02-04,000001,Vente,84120,,,LE FOND SQUIN,B007,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZB0054,,,,,,,,,,,,,0,,,,,T,terres,,,10365,2.219536,50.763559
+2025-795543,2025-01-31,000001,Vente,9000,6276,,CHE DU TOURNIQUET,B035,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AH0024,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,18,2.247326,50.756446
+2025-795652,2025-02-04,000001,Vente,109000,13,B,RUE DE BOULOGNE (ANCIEN.RN 42),0080,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AC0082,,,,,,,,,,,,,0,1,Maison,56,3,S,sols,,,103,2.234332,50.754836
+2025-795652,2025-02-04,000001,Vente,109000,13,A,RUE DE BOULOGNE (ANCIEN.RN 42),0080,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AC0083,,,,,,,,,,,,,0,1,Maison,52,3,S,sols,,,92,2.234399,50.754874
+2025-795665,2025-01-17,000001,Vente,175420,28,,RUE PROFONDE,0871,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757807AE0201,,,,,,,,,,,,,0,1,Maison,98,4,S,sols,,,457,2.207016,50.741449
+2025-795677,2025-02-05,000001,Vente,175500,30,,RUE DU VAL STE ALDEGONDE,0800,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZD0087,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,302,2.242637,50.748427
+2025-795677,2025-02-05,000001,Vente,175500,30,,RUE DU VAL STE ALDEGONDE,0800,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZD0087,,,,,,,,,,,,,0,1,Maison,87,5,S,sols,,,302,2.242637,50.748427
+2025-795677,2025-02-05,000001,Vente,175500,5,G,RUE DE LORRAINE,0540,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZD0138,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,18,2.241545,50.748544
+2025-795981,2025-02-06,000001,Vente,151000,9,,RUE DES ESCUTES,0350,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0396,,,,,,,,,,,,,0,1,Maison,79,4,S,sols,,,173,2.240268,50.756424
+2025-796016,2025-02-19,000001,Vente,130500,90,,RUE DU NOIR CORNET,0615,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZA0173,,,,,,,,,,,,,0,1,Maison,59,1,J,jardins,,,553,2.226281,50.767742
+2025-796016,2025-02-19,000001,Vente,130500,90,,RUE DU NOIR CORNET,0615,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000ZA0173,,,,,,,,,,,,,0,1,Maison,59,1,S,sols,,,299,2.226281,50.767742
+2025-796174,2025-02-27,000001,Vente,242280,28,,RUE DE SAVOIE,0745,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AB0467,,,,,,,,,,,,,0,1,Maison,91,4,S,sols,,,550,2.241686,50.753161
+2025-796175,2025-02-21,000001,Vente,375350,11,,CHE DU PETIT FORT,0640,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AI0145,,,,,,,,,,,,,0,1,Maison,199,6,S,sols,,,763,2.245048,50.751178
+2025-796985,2025-03-14,000001,Vente,99500,8,G,RUE DES IRIS,0460,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AE0006,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,18,2.232118,50.758366
+2025-796985,2025-03-14,000001,Vente,99500,20,,RUE DES IRIS,0460,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AE0036,,,,,,,,,,,,,0,1,Maison,87,5,S,sols,,,228,2.232677,50.757748
+2025-797016,2025-03-31,000001,Vente,260000,55,,RUE DE BOULOGNE (ANCIEN.RN 42),0080,62500,62757,Saint-Martin-lez-Tatinghem,62,,,62757000AC0259,,,,,,,,,,,,,0,1,Maison,108,6,S,sols,,,774,2.231202,50.753656
+2025-797019,

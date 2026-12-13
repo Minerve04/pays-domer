@@ -1,0 +1,21 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62772.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-797090,2025-03-26,000001,Vente,6250,,,ARDEBON,B002,62500,62772,Salperwick,62,,,62772000ZD0052,,,,,,,,,,,,,0,,,,,T,terres,,,12510,2.187631,50.753136
+2025-802589,2025-09-18,000001,Vente,381000,32,,RUE DU BRANDEVERT,0037,62500,62772,Salperwick,62,,,62772000AD0169,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,888,2.21623,50.771939
+2025-802589,2025-09-18,000001,Vente,381000,32,,RUE DU BRANDEVERT,0037,62500,62772,Salperwick,62,,,62772000AD0169,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,3050,2.21623,50.771939
+2025-802589,2025-09-18,000001,Vente,381000,32,,RUE DU BRANDEVERT,0037,62500,62772,Salperwick,62,,,62772000AD0169,,,,,,,,,,,,,0,1,Maison,148,6,S,sols,,,888,2.21623,50.771939
+2025-802589,2025-09-18,000001,Vente,381000,32,,RUE DU BRANDEVERT,0037,62500,62772,Salperwick,62,,,62772000AD0169,,,,,,,,,,,,,0,1,Maison,148,6,AG,terrains d'agrément,,,3050,2.21623,50.771939
+2025-802589,2025-09-18,000001,Vente,381000,,,LES ARBRERETS,B001,62500,62772,Salperwick,62,,,62772000AD0171,,,,,,,,,,,,,0,,,,,S,sols,,,174,2.215695,50.771603
+2025-802941,2025-10-08,000001,Vente,145000,5083,,LE GRAND LARGE,B016,62500,62772,Salperwick,62,,,62772000AE0401,,,,,,,,,,,,,0,1,Maison,72,3,S,sols,,,1360,2.236594,50.772009
+2025-803514,2025-10-01,000001,Vente,60000,5175,,WARTELOT,B029,62500,62772,Salperwick,62,,,62772000AE0380,,,,,,,,,,,,,0,1,Maison,20,1,AG,terrains d'agrément,,,940,2.239328,50.779497
+2025-803514,2025-10-01,000001,Vente,60000,5175,,WARTELOT,B029,62500,62772,Salperwick,62,,,62772000AE0380,,,,,,,,,,,,,0,1,Maison,20,1,S,sols,,,1000,2.239328,50.779497
+2025-803618,2025-10-24,000001,Vente,13405.2,,,ARDEBON,B002,62500,62772,Salperwick,62,,,62772000ZD0050,,,,,,,,,,,,,0,,,,,T,terres,,,14842,2.188591,50.753101
+2025-803665,2025-10-30,000001,Vente,389000,107,,RUE DU NOIR CORNET,0065,62500,62772,Salperwick,62,,,62772000AD0589,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,130,2.228768,50.771233
+2025-803665,2025-10-30,000001,Vente,389000,107,,RUE DU NOIR CORNET,0065,62500,62772,Salperwick,62,,,62772000AD0589,,,,,,,,,,,,,0,1,Maison,153,5,S,sols,,,1000,2.228768,50.771233
+2025-803665,2025-10-30,000001,Vente,389000,107,,RUE DU NOIR CORNET,0065,62500,62772,Salperwick,62,,,62772000AD0589,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1000,2.228768,50.771233
+2025-803665,2025-10-30,000001,Vente,389000,107,,RUE DU NOIR CORNET,0065,62500,62772,Salperwick,62,,,62772000AD0589,,,,,,,,,,,,,0,1,Maison,153,5,AG,terrains d'agrément,,,130,2.228768,50.771233
+2025-803970,2025-11-06,000001,Vente,20000,5065,,LE GD LARGE,B016,62500,62772,Salperwick,62,,,62772000AE0528,,,,,,,,,,,,,0,1,Maison,20,1,S,sols,,,389,2.237887,50.776915
+2025-803970,2025-11-06,000001,Vente,20000,,,FOSSE MONDOIR,B015,62500,62772,Salperwick,62,,,62772000AE0531,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,708,2.238182,50.776872
+2025-804200,2025-11-14,000001,Vente,11250,5057,,COMMERGATTE,B007,62500,62772,Salperwick,62,,,62772000AE0145,,,,,,,,,,,,,0,1,Maison,13,1,S,sols,,,730,2.238489,50.775975
+2025-804816,2025-12-26,000001,Vente,10000,5057,,COMMERGATTE,B007,62500,62772,Salperwick,62,,,62772000AE0145,,,,,,,,,,,,,0,1,Maison,13,1,S,sols,,,730,2.238489,50.775975

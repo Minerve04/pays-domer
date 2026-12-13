@@ -1,0 +1,31 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62827.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-795123,2025-01-16,000001,Vente,26782.2,,,LE TELEGRAPHE,B087,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZB0047,,,,,,,,,,,,,0,,,,,T,terres,,,3939,2.073025,50.802571
+2025-795123,2025-01-16,000001,Vente,26782.2,,,LE TELEGRAPHE,B087,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZB0047,,,,,,,,,,,,,0,,,,,T,terres,,,1969,2.073025,50.802571
+2025-795354,2025-01-31,000001,Vente,100000,77,,RUE DE L ETANG,0135,62890,62827,Tournehem-sur-la-Hem,62,,,628270000A0270,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,124,2.047132,50.807361
+2025-795354,2025-01-31,000001,Vente,100000,77,,RUE DE L ETANG,0135,62890,62827,Tournehem-sur-la-Hem,62,,,628270000A0270,,,,,,,,,,,,,0,1,Maison,89,4,S,sols,,,124,2.047132,50.807361
+2025-795785,2025-02-14,000001,Vente,290000,32,,RUE BELLE VUE,0013,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0094,,,,,,,,,,,,,0,1,Maison,136,3,AG,terrains d'agrément,,,1180,2.048173,50.810121
+2025-795785,2025-02-14,000001,Vente,290000,32,,RUE BELLE VUE,0013,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0094,,,,,,,,,,,,,0,1,Maison,136,3,S,sols,,,600,2.048173,50.810121
+2025-795785,2025-02-14,000001,Vente,290000,,,LES NORDES FOSSES,B070,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0095,,,,,,,,,,,,,0,,,,,S,sols,,,200,2.048044,50.809969
+2025-795785,2025-02-14,000001,Vente,290000,,,LES NORDES FOSSES,B070,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0095,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,1210,2.048044,50.809969
+2025-796590,2025-03-12,000001,Vente,48900,105,,RUE SARRAZINE,0215,62890,62827,Tournehem-sur-la-Hem,62,,,628270000A0932,,,,,,,,,,,,,0,1,Maison,61,3,S,sols,,,80,2.047543,50.805984
+2025-797450,2025-04-14,000001,Vente,190000,61,,RUE ST GILLES,0210,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AC0016,,,,,,,,,,,,,0,1,Maison,79,4,S,sols,,,863,2.052343,50.806506
+2025-798497,2025-04-30,000002,Vente,60000,,,LE DSO DU BOIS DU PARC,B030,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0161,,,,,,,,,,,,,0,,,,,P,prés,,,2479,2.047088,50.812758
+2025-798748,2025-05-26,000001,Vente,7217,,,LE DSO DU BOIS D ELLOO,B029,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZA0014,,,,,,,,,,,,,0,,,,,T,terres,,,5155,2.072427,50.794496
+2025-798748,2025-05-26,000001,Vente,7217,,,LE DSO DU BOIS D ELLOO,B029,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZA0014,,,,,,,,,,,,,0,,,,,T,terres,,,5155,2.072427,50.794496
+2025-800905,2025-07-22,000001,Vente,52712,,,LA MARETTE,B065,62890,62827,Tournehem-sur-la-Hem,62,,,628270000C0008,,,,,,,,,,,,,0,,,,,P,prés,,,9254,2.048563,50.783561
+2025-800905,2025-07-22,000001,Vente,52712,,,LA MARETTE,B065,62890,62827,Tournehem-sur-la-Hem,62,,,628270000C0106,,,,,,,,,,,,,0,,,,,S,sols,,,166,2.049341,50.783782
+2025-800905,2025-07-22,000001,Vente,52712,,,LA MARETTE,B065,62890,62827,Tournehem-sur-la-Hem,62,,,628270000C0108,,,,,,,,,,,,,0,,,,,T,terres,,,44790,2.046652,50.783527
+2025-800905,2025-07-22,000001,Vente,52712,,,LE BOIS DU PENDANT,B104,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZH0064,,,,,,,,,,,,,0,,,,,T,terres,,,14747,2.048671,50.784682
+2025-800905,2025-07-22,000001,Vente,52712,,,LE BOIS DU PENDANT,B104,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZH0064,,,,,,,,,,,,,0,,,,,BS,taillis sous futaie,,,614,2.048671,50.784682
+2025-800905,2025-07-22,000001,Vente,52712,,,LE BOIS DU PENDANT,B104,62890,62827,Tournehem-sur-la-Hem,62,,,62827000ZH0064,,,,,,,,,,,,,0,,,,,B,bois,,,712,2.048671,50.784682
+2025-801288,2025-08-07,000001,Vente,142800,6,,IMP DE L ANC GARE,0145,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AA0066,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,511,2.043348,50.808446
+2025-801288,2025-08-07,000001,Vente,142800,6,,IMP DE L ANC GARE,0145,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AA0066,,,,,,,,,,,,,0,1,Maison,80,4,S,sols,,,511,2.043348,50.808446
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,1,Maison,110,4,S,sols,,,1000,2.046779,50.812345
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,905,2.046779,50.812345
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,905,2.046779,50.812345
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1000,2.046779,50.812345
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1000,2.046779,50.812345
+2025-803531,2025-10-21,000001,Vente,180000,359,,RUE D ARDRES,0010,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AB0009,,,,,,,,,,,,,0,1,Maison,110,4,AG,terrains d'agrément,,,905,2.046779,50.812345
+2025-804270,2025-11-18,000001,Vente,158320.29,5002,F,RUE DU VIEUX CHATEAU,0260,62890,62827,Tournehem-sur-la-Hem,62,,,62827000AC0161,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,,0,BP,peupleraies,,,8211,2.053993,50.807693

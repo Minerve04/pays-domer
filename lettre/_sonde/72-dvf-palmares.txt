@@ -1,0 +1,33 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62325.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-795937,2025-02-17,000001,Vente,3000,,,CHEMIN DE RENTY,B042,62560,62325,Fauquembergues,62,,,62325000AL0101,,,,,,,,,,,,,0,,,,,T,terres,,,230,2.083349,50.593829
+2025-795937,2025-02-17,000001,Vente,3000,,,CHEMIN DE RENTY,B042,62560,62325,Fauquembergues,62,,,62325000AL0103,,,,,,,,,,,,,0,,,,,P,prés,,,276,2.083139,50.593394
+2025-795937,2025-02-17,000001,Vente,3000,,,LES AVENES N D,B002,62560,62325,Fauquembergues,62,,,62325000ZA0061,,,,,,,,,,,,,0,,,,,P,prés,,,554,2.083075,50.593489
+2025-795979,2025-02-13,000001,Vente,75000,10,,PL ABBE DELANNOY,0097,62560,62325,Fauquembergues,62,,,62325000AD0309,,,4,100.63,,,,,,,,,1,2,Appartement,100,5,,,,,,2.098036,50.599991
+2025-795979,2025-02-13,000001,Vente,75000,10,,PL ABBE DELANNOY,0097,62560,62325,Fauquembergues,62,,,62325000AD0309,,,1,,,,,,,,,,1,3,Dépendance,,0,,,,,,2.098036,50.599991
+2025-796050,2025-02-26,000001,Vente,220800,33,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AD0250,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1357,2.098504,50.597628
+2025-796050,2025-02-26,000001,Vente,220800,33,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AD0250,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1357,2.098504,50.597628
+2025-796050,2025-02-26,000001,Vente,220800,33,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AD0250,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1357,2.098504,50.597628
+2025-796050,2025-02-26,000001,Vente,220800,33,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AD0250,,,,,,,,,,,,,0,1,Maison,125,6,S,sols,,,1357,2.098504,50.597628
+2025-796533,2025-03-12,000001,Vente,170000,7,,RUE DES JARDINS,0164,62560,62325,Fauquembergues,62,,,62325000AD0249,,,,,,,,,,,,,0,1,Maison,118,4,S,sols,,,450,2.099686,50.603092
+2025-796712,2025-03-14,000001,Vente,84000,9,,PL ABBE DELANNOY,0097,62560,62325,Fauquembergues,62,,,62325000AC0132,,,,,,,,,,,,,0,1,Maison,135,5,S,sols,,,195,2.097442,50.60064
+2025-796849,2025-03-21,000001,Vente,1,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0075,,,,,,,,,,,,,0,,,,,L,landes,,,1200,2.104118,50.581904
+2025-797108,2025-03-25,000001,Vente,40000,,,LE BOURG,B007,62560,62325,Fauquembergues,62,,,62325000AC0353,,,,,,,,,,,,,0,,,,,T,terres,,,1546,2.090046,50.599915
+2025-798762,2025-05-27,000001,Vente,35000,17,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AD0148,,,,,,,,,,,,,0,1,Maison,64,4,S,sols,,,139,2.097752,50.598584
+2025-799583,2025-06-04,000001,Vente,156800,,,LES RIEZ FRAISIERS,B024,62560,62325,Fauquembergues,62,,,62325000ZC0002,,,,,,,,,,,,,0,,,,,T,terres,,,14660,2.117064,50.60264
+2025-799583,2025-06-04,000001,Vente,156800,,,LA MAY,B020,62560,62325,Fauquembergues,62,,,62325000ZE0019,,,,,,,,,,,,,0,,,,,L,landes,,,1440,2.113926,50.587995
+2025-799583,2025-06-04,000001,Vente,156800,,,LA MAY,B020,62560,62325,Fauquembergues,62,,,62325000ZE0019,,,,,,,,,,,,,0,,,,,P,prés,,,18520,2.113926,50.587995
+2025-799583,2025-06-04,000001,Vente,156800,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0031,,,,,,,,,,,,,0,,,,,T,terres,,,10730,2.105147,50.58291
+2025-799583,2025-06-04,000001,Vente,156800,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0031,,,,,,,,,,,,,0,,,,,T,terres,,,10730,2.105147,50.58291
+2025-799583,2025-06-04,000001,Vente,156800,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0032,,,,,,,,,,,,,0,,,,,T,terres,,,13615,2.106839,50.58422
+2025-799583,2025-06-04,000001,Vente,156800,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0032,,,,,,,,,,,,,0,,,,,T,terres,,,13615,2.106839,50.58422
+2025-799583,2025-06-04,000001,Vente,156800,,,LE CALLEVIT,B011,62560,62325,Fauquembergues,62,,,62325000ZH0093,,,,,,,,,,,,,0,,,,,T,terres,,,18977,2.10786,50.585376
+2025-800575,2025-07-23,000001,Vente,90900,28,,RUE DE FRUGES,0120,62560,62325,Fauquembergues,62,,,62325000AC0158,,,,,,,,,,,,,0,1,Maison,115,4,S,sols,,,450,2.097468,50.598012
+2025-802063,2025-09-04,000001,Echange,1370,,,LE JARDIN MAL,B019,62560,62325,Fauquembergues,62,,,62325000ZE0166,,,,,,,,,,,,,0,,,,,T,terres,,,72,2.097717,50.592368
+2025-802063,2025-09-04,000002,Echange,1370,,,LE JARDIN MAL,B019,62560,62325,Fauquembergues,62,,,62325000ZE0164,,,,,,,,,,,,,0,,,,,S,sols,,,74,2.098235,50.592385
+2025-802971,2025-09-26,000001,Vente,120500,171,,RUE DE RENTY,0220,62560,62325,Fauquembergues,62,,,62325000AC0224,,,,,,,,,,,,,0,1,Maison,71,4,S,sols,,,235,2.092146,50.597946
+2025-803077,2025-10-14,000001,Vente,40000,,,CHEMIN DE RENTY,B042,62560,62325,Fauquembergues,62,,,62325000AL0120,,,,,,,,,,,,,0,,,,,BP,peupleraies,,,5168,2.088406,50.595993
+2025-803077,2025-10-14,000001,Vente,40000,,,CHEMIN DE RENTY,B042,62560,62325,Fauquembergues,62,,,62325000AL0123,,,,,,,,,,,,,0,,,,,T,terres,,,2109,2.08768,50.596277
+2025-803963,2025-11-12,000001,Vente,390000,24,,RUE DES WARANGES,0360,62560,62325,Fauquembergues,62,,,62325000ZD0077,,,,,,,,,,,,,0,1,Maison,183,7,AG,terrains d'agrément,,,1257,2.1029,50.603487
+2025-803963,2025-11-12,000001,Vente,390000,24,,RUE DES WARANGES,0360,62560,62325,Fauquembergues,62,,,62325000ZD0077,,,,,,,,,,,,,0,1,Maison,183,7,S,sols,,,843,2.1029,50.603487

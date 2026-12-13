@@ -1,0 +1,9 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62087.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-797486,2025-04-11,000001,Vente,171000,1084,5,RUE D EPERLECQUES,0037,62910,62087,Bayenghem-lès-Éperlecques,62,,,62087000AA0089,,,,,,,,,,,,,0,1,Maison,86,4,S,sols,,,1053,2.12938,50.806523
+2025-799650,2025-06-20,000001,Vente,133800,5925,,RUE DE MONNECOVE,0047,62910,62087,Bayenghem-lès-Éperlecques,62,,,62087000AB0029,,,,,,,,,,,,,0,1,Maison,156,8,S,sols,,,714,2.118633,50.80702
+2025-801739,2025-08-28,000001,Vente,118800,525,,RUE DU COMMUNAL,0023,62910,62087,Bayenghem-lès-Éperlecques,62,,,620870000A0617,,,,,,,,,,,,,0,1,Maison,104,4,S,sols,,,1021,2.117296,50.81266
+2025-801739,2025-08-28,000001,Vente,118800,,,LA LONGUE DIGUE,B020,62910,62087,Bayenghem-lès-Éperlecques,62,,,62087000ZA0114,,,,,,,,,,,,,0,,,,,S,sols,,,11,2.117632,50.812624
+2025-802664,2025-10-03,000001,Vente,180000,203,,CHEM DE SAINT GILLES EST,0061,62910,62087,Bayenghem-lès-Éperlecques,62,,,620870000A0737,,,,,,,,,,,,,0,1,Maison,108,5,S,sols,,,730,2.120601,50.818366
+2025-804480,2025-12-08,000001,Vente,5000,,,LA LONGUE DIGUE,B020,62910,62087,Bayenghem-lès-Éperlecques,62,,,62087000ZA0033,,,,,,,,,,,,,0,,,,,T,terres,,,6560,2.114435,50.811286

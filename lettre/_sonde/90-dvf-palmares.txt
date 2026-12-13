@@ -1,0 +1,42 @@
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62205.csv
+
+id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
+2025-795717,2025-02-12,000001,Vente,210726.53,,,LE BAS DU SMETZ,B013,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AC0414,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,4048,2.336632,50.724478
+2025-795717,2025-02-12,000001,Vente,210726.53,,,LE BAS DU SMETZ,B013,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AC0421,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,8321,2.335572,50.724737
+2025-795804,2025-02-04,000001,Vente,188364,,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0103,,,,,,,,,,,,,0,,,,,T,terres,,,5539,2.339142,50.727034
+2025-795804,2025-02-04,000001,Vente,188364,,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0104,,,,,,,,,,,,,0,,,,,S,sols,,,2462,2.338477,50.727403
+2025-795804,2025-02-04,000001,Vente,188364,,,LE BAS DU SMETZ,B013,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0105,,,,,,,,,,,,,0,,,,,T,terres,,,2132,2.340842,50.727072
+2025-795804,2025-02-04,000001,Vente,188364,,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0106,,,,,,,,,,,,,0,,,,,T,terres,,,344,2.339136,50.726612
+2025-795804,2025-02-04,000001,Vente,188364,,,RUE DU SMETZ,0065,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0107,,,,,,,,,,,,,0,,,,,T,terres,,,939,2.338372,50.726308
+2025-795812,2025-02-04,000001,Vente,110521.96,,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0103,,,,,,,,,,,,,0,,,,,T,terres,,,5539,2.339142,50.727034
+2025-795812,2025-02-04,000001,Vente,110521.96,,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0106,,,,,,,,,,,,,0,,,,,T,terres,,,344,2.339136,50.726612
+2025-796234,2025-02-12,000001,Vente,210726.53,,,LE BAS DU SMETZ,B013,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AC0414,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,4048,2.336632,50.724478
+2025-796234,2025-02-12,000001,Vente,210726.53,,,LE BAS DU SMETZ,B013,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AC0421,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,8321,2.335572,50.724737
+2025-796267,2025-02-12,000001,Vente,50500,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0419,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,259,2.334292,50.715333
+2025-796267,2025-02-12,000001,Vente,50500,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0426,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,68,2.334381,50.715259
+2025-796485,2025-02-21,000001,Vente,282800,1095,,RUE DE BAUDRINGHEM,0004,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZB0123,,,,,,,,,,,,,0,1,Maison,154,6,S,sols,,,657,2.330472,50.695602
+2025-796501,2025-02-21,000001,Vente,54000,,,RUE DES PIVOINES,0047,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0256,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,370,2.33576,50.715947
+2025-797308,2025-03-06,000001,Vente,61000,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0297,,,,,,,,,,,,,0,,,,,T,terres,,,416,2.336718,50.715827
+2025-797309,2025-03-18,000001,Vente,58200,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0290,,,,,,,,,,,,,0,,,,,T,terres,,,47,2.336083,50.71549
+2025-797309,2025-03-18,000001,Vente,58200,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0309,,,,,,,,,,,,,0,,,,,T,terres,,,368,2.335933,50.71545
+2025-797369,2025-03-28,000001,Vente,62900,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0302,,,,,,,,,,,,,0,,,,,T,terres,,,405,2.334938,50.714637
+2025-797387,2025-04-03,000001,Vente,63500,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0307,,,,,,,,,,,,,0,,,,,T,terres,,,381,2.335984,50.715088
+2025-798401,2025-04-23,000001,Vente,58900,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0268,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,416,2.33602,50.715699
+2025-798508,2025-04-30,000001,Vente,42000,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0276,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,312,2.335484,50.715361
+2025-798972,2025-05-28,000001,Vente,50500,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0418,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,264,2.334104,50.715238
+2025-798972,2025-05-28,000001,Vente,50500,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0425,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,63,2.334193,50.715165
+2025-799303,2025-04-23,000001,Vente,60000,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0295,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,447,2.337126,50.715474
+2025-799627,2025-06-20,000001,Vente,53150,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0420,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,267,2.334468,50.715416
+2025-799627,2025-06-20,000001,Vente,53150,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0427,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,79,2.334528,50.715336
+2025-799631,2025-06-12,000001,Vente,179000,,,LE CHP D EN BAS,B005,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AD0151,,,,,,,,,,,,,0,,,,,T,terres,,,2141,2.347087,50.719038
+2025-799631,2025-06-12,000001,Vente,179000,4,,RUE DU CHAMP D EN BAS,0012,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AD0155,,,,,,,,,,,,,0,1,Maison,87,5,S,sols,,,281,2.347382,50.719179
+2025-799631,2025-06-12,000001,Vente,179000,,,LE CHP D EN BAS,B005,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AD0156,,,,,,,,,,,,,0,,,,,J,jardins,POTAG,Jardin potager,497,2.347512,50.719244
+2025-800245,2025-07-08,000001,Vente,299500,1268,,RUE PRINCIPALE,0092,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AB0054,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1128,2.335012,50.720152
+2025-800245,2025-07-08,000001,Vente,299500,1268,,RUE PRINCIPALE,0092,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AB0054,,,,,,,,,,,,,0,1,Maison,134,6,S,sols,,,1128,2.335012,50.720152
+2025-800252,2025-07-10,000001,Vente,1.2,67,,RUE LEONCE LIONNE,0042,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZD0077,,,,,,,,,,,,,0,4,Local industriel. commercial ou assimilé,,,S,sols,,,14977,2.340062,50.727479
+2025-800321,2025-07-04,000001,Vente,55900,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0421,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,267,2.334687,50.715532
+2025-800321,2025-07-04,000001,Vente,55900,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AE0428,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,89,2.334803,50.715455
+2025-803399,2025-10-10,000001,Vente,61700,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0310,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,426,2.335741,50.715276
+2025-804048,2025-11-20,000001,Vente,16770,,,LE PONT,B011,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AD0296,,,,,,,,,,,,,0,,,,,T,terres,,,18631,2.343838,50.723632
+2025-804056,2025-11-13,000001,Vente,260000,1257,,RUE PRINCIPALE,0092,62120,62205,Campagne-lès-Wardrecques,62,,,62205000AB0162,,,,,,,,,,,,,0,1,Maison,138,5,S,sols,,,883,2.334614,50.720738
+2025-804243,2025-11-26,000001,Vente,242000,,,LE CHEM POTIER,0020,62120,62205,Campagne-lès-Wardrecques,62,,,62205000ZC0268,,,,,,,,,,,,,0,,,,,AB,terrains a bâtir,,,416,2.33602,50.715699
