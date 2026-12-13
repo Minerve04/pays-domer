@@ -1,5 +1,5 @@
 {
- "fabrication": "2026-12-13T21:20:57.536Z",
+ "fabrication": "2026-12-13T21:22:52.213Z",
  "agenda": [
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-parcours-de-visite-du-musee-sandelin-saint-omer-fr-3946094/",
@@ -494,28 +494,12 @@
     "m2": 1614.1439205955335
    },
    {
-    "nom": "Wizernes",
-    "slug": "wizernes",
-    "pop": 3361,
-    "n": 31,
-    "prix": 153300,
-    "m2": 1707.2727272727273
-   },
-   {
     "nom": "Thérouanne",
     "slug": "therouanne",
     "pop": 1165,
     "n": 9,
     "prix": 160000,
     "m2": 1416.6666666666667
-   },
-   {
-    "nom": "Éperlecques",
-    "slug": "eperlecques",
-    "pop": 3790,
-    "n": 25,
-    "prix": 163000,
-    "m2": 1765
    },
    {
     "nom": "Blendecques",
@@ -526,20 +510,28 @@
     "m2": 1413.0434782608695
    },
    {
+    "nom": "Éperlecques",
+    "slug": "eperlecques",
+    "pop": 3790,
+    "n": 25,
+    "prix": 163000,
+    "m2": 1765
+   },
+   {
+    "nom": "Wizernes",
+    "slug": "wizernes",
+    "pop": 3361,
+    "n": 31,
+    "prix": 153300,
+    "m2": 1707.2727272727273
+   },
+   {
     "nom": "Aire-sur-la-Lys",
     "slug": "aire-sur-la-lys",
     "pop": 9856,
     "n": 92,
     "prix": 127500,
     "m2": 1486.3636363636365
-   },
-   {
-    "nom": "Fauquembergues",
-    "slug": "fauquembergues",
-    "pop": 949,
-    "n": 6,
-    "prix": 105700,
-    "m2": 1115.5563743551952
    },
    {
     "nom": "Clairmarais",
@@ -558,6 +550,22 @@
     "m2": 970.7056475284725
    },
    {
+    "nom": "Longuenesse",
+    "slug": "longuenesse",
+    "pop": 11039,
+    "n": 81,
+    "prix": 145000,
+    "m2": 1637.7777777777778
+   },
+   {
+    "nom": "Fauquembergues",
+    "slug": "fauquembergues",
+    "pop": 949,
+    "n": 6,
+    "prix": 105700,
+    "m2": 1115.5563743551952
+   },
+   {
     "nom": "Saint-Martin-lez-Tatinghem",
     "slug": "saint-martin-lez-tatinghem",
     "pop": 5992,
@@ -574,12 +582,12 @@
     "m2": 1428.5714285714287
    },
    {
-    "nom": "Longuenesse",
-    "slug": "longuenesse",
-    "pop": 11039,
-    "n": 81,
-    "prix": 145000,
-    "m2": 1637.7777777777778
+    "nom": "Moringhem",
+    "slug": "moringhem",
+    "pop": 569,
+    "n": 6,
+    "prix": 214000,
+    "m2": 1558.7822671156005
    },
    {
     "nom": "Avroult",
@@ -606,12 +614,12 @@
     "m2": 1269.672131147541
    },
    {
-    "nom": "Moringhem",
-    "slug": "moringhem",
-    "pop": 569,
-    "n": 6,
-    "prix": 214000,
-    "m2": 1558.7822671156005
+    "nom": "Nort-Leulinghem",
+    "slug": "nort-leulinghem",
+    "pop": 265,
+    "n": 3,
+    "prix": 140000,
+    "m2": 1272.7272727272727
    },
    {
     "nom": "Febvin-Palfart",
@@ -622,12 +630,20 @@
     "m2": 1383.77694470478
    },
    {
-    "nom": "Nort-Leulinghem",
-    "slug": "nort-leulinghem",
-    "pop": 265,
-    "n": 3,
-    "prix": 140000,
-    "m2": 1272.7272727272727
+    "nom": "Erny-Saint-Julien",
+    "slug": "erny-saint-julien",
+    "pop": 340,
+    "n": 0,
+    "prix": 0,
+    "m2": 0
+   },
+   {
+    "nom": "Mentque-Nortbécourt",
+    "slug": "mentque-nortbecourt",
+    "pop": 664,
+    "n": 5,
+    "prix": 209000,
+    "m2": 1615.3846153846155
    },
    {
     "nom": "Heuringhem",
@@ -654,68 +670,12 @@
     "m2": 1461.497005988024
    },
    {
-    "nom": "Mentque-Nortbécourt",
-    "slug": "mentque-nortbecourt",
-    "pop": 664,
-    "n": 5,
-    "prix": 209000,
-    "m2": 1615.3846153846155
-   },
-   {
-    "nom": "Erny-Saint-Julien",
-    "slug": "erny-saint-julien",
-    "pop": 340,
-    "n": 0,
-    "prix": 0,
-    "m2": 0
-   },
-   {
     "nom": "Dennebrœucq",
     "slug": "dennebroeucq",
     "pop": 393,
     "n": 0,
     "prix": 0,
     "m2": 0
-   },
-   {
-    "nom": "Tilques",
-    "slug": "tilques",
-    "pop": 1106,
-    "n": 8,
-    "prix": 130375,
-    "m2": 1469.6344574663158
-   },
-   {
-    "nom": "Bayenghem-lès-Éperlecques",
-    "slug": "bayenghem-les-eperlecques",
-    "pop": 1036,
-    "n": 4,
-    "prix": 152400,
-    "m2": 1404.4871794871797
-   },
-   {
-    "nom": "Quiestède",
-    "slug": "quiestede",
-    "pop": 679,
-    "n": 3,
-    "prix": 155000,
-    "m2": 1987.179487179487
-   },
-   {
-    "nom": "Coyecques",
-    "slug": "coyecques",
-    "pop": 605,
-    "n": 5,
-    "prix": 114100,
-    "m2": 1342.3529411764705
-   },
-   {
-    "nom": "Racquinghem",
-    "slug": "racquinghem",
-    "pop": 2284,
-    "n": 21,
-    "prix": 149000,
-    "m2": 1500
    },
    {
     "nom": "Campagne-lès-Wardrecques",
@@ -726,12 +686,60 @@
     "m2": 1970.7646176911544
    },
    {
+    "nom": "Bayenghem-lès-Éperlecques",
+    "slug": "bayenghem-les-eperlecques",
+    "pop": 1036,
+    "n": 4,
+    "prix": 152400,
+    "m2": 1404.4871794871797
+   },
+   {
+    "nom": "Racquinghem",
+    "slug": "racquinghem",
+    "pop": 2284,
+    "n": 21,
+    "prix": 149000,
+    "m2": 1500
+   },
+   {
+    "nom": "Quiestède",
+    "slug": "quiestede",
+    "pop": 679,
+    "n": 3,
+    "prix": 155000,
+    "m2": 1987.179487179487
+   },
+   {
+    "nom": "Tilques",
+    "slug": "tilques",
+    "pop": 1106,
+    "n": 8,
+    "prix": 130375,
+    "m2": 1469.6344574663158
+   },
+   {
+    "nom": "Coyecques",
+    "slug": "coyecques",
+    "pop": 605,
+    "n": 5,
+    "prix": 114100,
+    "m2": 1342.3529411764705
+   },
+   {
     "nom": "Tournehem-sur-la-Hem",
     "slug": "tournehem-sur-la-hem",
     "pop": 1397,
     "n": 4,
     "prix": 121400,
     "m2": 1454.2977528089887
+   },
+   {
+    "nom": "Moulle",
+    "slug": "moulle",
+    "pop": 1194,
+    "n": 3,
+    "prix": 199500,
+    "m2": 2142.8571428571427
    },
    {
     "nom": "Houlle",
@@ -766,36 +774,12 @@
     "m2": 1868.095238095238
    },
    {
-    "nom": "Moulle",
-    "slug": "moulle",
-    "pop": 1194,
-    "n": 3,
-    "prix": 199500,
-    "m2": 2142.8571428571427
-   },
-   {
-    "nom": "Bomy",
-    "slug": "bomy",
-    "pop": 630,
-    "n": 6,
-    "prix": 144800,
-    "m2": 1587.126762126762
-   },
-   {
     "nom": "Renty",
     "slug": "renty",
     "pop": 608,
     "n": 9,
     "prix": 147000,
     "m2": 1542.857142857143
-   },
-   {
-    "nom": "Beaumetz-lès-Aire",
-    "slug": "beaumetz-les-aire",
-    "pop": 224,
-    "n": 3,
-    "prix": 73500,
-    "m2": 769.2307692307693
    },
    {
     "nom": "Audincthun",
@@ -806,14 +790,6 @@
     "m2": 1562.2310057092666
    },
    {
-    "nom": "Delettes",
-    "slug": "delettes",
-    "pop": 1146,
-    "n": 5,
-    "prix": 214800,
-    "m2": 1518.348623853211
-   },
-   {
     "nom": "Mametz",
     "slug": "mametz",
     "pop": 2000,
@@ -822,20 +798,28 @@
     "m2": 1052.6315789473683
    },
    {
-    "nom": "Saint-Augustin",
-    "slug": "saint-augustin",
-    "pop": 898,
-    "n": 4,
-    "prix": 215000,
-    "m2": 1768.8729399255717
+    "nom": "Delettes",
+    "slug": "delettes",
+    "pop": 1146,
+    "n": 5,
+    "prix": 214800,
+    "m2": 1518.348623853211
    },
    {
-    "nom": "Salperwick",
-    "slug": "salperwick",
-    "pop": 531,
+    "nom": "Beaumetz-lès-Aire",
+    "slug": "beaumetz-les-aire",
+    "pop": 224,
     "n": 3,
-    "prix": 20000,
-    "m2": 1000
+    "prix": 73500,
+    "m2": 769.2307692307693
+   },
+   {
+    "nom": "Bomy",
+    "slug": "bomy",
+    "pop": 630,
+    "n": 6,
+    "prix": 144800,
+    "m2": 1587.126762126762
    },
    {
     "nom": "Laires",
@@ -846,12 +830,12 @@
     "m2": 1621.9184430027804
    },
    {
-    "nom": "Merck-Saint-Liévin",
-    "slug": "merck-saint-lievin",
-    "pop": 661,
-    "n": 8,
-    "prix": 110000,
-    "m2": 1485.8597285067874
+    "nom": "Wittes",
+    "slug": "wittes",
+    "pop": 988,
+    "n": 5,
+    "prix": 187250,
+    "m2": 1720
    },
    {
     "nom": "Ecques",
@@ -862,20 +846,28 @@
     "m2": 2109.2672413793102
    },
    {
-    "nom": "Wittes",
-    "slug": "wittes",
-    "pop": 988,
-    "n": 5,
-    "prix": 187250,
-    "m2": 1720
+    "nom": "Merck-Saint-Liévin",
+    "slug": "merck-saint-lievin",
+    "pop": 661,
+    "n": 8,
+    "prix": 110000,
+    "m2": 1485.8597285067874
    },
    {
-    "nom": "Reclinghem",
-    "slug": "reclinghem",
-    "pop": 240,
+    "nom": "Salperwick",
+    "slug": "salperwick",
+    "pop": 531,
     "n": 3,
-    "prix": 80000,
-    "m2": 888.8888888888889
+    "prix": 20000,
+    "m2": 1000
+   },
+   {
+    "nom": "Saint-Augustin",
+    "slug": "saint-augustin",
+    "pop": 898,
+    "n": 4,
+    "prix": 215000,
+    "m2": 1768.8729399255717
    },
    {
     "nom": "Bellinghem",
@@ -894,20 +886,28 @@
     "m2": 1646.341463414634
    },
    {
-    "nom": "Thiembronne",
-    "slug": "thiembronne",
-    "pop": 826,
-    "n": 9,
-    "prix": 72000,
-    "m2": 1018.5185185185185
-   },
-   {
     "nom": "Enquin-lez-Guinegatte",
     "slug": "enquin-lez-guinegatte",
     "pop": 1618,
     "n": 20,
     "prix": 122500,
     "m2": 1191.3934869631073
+   },
+   {
+    "nom": "Reclinghem",
+    "slug": "reclinghem",
+    "pop": 240,
+    "n": 3,
+    "prix": 80000,
+    "m2": 888.8888888888889
+   },
+   {
+    "nom": "Thiembronne",
+    "slug": "thiembronne",
+    "pop": 826,
+    "n": 9,
+    "prix": 72000,
+    "m2": 1018.5185185185185
    }
   ]
  },
@@ -1211,7 +1211,7 @@
   "mm": 519,
   "cm7": 0,
   "date": "2026-12-13T21:10:00Z",
-  "niv": 1
+  "niv": 0
  },
  "entreprises": {
   "crea": [

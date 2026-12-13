@@ -1,4 +1,4 @@
-2026-12-13T21:20:57.536Z
+2026-12-13T21:22:52.213Z
 agenda : 58 liens, 58 événements datés
 dvf : 2026 : HTTP 404
 dvf : Éperlecques 2025 : 25 maisons, 0 appartements, jusqu'au 2025-12-11
@@ -7,7 +7,8 @@ meteo : 2026-12-13 code 53 6.8/11.5 ; 2026-12-14 code 3 5.8/11.6 ; 2026-12-15 co
 question : q1 ; semaine précédente : 0/0/0
 photo : Éperlecques Blockhaus face — Velvet, CC BY-SA 4.0
 carburant : 14 stations dans l'agglo, 3 carburants
+aa : vigilance indisponible : fetch failed
 aa : 180 points de courbe
-aa : 519 mm, 0 cm en sept jours, vigilance 1
+aa : 519 mm, 0 cm en sept jours, vigilance ?
 entreprises : 288 annonces lues, 3 créations, 1 ventes de fonds depuis le 2026-12-03
 radar : cellule vide, rubrique omise
