@@ -177,17 +177,19 @@ async function immo() {
 // ——— Une photo libre de la commune de la semaine : Wikimedia Commons, licence et auteur vérifiés, toujours crédités. ———
 async function photo() {
   const c = communeSemaine();
-  const j = await lireJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${E(`filetype:bitmap "${c.nom}"`)}&prop=imageinfo&iiprop=${E("url|extmetadata|size|mime")}&iiurlwidth=1200`, "commons");
+  const j = await lireJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=${E(`filetype:bitmap "${c.nom}"`)}&prop=imageinfo&iiprop=${E("url|extmetadata|size|mime")}&iiurlwidth=1200`, "commons");
   const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
   const txt = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-  for (const p of pages) {
+  // d'abord un monument ou un paysage ; à défaut, toute autre photo convenable
+  const BEAU = /[ée]glise|church|mairie|town hall|h[ôo]tel de ville|ch[âa]teau|castle|blockhaus|bunker|moulin|mill|marais|canal|abbaye|abbey|beffroi|belfry|cath[ée]drale|chapelle|chapel|vue|view|panorama|paysage|landscape|for[êe]t|forest/i;
+  for (const p of [...pages.filter(x => BEAU.test(x.title)), ...pages.filter(x => !BEAU.test(x.title))]) {
     const i = p.imageinfo?.[0], m = i?.extmetadata || {}; if (!i) continue;
     const lic = txt(m.LicenseShortName?.value), auteur = txt(m.Artist?.value), r = i.width / i.height;
     if (i.mime !== "image/jpeg" || i.width < 1200 || r < 1.25 || r > 2.1) continue;
     if (!/^(CC BY(-SA)? \d|CC0|Public domain)/i.test(lic) || !auteur || auteur.length > 60) continue;
-    if (/carte|map|plan|blason|logo|cassini|panneau|portrait|cimeti|tombe|monument aux morts|gare|train|sncf/i.test(p.title)) continue;
+    if (/carte|map|plan|blason|logo|cassini|panneau|portrait|cimeti|tombe|monument aux morts|gare|train|sncf|sign\b|road|route|street/i.test(p.title)) continue;
     if (!norm(`${p.title} ${txt(m.ImageDescription?.value)} ${txt(m.Categories?.value)}`).includes(norm(c.nom))) continue;
-    const d = { commune: c.nom, titre: p.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), url: i.thumburl, page: i.descriptionurl, auteur, licence: lic };
+    const d = { commune: c.nom, titre: p.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), url: String(i.thumburl || "").split("?")[0], page: i.descriptionurl, auteur, licence: lic };
     log("photo", `${d.titre} — ${auteur}, ${lic}`);
     return d;
   }
@@ -338,7 +340,7 @@ function page(D) {
   // — Le chiffre de la semaine : un seul nombre, en très grand —
   if (D.immo && (D.immo.maisons.n >= 5 || D.immo.apparts.n >= 5)) {
     const m = D.immo.maisons.n >= 5 ? D.immo.maisons : D.immo.apparts, quoi = D.immo.maisons.n >= 5 ? "maison" : "appartement";
-    const ph = D.photo && D.photo.commune === D.immo.commune && /^https:\/\/upload\.wikimedia\.org\//.test(D.photo.url || "") ? D.photo : null;
+    const ph = D.photo && D.photo.commune === D.immo.commune && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(D.photo.url || "") ? D.photo : null;
     h += `<tr><td class='px' style='padding:34px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.vert};'>${ph ? `<tr><td style='padding:0;'><a href='${esc(ph.page)}'><img src='${esc(ph.url)}' width='518' alt="${esc(ph.titre)}" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></a></td></tr>` : ""}<tr><td align='center' style='padding:30px 24px 28px;'>`
       + `<div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>Le chiffre de la semaine &middot; ${esc(D.immo.commune)}</div>`
       + `<div class='geant' style='${SERIF}font-size:60px;line-height:1.1;color:${C.creme};padding-top:10px;'>${euro(m.prix)}</div>`
