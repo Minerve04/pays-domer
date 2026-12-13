@@ -174,6 +174,26 @@ async function immo() {
   return d;
 }
 
+// ——— Une photo libre de la commune de la semaine : Wikimedia Commons, licence et auteur vérifiés, toujours crédités. ———
+async function photo() {
+  const c = communeSemaine();
+  const j = await lireJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${E(`filetype:bitmap "${c.nom}"`)}&prop=imageinfo&iiprop=${E("url|extmetadata|size|mime")}&iiurlwidth=1200`, "commons");
+  const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+  const txt = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  for (const p of pages) {
+    const i = p.imageinfo?.[0], m = i?.extmetadata || {}; if (!i) continue;
+    const lic = txt(m.LicenseShortName?.value), auteur = txt(m.Artist?.value), r = i.width / i.height;
+    if (i.mime !== "image/jpeg" || i.width < 1200 || r < 1.25 || r > 2.1) continue;
+    if (!/^(CC BY(-SA)? \d|CC0|Public domain)/i.test(lic) || !auteur || auteur.length > 60) continue;
+    if (/carte|map|plan|blason|logo|cassini|panneau|portrait|cimeti|tombe|monument aux morts|gare|train|sncf/i.test(p.title)) continue;
+    if (!norm(`${p.title} ${txt(m.ImageDescription?.value)} ${txt(m.Categories?.value)}`).includes(norm(c.nom))) continue;
+    const d = { commune: c.nom, titre: p.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), url: i.thumburl, page: i.descriptionurl, auteur, licence: lic };
+    log("photo", `${d.titre} — ${auteur}, ${lic}`);
+    return d;
+  }
+  log("photo", "aucune photo libre convenable, lettre sans photo"); return null;
+}
+
 // ——— Votre commune a décidé : le Radar (pages officielles des mairies, de l'agglo et de la préfecture). ———
 async function radar() {
   const t = await lire("https://docs.google.com/spreadsheets/d/1RcKWS5JGtvCP38wNi04vKKWwj0d_wz7N99AUcVR3iaM/gviz/tq?tqx=out:json&range=R2:R2&headers=0", "radar");
@@ -318,14 +338,15 @@ function page(D) {
   // — Le chiffre de la semaine : un seul nombre, en très grand —
   if (D.immo && (D.immo.maisons.n >= 5 || D.immo.apparts.n >= 5)) {
     const m = D.immo.maisons.n >= 5 ? D.immo.maisons : D.immo.apparts, quoi = D.immo.maisons.n >= 5 ? "maison" : "appartement";
-    h += `<tr><td class='px' style='padding:34px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.vert};'><tr><td align='center' style='padding:30px 24px 28px;'>`
+    const ph = D.photo && D.photo.commune === D.immo.commune && /^https:\/\/upload\.wikimedia\.org\//.test(D.photo.url || "") ? D.photo : null;
+    h += `<tr><td class='px' style='padding:34px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.vert};'>${ph ? `<tr><td style='padding:0;'><a href='${esc(ph.page)}'><img src='${esc(ph.url)}' width='518' alt="${esc(ph.titre)}" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></a></td></tr>` : ""}<tr><td align='center' style='padding:30px 24px 28px;'>`
       + `<div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>Le chiffre de la semaine &middot; ${esc(D.immo.commune)}</div>`
       + `<div class='geant' style='${SERIF}font-size:60px;line-height:1.1;color:${C.creme};padding-top:10px;'>${euro(m.prix)}</div>`
       + `<div style='${SERIF}font-size:18px;line-height:1.4;color:${C.creme};padding-top:6px;'>le prix médian d'une ${quoi} vendue à ${esc(D.immo.commune)}</div>`
       + `<div style='${SANS}font-size:13px;line-height:1.5;color:#B9C7BF;padding-top:10px;'>${pluriel(m.n, "vente", "ventes")} en ${D.immo.an} &middot; ${euro(m.m2)} le m²${quoi === "maison" && D.immo.apparts.n >= 5 ? ` &middot; appartements : ${euro(D.immo.apparts.prix)}` : ""}</div>`
       + `<div style='padding-top:14px;'><a href='https://paysdomer.fr/commune/${esc(D.immo.slug)}.html?utm_source=lettre' style='${SANS}font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:${C.or};text-decoration:none;'>La fiche de ${esc(D.immo.commune)} &rarr;</a></div>`
       + `</td></tr></table></td></tr>`
-      + note(`Ventes de ${D.immo.an} enregistrées jusqu'au ${jourAn(D.immo.fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples. ${esc(D.immo.commune)} est la commune de la semaine.`);
+      + note(`Ventes de ${D.immo.an} enregistrées jusqu'au ${jourAn(D.immo.fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples. ${esc(D.immo.commune)} est la commune de la semaine.${ph ? ` Photo : «&nbsp;${esc(ph.titre)}&nbsp;», ${esc(ph.auteur)}, licence ${esc(ph.licence)}, ${souligne(ph.page, "Wikimedia Commons")}.` : ""}`);
   }
 
   // — Ce week-end : trois sorties à la une, le reste en lignes courtes —
@@ -471,7 +492,7 @@ let D;
 if (DONNEES) D = JSON.parse(readFileSync(DONNEES, "utf8"));
 else {
   D = {};
-  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue], ["jeu", jeu]]) {
+  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue], ["jeu", jeu]]) {
     try { D[nom] = await f(); } catch (e) { D[nom] = null; log(nom, `ÉCHEC, rubrique omise : ${e.message}`); }
   }
   writeFileSync("lettre/derniere.json", JSON.stringify({ fabrication: NOW.toISOString(), ...D }, null, 1));
