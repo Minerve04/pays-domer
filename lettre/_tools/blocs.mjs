@@ -4,10 +4,13 @@
 //         node lettre/_tools/blocs.mjs --sonde              -> écrit en plus les réponses brutes dans lettre/_sonde/
 //         node lettre/_tools/blocs.mjs --donnees f.json     -> pas de réseau : refabrique la lettre à partir d'un fichier de données
 //         options : --date AAAA-MM-JJ (jour de fabrication simulé), --sortie fichier.html
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { deflateSync } from "node:zlib";
 
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const SONDE = process.argv.includes("--sonde"), DONNEES = arg("--donnees"), SORTIE = arg("--sortie") || "newsletter-latest.html";
+const REF = process.env.GITHUB_REF_NAME || "";
+const BASE = arg("--base") || (REF && REF !== "main" ? `https://raw.githubusercontent.com/Minerve04/pays-domer/${REF}` : "https://paysdomer.fr");
 const NOW = arg("--date") ? new Date(arg("--date") + "T05:00:00Z") : new Date();
 const E = encodeURIComponent;
 const UA = { "user-agent": "paysdomer-bot (+https://paysdomer.fr)" };
@@ -105,8 +108,8 @@ async function revue() {
     }
   }
   out.sort((a, b) => b.date.localeCompare(a.date));
-  log("revue", `${Math.min(out.length, 5)} liens retenus sur ${out.length}`);
-  return out.length >= 3 ? out.slice(0, 5) : null;
+  log("revue", `${Math.min(out.length, 4)} liens retenus sur ${out.length}`);
+  return out.length >= 3 ? out.slice(0, 4) : null;
 }
 
 // ——— Entreprises : BODACC (annonces légales), sociétés uniquement. ———
@@ -182,7 +185,7 @@ async function radar() {
   const conseils = (d.conseils || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && (/prochain/i.test(x.t) ? x.d >= auj : x.d >= vieux && x.d <= auj)).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 4);
   const enquetes = (d.enquetes || []).slice(0, 3);
   log("radar", `${conseils.length} conseils, ${enquetes.length} enquêtes (veille du ${d.maj})`);
-  return conseils.length || enquetes.length ? { conseils, enquetes, maj: d.maj } : null;
+  return conseils.length || enquetes.length ? { conseils: conseils.slice(0, 3), enquetes, maj: d.maj } : null;
 }
 
 // ——— Carburant : prix déclarés par les stations (flux instantané de l'État). ———
@@ -215,7 +218,14 @@ async function aa() {
     const g = await lireJSON("https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.geojson", "vigicrues");
     niv = +g.features.find(x => x.properties?.CdEntCru === "AP5" && x.properties?.lbentcru === "Aa")?.properties?.NivInfViCr || 0;
   } catch (e) { log("aa", `vigilance indisponible : ${e.message}`); }
-  const d = { mm: dernier.resultat_obs, cm7: avant ? Math.round((dernier.resultat_obs - avant.resultat_obs) / 10) : null, date: dernier.date_obs, niv };
+  let serie = [];
+  try {
+    const j = await lireJSON(`${H.replace("size=1", "size=5000")}&sort=asc&date_debut_obs=${E(new Date(NOW.getTime() - 7 * 864e5).toISOString())}`, "aa-serie");
+    const pts = (j.data || []).filter(p => p.resultat_obs != null), pas = Math.max(1, Math.floor(pts.length / 168));
+    serie = pts.filter((p, i) => i % pas === 0 || i === pts.length - 1).map(p => p.resultat_obs);
+  } catch (e) { log("aa", `courbe indisponible : ${e.message}`); }
+  const d = { serie, mm: dernier.resultat_obs, cm7: avant ? Math.round((dernier.resultat_obs - avant.resultat_obs) / 10) : null, date: dernier.date_obs, niv };
+  log("aa", `${serie.length} points de courbe`);
   log("aa", `${d.mm} mm, ${d.cm7} cm en sept jours, vigilance ${niv || "?"}`);
   return d;
 }
@@ -237,6 +247,38 @@ const note = t => `<tr><td class='px' style='padding:10px 40px 0;'><p style='mar
 const lien = (u, t) => `<a href='${esc(u)}' style='color:${C.vert};text-decoration:none;'>${t}</a>`;
 const souligne = (u, t) => `<a href='${esc(u)}' style='color:${C.sarcelle};text-decoration:underline;'>${t}</a>`;
 const bouton = (u, t) => `<tr><td align='center' style='padding:22px 40px 0;'><table role='presentation' cellpadding='0' cellspacing='0'><tr><td style='background:${C.or};'><a href='${esc(u)}' style='display:inline-block;padding:14px 28px;${SANS}font-size:12.5px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${C.vert};text-decoration:none;'>${t}</a></td></tr></table></td></tr>`;
+
+// — Une courbe en image PNG, dessinée point par point (aucune bibliothèque) —
+function png(W, H, rgb) {
+  const T = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const morceau = (type, data) => { const t = Buffer.concat([Buffer.from(type), data]), o = Buffer.alloc(8 + t.length); o.writeUInt32BE(data.length, 0); t.copy(o, 4); o.writeUInt32BE(crc(t), 4 + t.length); return o; };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const brut = Buffer.alloc(H * (W * 3 + 1)); for (let y = 0; y < H; y++) Buffer.from(rgb.buffer, y * W * 3, W * 3).copy(brut, y * (W * 3 + 1) + 1);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), morceau("IHDR", ihdr), morceau("IDAT", deflateSync(brut, { level: 9 })), morceau("IEND", Buffer.alloc(0))]);
+}
+function courbe(serie) {
+  const W = 1040, H = 260, mg = 16, px = new Uint8Array(W * H * 3);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const fond = hex(C.blanc), trait = hex(C.sarcelle), grille = hex(C.filet), point = hex(C.or);
+  let lo = Math.min(...serie), hi = Math.max(...serie); if (hi - lo < 40) { const m = (hi + lo) / 2; lo = m - 20; hi = m + 20; }
+  const marge = (hi - lo) * 0.15; lo -= marge; hi += marge;
+  const Y = v => mg + (H - 2 * mg) * (1 - (v - lo) / (hi - lo));
+  const yx = new Float64Array(W), pente = new Float64Array(W);
+  for (let x = 0; x < W; x++) { const f = x / (W - 1) * (serie.length - 1), i = Math.min(serie.length - 2, Math.floor(f)); yx[x] = Y(serie[i] + (serie[i + 1] - serie[i]) * (f - i)); }
+  for (let x = 0; x < W; x++) pente[x] = (yx[Math.min(W - 1, x + 1)] - yx[Math.max(0, x - 1)]) / 2;
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const xp = W - 14, yp = yx[xp];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let c = fond;
+    if ([0.25, 0.5, 0.75].some(g => y === Math.round(H * g))) c = grille;
+    if (y > yx[x]) c = mix(c, trait, 0.13);
+    const ep = 3 * Math.sqrt(1 + pente[x] ** 2), d = Math.abs(y - yx[x]); if (d < ep + 1) c = mix(c, trait, Math.max(0, Math.min(1, ep + 0.5 - d)));
+    const r = Math.hypot(x - xp, y - yp); if (r < 11) c = mix(c, point, Math.max(0, Math.min(1, 10.5 - r)));
+    px.set(c, (y * W + x) * 3);
+  }
+  return png(W, H, px);
+}
 
 // — Agenda : tri des événements de la semaine en « tout le week-end » et « jour par jour » —
 function trierAgenda(ev) {
@@ -260,6 +302,9 @@ function page(D) {
   const prix3 = p => p.toFixed(3).replace(".", ",");
   const metres = mm => (mm / 1000).toFixed(2).replace(".", ",");
   let h = "";
+  const texte = s => s.replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/<[^>]+>/g, "");
+  const immoOK = D.immo && D.immo.maisons.n >= 5;
+  const objet = [A?.we ? `${A.we} sorties ce week-end` : "", gazole ? `le gazole à ${prix3(gazole.prix)} €` : "", immoOK ? `une maison à ${texte(nb(D.immo.maisons.prix))} € à ${D.immo.commune}` : ""].filter(Boolean).join(", ") || "Votre semaine dans l'Audomarois";
 
   // — L'essentiel : quatre lignes calculées, pour qui n'a que trente secondes —
   const ess = [];
@@ -283,16 +328,27 @@ function page(D) {
       + note(`Ventes de ${D.immo.an} enregistrées jusqu'au ${jourAn(D.immo.fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples. ${esc(D.immo.commune)} est la commune de la semaine.`);
   }
 
-  // — Ce week-end —
+  // — Ce week-end : trois sorties à la une, le reste en lignes courtes —
   if (A?.we) {
+    const AG = "https://paysdomer.fr/agenda.html?utm_source=lettre";
     h += rubrique("Ce week-end", `${pluriel(A.we, "idée", "idées")} de sortie, du ${A.ven.slice(5, 7) === A.dim.slice(5, 7) ? +A.ven.slice(8) : jour(A.ven + "T12:00:00Z")} au ${jour(A.dim + "T12:00:00Z")}`);
-    const item = (e, max) => ({ k: `${esc(e.k)}${e.c ? ` &middot; ${esc(e.c)}` : ""}`, t: lien(e.u, esc(e.t)), m: [e.l && !/^\d/.test(e.l) ? esc(court(e.l.split(" - ")[0], 60)) : "", e.d2 > e.d1 ? `jusqu'au ${jour(e.d2 + "T12:00:00Z")}` : ""].filter(Boolean).join(" &middot; ") });
-    const jourTitre = t => `<tr><td class='px' style='padding:22px 40px 0;'><div style='${SERIF}font-size:19px;font-style:italic;color:${C.sarcelle};'>${t}</div></td></tr>`;
-    let reste = 0;
-    for (const j of A.parJour) { if (!j.items.length) continue; h += jourTitre(jourSem(j.d)) + lignes(j.items.slice(0, 5).map(item)); reste += Math.max(0, j.items.length - 5); }
-    if (A.long.length) { h += jourTitre("Tout le week-end") + lignes(A.long.slice(0, 5).map(item)); reste += Math.max(0, A.long.length - 5); }
-    h += bouton("https://paysdomer.fr/agenda.html?utm_source=lettre", `Tout l'agenda${reste ? ` (+${reste})` : ""} &rarr;`);
-    h += note(`Dates et lieux repris des fiches de l'Office de tourisme du Pays de Saint-Omer. ${A.total}&nbsp;rendez-vous recensés cette semaine${A.permanents ? `, dont ${A.permanents} visites et rendez-vous au long cours` : ""}. Vérifiez horaires et réservations sur la fiche de chaque événement.`);
+    // la une : une sortie par jour, le genre le plus rare d'abord (règle fixe, pas de jugement)
+    const PRIO = ["ANIMATION", "SPECTACLE", "CONCERT", "FESTIVITES", "SAISON MERVEILLEUSE", "EVENEMENT", "CINE", "VISITE", "RDV", "PORTES OUVERTES", "ATELIER", "SALON", "RANDO", "NOEL", "MARCHE DE NOEL"];
+    const rang = e => { const k = norm(e.k), i = PRIO.findIndex(p => k.startsWith(p)); return i < 0 ? 50 : i; };
+    const une = [], pris = new Set();
+    for (const j of A.parJour) { const c = j.items.filter(e => !pris.has(norm(e.t))).sort((a, b) => rang(a) - rang(b))[0]; if (c) { une.push({ ...c, aff: j.d }); pris.add(norm(c.t)); } }
+    for (const e of [...A.long].sort((a, b) => rang(a) - rang(b))) { if (une.length >= 3) break; if (!pris.has(norm(e.t))) { une.push({ ...e, aff: e.d1 < A.ven ? A.ven : e.d1 }); pris.add(norm(e.t)); } }
+    une.sort((a, b) => a.aff.localeCompare(b.aff));
+    const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+    const lieu = e => [e.c ? esc(e.c) : "", e.l && !/^\d/.test(e.l) ? esc(court(e.l.split(" - ")[0], 50)) : "", e.d2 > e.d1 ? `jusqu'au ${jour(e.d2 + "T12:00:00Z")}` : ""].filter(Boolean).join(" &middot; ");
+    const carte = e => { const d = new Date(e.aff + "T12:00:00Z"); return `<tr><td style='padding:0 0 10px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td width='78' align='center' valign='middle' style='background:${C.vert};padding:16px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2px;color:${C.or};text-transform:uppercase;'>${JOURS[d.getUTCDay()]}</div><div style='${SERIF}font-size:32px;line-height:1.1;color:${C.creme};'>${d.getUTCDate()}</div></td><td valign='middle' style='padding:14px 16px;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${esc(e.k)}</div><div style='${SERIF}font-size:20px;line-height:1.25;color:${C.vert};margin-top:3px;'>${lien(e.u, esc(e.t))}</div><div style='${SANS}font-size:13px;line-height:1.45;color:${C.gris};margin-top:4px;'>${lieu(e)}</div></td></tr></table></td></tr>`; };
+    h += `<tr><td class='px' style='padding:16px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${une.map(carte).join("")}</table></td></tr>`;
+    const deja = new Set(une.map(e => e.u));
+    const courtes = (t, items) => { const l = items.filter(e => !deja.has(e.u)); if (!l.length) return ""; return `<tr><td class='px' style='padding:14px 40px 0;'><div style='${SERIF}font-size:17px;font-style:italic;color:${C.sarcelle};padding-bottom:3px;'>${t}</div>${l.slice(0, 6).map(e => `<div style='${SANS}font-size:14.5px;line-height:1.45;color:${C.vert};padding:4px 0;'>${lien(e.u, esc(e.t))}<span style='color:${C.clair};'> &middot; ${esc(e.c)}</span></div>`).join("")}${l.length > 6 ? `<div style='${SANS}font-size:13px;color:${C.gris};padding:4px 0;'>et ${l.length - 6} autres dans ${souligne(AG, "l'agenda")}</div>` : ""}</td></tr>`; };
+    for (const j of A.parJour) h += courtes(jourSem(j.d), j.items);
+    h += courtes("Tout le week-end", A.long);
+    h += bouton(AG, "Tout l'agenda &rarr;");
+    h += note(`Dates et lieux repris des fiches de l'Office de tourisme du Pays de Saint-Omer. Les trois sorties à la une sont tirées par une règle fixe : une par jour, en variant les genres. Vérifiez horaires et réservations sur chaque fiche.`);
   }
 
   // — Le tableau de bord : trois cadrans —
@@ -302,16 +358,24 @@ function page(D) {
   if (cadrans.length) {
     h += rubrique("Le tableau de bord");
     h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${cadrans.map((c, i) => `<td width='${Math.floor(100 / cadrans.length)}%' valign='top' align='center' style='background:${C.blanc};border:1px solid ${C.filet};${i ? "border-left:0;" : ""}padding:16px 6px 14px;'><div style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${c.k}</div><div class='cadran' style='${SERIF}font-size:27px;line-height:1.2;color:${C.vert};padding-top:6px;'>${c.v}</div><div style='${SANS}font-size:11.5px;line-height:1.45;color:${C.gris};padding-top:6px;'>${c.m}</div></td>`).join("")}</tr></table></td></tr>`;
+    if (D.aa?.serie?.length > 20) {
+      const f = `lettre/img/aa-${iso(NOW)}.png`, s = D.aa.serie;
+      mkdirSync("lettre/img", { recursive: true }); writeFileSync(f, courbe(s));
+      h += `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td style='padding:14px 16px 4px;'><span style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>L'Aa à Wizernes, sept derniers jours</span><span style='${SANS}font-size:12px;color:${C.gris};'> &nbsp;entre ${metres(Math.min(...s))} et ${metres(Math.max(...s))}&nbsp;m</span></td></tr><tr><td style='padding:0;'><img src='${BASE}/${f}' width='518' alt="Courbe de la hauteur de l'Aa à Wizernes sur sept jours" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></td></tr><tr><td style='padding:4px 16px 12px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SANS}font-size:11px;color:${C.clair};'>il y a sept jours</td><td align='right' style='${SANS}font-size:11px;color:${C.clair};'>${jour(D.aa.date)}</td></tr></table></td></tr></table></td></tr>`;
+    }
     const adr = (D.carburant?.items || []).map(c => `${c.nom} : ${esc(c.adresse)}, ${esc(c.ville)}${c.nom === "SP98" ? ` (${prix3(c.prix)}&nbsp;€)` : ""}`).join(" &middot; ");
     h += note(`${adr ? `Stations les moins chères de l'agglo. ${adr}. Source : prix-carburants.gouv.fr, prix déclarés par les stations. ` : ""}${D.aa ? `L'Aa : hauteur à l'échelle de la station, mesure du ${jour(D.aa.date)} (Hub'Eau)${D.aa.niv ? ", vigilance relevée sur Vigicrues à la fabrication de la lettre" : ""}. ${souligne("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "L'Aa en direct")}.` : ""}`);
   }
 
-  // — Ça bouge —
+  // — Ça bouge : seulement les enseignes qu'un habitant peut croiser —
   if (D.entreprises) {
     const e = D.entreprises;
-    h += rubrique("Ça bouge", [e.crea.length ? pluriel(e.crea.length, "société créée", "sociétés créées") : "", e.ventes.length ? pluriel(e.ventes.length, "fonds cédé", "fonds cédés") : ""].filter(Boolean).join(", "));
-    h += lignes([...e.crea.slice(0, 6).map(x => ({ ...x, k: "Création" })), ...e.ventes.slice(0, 4).map(x => ({ ...x, k: "Cession de fonds" }))].map(x => ({ k: `${x.k} &middot; ${esc(x.commune)}`, t: esc(propre(x.nom)), m: esc(x.act) })));
-    h += note("Source : Bodacc, bulletin officiel des annonces civiles et commerciales, parutions des dix derniers jours. Sociétés uniquement.");
+    const VITRINE = /restaura|caf[ée]|\bbar\b|brasserie|boulang|p[âa]tisser|boucher|traiteur|pizz|tacos|snack|[ée]picerie|alimenta|coiff|esth[ée]ti|beaut[ée]|institut|fleur|librair|pr[êe]t-[àa]-porter|v[êe]tement|chaussur|bijou|optique|pharmac|garage|r[ée]paration|tabac|commerce de d[ée]tail|vente au d[ée]tail|boutique|magasin|h[ôo]tel|g[îi]te|salle de sport|fitness|toilettage|jardin|\bcave\b|\bvins?\b|bi[èe]re|brasseur/i;
+    const vit = x => VITRINE.test(x.act) || VITRINE.test(x.nom);
+    const items = [...e.crea.filter(vit).slice(0, 3).map(x => ({ ...x, k: "Ouverture" })), ...e.ventes.filter(vit).slice(0, 2).map(x => ({ ...x, k: "Changement de propriétaire" }))];
+    h += rubrique("Ça bouge", items.length ? "Les enseignes qui ouvrent ou changent de main" : "");
+    if (items.length) h += lignes(items.map(x => ({ k: `${x.k} &middot; ${esc(x.commune)}`, t: esc(propre(x.nom)), m: esc(court(x.act.replace(/…$/, ""), 70)) })));
+    h += note(`${pluriel(e.crea.length, "société créée", "sociétés créées")} et ${pluriel(e.ventes.length, "fonds cédé", "fonds cédés")} dans l'agglo en dix jours${items.length ? ". Seules les enseignes ouvertes au public sont listées" : ", aucune enseigne ouverte au public parmi eux"}. Source : Bodacc, bulletin officiel des annonces civiles et commerciales.`);
   }
 
   // — Votre commune a décidé —
@@ -328,16 +392,16 @@ function page(D) {
     h += note("Titres et liens repris tels quels. Les articles appartiennent aux journaux cités : certains sont réservés à leurs abonnés.");
   }
 
-  // — Le jeu —
+  // — Le jeu : chaque réponse est un lien vers la page qui donne le résultat —
   if (D.jeu) {
-    const q = D.jeu.q, hier = D.jeu.hier;
+    const q = D.jeu.q, L = JSON.parse(readFileSync("lettre/devinettes.json", "utf8")).liste, n = Math.max(0, L.findIndex(x => x.q === q.q));
     h += rubrique("Le chiffre à deviner", esc(q.q));
-    h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${q.choix.map((c, i) => `<td width='33%' align='center' style='border:1px solid ${C.or};${i ? "border-left:0;" : ""}padding:12px 4px;'><span style='${SANS}font-size:11px;font-weight:bold;color:${C.or};'>${"ABC"[i]}</span><div style='${SERIF}font-size:18px;color:${C.vert};padding-top:2px;'>${esc(c).replace(/ /g, "&nbsp;")}</div></td>`).join("")}</tr></table></td></tr>`;
-    h += note(`Réponse vendredi prochain.${hier ? ` <span style='color:${C.gris};'>La semaine dernière : ${esc(hier.q)} <b>${esc(hier.r)}</b> (${esc(hier.source)}).</span>` : ""}`);
+    h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${q.choix.map((c, i) => `<td width='33%' align='center' style='background:${C.vert};${i ? `border-left:3px solid ${C.creme};` : ""}'><a href='https://paysdomer.fr/jeux/chiffre.html?q=${n}&amp;c=${i}' style='display:block;padding:14px 4px;text-decoration:none;'><span style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1px;color:${C.or};'>${"ABC"[i]}</span><br><span style='${SERIF}font-size:19px;color:${C.creme};'>${esc(c).replace(/ /g, "&nbsp;")}</span></a></td>`).join("")}</tr></table></td></tr>`;
+    h += note("Touchez votre réponse : le résultat s'affiche tout de suite, avec sa source.");
   }
 
   const date = jourSem(iso(NOW)) + " " + NOW.getUTCFullYear();
-  const pre = ess.length ? ess.slice(0, 2).join(" ").replace(/<[^>]+>/g, "") : "Votre semaine dans l'Audomarois.";
+  const pre0 = ess.length ? ess.slice(0, 2).join(" ").replace(/<[^>]+>/g, "") : "Votre semaine dans l'Audomarois.";
   return `<!DOCTYPE html>
 <html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -363,7 +427,8 @@ function page(D) {
 </style>
 </head>
 <body style="margin:0;padding:0;background:${C.fond};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${C.fond};">${pre}</div>
+<!--OBJET:${objet[0].toUpperCase() + objet.slice(1)}-->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${C.fond};">${pre0}</div>
 <!-- lettre fabriquée le ${NOW.toISOString()} -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.fond};">
 <tr><td align="center" style="padding:26px 12px;">
@@ -373,7 +438,7 @@ function page(D) {
       <div style="width:56px;height:3px;background:${C.or};margin:16px auto 14px;line-height:3px;font-size:0;">&nbsp;</div>
       <div style="${SANS}font-size:12px;letter-spacing:4px;color:${C.or};text-transform:uppercase;">La lettre du vendredi</div>
     </td></tr>
-    <tr><td style="background:${C.nuit};padding:11px 24px;text-align:center;"><span style="${SANS}font-size:11.5px;letter-spacing:1.5px;color:#CBD6CF;text-transform:uppercase;">${date} &middot; cinq minutes de lecture</span></td></tr>
+    <tr><td style="background:${C.nuit};padding:11px 24px;text-align:center;"><span style="${SANS}font-size:11.5px;letter-spacing:1.5px;color:#CBD6CF;text-transform:uppercase;">${date} &middot; trois minutes de lecture</span></td></tr>
 ${h}
     <tr><td class="px" style="padding:36px 40px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.blanc};border:1px solid ${C.filet};"><tr><td style="padding:18px 20px;">
       <div style="${SANS}font-size:11px;font-weight:bold;letter-spacing:2px;color:${C.or};text-transform:uppercase;">Comment cette lettre est faite</div>
@@ -410,6 +475,11 @@ else {
     try { D[nom] = await f(); } catch (e) { D[nom] = null; log(nom, `ÉCHEC, rubrique omise : ${e.message}`); }
   }
   writeFileSync("lettre/derniere.json", JSON.stringify({ fabrication: NOW.toISOString(), ...D }, null, 1));
+  try {
+    const hf = "lettre/historique.json", hist = existsSync(hf) ? JSON.parse(readFileSync(hf, "utf8")) : [];
+    const ligne = { date: iso(NOW), aa_mm: D.aa?.mm ?? null }; for (const c of D.carburant?.items || []) ligne[c.nom] = c.prix;
+    writeFileSync(hf, JSON.stringify([...hist.filter(x => x.date !== ligne.date), ligne], null, 1));
+  } catch (e) { log("historique", e.message); }
   writeFileSync("lettre/journal.txt", `${NOW.toISOString()}\n${journal.join("\n")}\n`);
 }
 writeFileSync(SORTIE, page(D));

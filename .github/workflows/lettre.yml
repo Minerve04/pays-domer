@@ -33,7 +33,7 @@ jobs:
           python3 - <<'PY'
           import re
           p = "newsletter-latest.html"; t = open(p, encoding="utf-8").read()
-          a = t.find("cinq minutes de lecture"); a = t.find("</tr>", a) + 5 if a > 0 else -1
+          a = t.find("minutes de lecture"); a = t.find("</tr>", a) + 5 if a > 0 else -1
           b = t.find("<!-- FOOTER -->")
           if a > 0 and b > a:
               lien = "<tr><td align='center' style='padding:34px 40px 0;font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#12332B;'>La lettre de cette semaine n'a pas pu être assemblée. L'agenda du week-end reste en ligne : <a href='https://paysdomer.fr/agenda.html' style='color:#2F6E78;'>paysdomer.fr/agenda</a>.</td></tr>\n    "
