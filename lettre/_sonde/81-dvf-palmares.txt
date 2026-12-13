@@ -1,16 +1,26 @@
-200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62760.csv
+200 https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/62/62622.csv
 
 id_mutation,date_mutation,numero_disposition,nature_mutation,valeur_fonciere,adresse_numero,adresse_suffixe,adresse_nom_voie,adresse_code_voie,code_postal,code_commune,nom_commune,code_departement,ancien_code_commune,ancien_nom_commune,id_parcelle,ancien_id_parcelle,numero_volume,lot1_numero,lot1_surface_carrez,lot2_numero,lot2_surface_carrez,lot3_numero,lot3_surface_carrez,lot4_numero,lot4_surface_carrez,lot5_numero,lot5_surface_carrez,nombre_lots,code_type_local,type_local,surface_reelle_bati,nombre_pieces_principales,code_nature_culture,nature_culture,code_nature_culture_speciale,nature_culture_speciale,surface_terrain,longitude,latitude
-2025-795331,2025-01-24,000001,Vente,108260,4,,RUE DE L EGLISE,0011,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AI0142,,,,,,,,,,,,,0,1,Maison,142,4,S,sols,,,593,2.096583,50.604348
-2025-795747,2025-01-28,000001,Vente,10000,,,HERVARE HAMEAU,B032,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0138,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,254,2.108313,50.614698
-2025-795933,2025-01-29,000001,Vente,127000,,,HERVARE HAMEAU,B032,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0173,,,,,,,,,,,,,0,,,,,P,prés,,,70,2.107156,50.615442
-2025-795933,2025-01-29,000001,Vente,127000,20,,RUE DU CHATEAU,0004,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0175,,,,,,,,,,,,,0,1,Maison,123,4,AG,terrains d'agrément,,,1557,2.10677,50.615603
-2025-795933,2025-01-29,000001,Vente,127000,20,,RUE DU CHATEAU,0004,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0175,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,700,2.10677,50.615603
-2025-795933,2025-01-29,000001,Vente,127000,20,,RUE DU CHATEAU,0004,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0175,,,,,,,,,,,,,0,1,Maison,123,4,S,sols,,,700,2.10677,50.615603
-2025-795933,2025-01-29,000001,Vente,127000,20,,RUE DU CHATEAU,0004,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0175,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,1557,2.10677,50.615603
-2025-797310,2025-04-09,000001,Vente,12621,,,LE MARAIS DU BT DE LA VILL,B036,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AC0072,,,,,,,,,,,,,0,,,,,T,terres,,,4284,2.114999,50.616415
-2025-797670,2025-04-03,000001,Vente,90000,1,,RUE DE L EGLISE,0011,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AI0017,,,,,,,,,,,,,0,1,Maison,100,5,S,sols,,,314,2.096343,50.603658
-2025-801690,2025-08-06,000001,Vente,48000,,,LE FOND TICHE,B028,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000ZH0013,,,,,,,,,,,,,0,,,,,T,terres,,,14734,2.131353,50.615405
-2025-803231,2025-10-20,000001,Vente,122000,7,,RUE DES MOULINS,0022,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0090,,,,,,,,,,,,,0,1,Maison,74,4,S,sols,,,366,2.10461,50.6117
-2025-803231,2025-10-20,000001,Vente,122000,,,BOUT DE LA VILLE,B007,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000AH0091,,,,,,,,,,,,,0,,,,,S,sols,,,105,2.104752,50.611603
-2025-804322,2025-12-05,000001,Vente,200000,8,,RTE NATIONALE,0025,62560,62760,Saint-Martin-d'Hardinghem,62,,,62760000ZC0071,,,,,,,,,,,,,0,1,Maison,122,4,S,sols,,,1089,2.10545,50.609496
+2025-795123,2025-01-16,000001,Vente,26782.2,,,LA VAL DU WAT,B016,62890,62622,Nort-Leulinghem,62,,,62622000ZA0019,,,,,,,,,,,,,0,,,,,T,terres,,,3500,2.085215,50.802986
+2025-795123,2025-01-16,000001,Vente,26782.2,,,LA VAL DU WAT,B016,62890,62622,Nort-Leulinghem,62,,,62622000ZA0020,,,,,,,,,,,,,0,,,,,T,terres,,,20350,2.087542,50.803339
+2025-797334,2025-03-24,000001,Vente,21250,,,LA PLANQUETTE,B013,62890,62622,Nort-Leulinghem,62,,,62622000ZB0046,,,,,,,,,,,,,0,,,,,P,prés,,,7960,2.098952,50.799908
+2025-797334,2025-03-24,000001,Vente,21250,,,LA PLANQUETTE,B013,62890,62622,Nort-Leulinghem,62,,,62622000ZB0046,,,,,,,,,,,,,0,,,,,T,terres,,,17040,2.098952,50.799908
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,2000,2.088127,50.796306
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,3,Dépendance,,0,AG,terrains d'agrément,,,2000,2.088127,50.796306
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1000,2.088127,50.796306
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1000,2.088127,50.796306
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,1,Maison,193,8,AG,terrains d'agrément,,,2000,2.088127,50.796306
+2025-798319,2025-05-13,000001,Vente,253500,27,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0360,,,,,,,,,,,,,0,1,Maison,193,8,S,sols,,,1000,2.088127,50.796306
+2025-799647,2025-06-18,000001,Vente,140000,11,,RUE DE L EGLISE,0008,62890,62622,Nort-Leulinghem,62,,,626220000A0435,,,,,,,,,,,,,0,1,Maison,110,3,S,sols,,,316,2.094024,50.799334
+2025-799647,2025-06-18,000001,Vente,140000,,,LE VILLAGE,B018,62890,62622,Nort-Leulinghem,62,,,62622000ZB0117,,,,,,,,,,,,,0,,,,,AG,terrains d'agrément,,,225,2.093929,50.799454
+2025-799775,2025-06-24,000001,Vente,5580,,,LA VAL DU WAT,B016,62890,62622,Nort-Leulinghem,62,,,62622000ZA0005,,,,,,,,,,,,,0,,,,,T,terres,,,9000,2.077928,50.799767
+2025-801117,2025-07-30,000001,Vente,100000,,,LE VILLAGE,B018,62890,62622,Nort-Leulinghem,62,,,626220000A0227,,,,,,,,,,,,,0,,,,,P,prés,,,2165,2.091995,50.798291
+2025-801117,2025-07-30,000001,Vente,100000,13,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0375,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,1225,2.091227,50.799143
+2025-801117,2025-07-30,000001,Vente,100000,13,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0375,,,,,,,,,,,,,0,1,Maison,84,4,S,sols,,,1225,2.091227,50.799143
+2025-802780,2025-09-27,000001,Vente,144000,,,LE VILLAGE,B018,62890,62622,Nort-Leulinghem,62,,,626220000A0203,,,,,,,,,,,,,0,,,,,J,jardins,,,769,2.090491,50.799286
+2025-802780,2025-09-27,000001,Vente,144000,,,LE VILLAGE,B018,62890,62622,Nort-Leulinghem,62,,,626220000A0203,,,,,,,,,,,,,0,,,,,S,sols,,,421,2.090491,50.799286
+2025-802780,2025-09-27,000001,Vente,144000,10,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0204,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,65,2.090631,50.799124
+2025-802780,2025-09-27,000001,Vente,144000,10,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0204,,,,,,,,,,,,,0,1,Maison,77,4,S,sols,,,65,2.090631,50.799124
+2025-802780,2025-09-27,000001,Vente,144000,10,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0204,,,,,,,,,,,,,0,3,Dépendance,,0,S,sols,,,65,2.090631,50.799124
+2025-804910,2025-12-23,000001,Vente,302200,25,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0358,,,,,,,,,,,,,0,1,Maison,135,3,AG,terrains d'agrément,,,2720,2.088918,50.796787
+2025-804910,2025-12-23,000001,Vente,302200,25,,RUE DE LA FORET,0010,62890,62622,Nort-Leulinghem,62,,,626220000A0358,,,,,,,,,,,,,0,1,Maison,135,3,S,sols,,,1000,2.088918,50.796787
