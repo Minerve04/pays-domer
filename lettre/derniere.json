@@ -1,5 +1,5 @@
 {
- "fabrication": "2026-12-13T20:52:03.918Z",
+ "fabrication": "2026-12-13T21:20:57.536Z",
  "agenda": [
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-parcours-de-visite-du-musee-sandelin-saint-omer-fr-3946094/",
@@ -494,14 +494,6 @@
     "m2": 1614.1439205955335
    },
    {
-    "nom": "Éperlecques",
-    "slug": "eperlecques",
-    "pop": 3790,
-    "n": 25,
-    "prix": 163000,
-    "m2": 1765
-   },
-   {
     "nom": "Wizernes",
     "slug": "wizernes",
     "pop": 3361,
@@ -510,20 +502,28 @@
     "m2": 1707.2727272727273
    },
    {
-    "nom": "Blendecques",
-    "slug": "blendecques",
-    "pop": 5077,
-    "n": 71,
-    "prix": 126500,
-    "m2": 1413.0434782608695
-   },
-   {
     "nom": "Thérouanne",
     "slug": "therouanne",
     "pop": 1165,
     "n": 9,
     "prix": 160000,
     "m2": 1416.6666666666667
+   },
+   {
+    "nom": "Éperlecques",
+    "slug": "eperlecques",
+    "pop": 3790,
+    "n": 25,
+    "prix": 163000,
+    "m2": 1765
+   },
+   {
+    "nom": "Blendecques",
+    "slug": "blendecques",
+    "pop": 5077,
+    "n": 71,
+    "prix": 126500,
+    "m2": 1413.0434782608695
    },
    {
     "nom": "Aire-sur-la-Lys",
@@ -542,12 +542,12 @@
     "m2": 1115.5563743551952
    },
    {
-    "nom": "Saint-Martin-lez-Tatinghem",
-    "slug": "saint-martin-lez-tatinghem",
-    "pop": 5992,
-    "n": 44,
-    "prix": 153000,
-    "m2": 1814.2705958971019
+    "nom": "Clairmarais",
+    "slug": "clairmarais",
+    "pop": 601,
+    "n": 3,
+    "prix": 212000,
+    "m2": 1927.2727272727273
    },
    {
     "nom": "Fléchin",
@@ -558,20 +558,12 @@
     "m2": 970.7056475284725
    },
    {
-    "nom": "Clairmarais",
-    "slug": "clairmarais",
-    "pop": 601,
-    "n": 3,
-    "prix": 212000,
-    "m2": 1927.2727272727273
-   },
-   {
-    "nom": "Longuenesse",
-    "slug": "longuenesse",
-    "pop": 11039,
-    "n": 81,
-    "prix": 145000,
-    "m2": 1637.7777777777778
+    "nom": "Saint-Martin-lez-Tatinghem",
+    "slug": "saint-martin-lez-tatinghem",
+    "pop": 5992,
+    "n": 44,
+    "prix": 153000,
+    "m2": 1814.2705958971019
    },
    {
     "nom": "Saint-Omer",
@@ -582,6 +574,14 @@
     "m2": 1428.5714285714287
    },
    {
+    "nom": "Longuenesse",
+    "slug": "longuenesse",
+    "pop": 11039,
+    "n": 81,
+    "prix": 145000,
+    "m2": 1637.7777777777778
+   },
+   {
     "nom": "Avroult",
     "slug": "avroult",
     "pop": 543,
@@ -590,28 +590,12 @@
     "m2": 1366.5279162512463
    },
    {
-    "nom": "Febvin-Palfart",
-    "slug": "febvin-palfart",
-    "pop": 607,
-    "n": 4,
-    "prix": 153090,
-    "m2": 1383.77694470478
-   },
-   {
     "nom": "Serques",
     "slug": "serques",
     "pop": 1235,
     "n": 6,
     "prix": 113000,
     "m2": 1847.9554865424432
-   },
-   {
-    "nom": "Nort-Leulinghem",
-    "slug": "nort-leulinghem",
-    "pop": 265,
-    "n": 3,
-    "prix": 140000,
-    "m2": 1272.7272727272727
    },
    {
     "nom": "Saint-Martin-d'Hardinghem",
@@ -630,12 +614,52 @@
     "m2": 1558.7822671156005
    },
    {
+    "nom": "Febvin-Palfart",
+    "slug": "febvin-palfart",
+    "pop": 607,
+    "n": 4,
+    "prix": 153090,
+    "m2": 1383.77694470478
+   },
+   {
+    "nom": "Nort-Leulinghem",
+    "slug": "nort-leulinghem",
+    "pop": 265,
+    "n": 3,
+    "prix": 140000,
+    "m2": 1272.7272727272727
+   },
+   {
     "nom": "Heuringhem",
     "slug": "heuringhem",
     "pop": 1430,
     "n": 6,
     "prix": 167420,
     "m2": 1658.1632653061224
+   },
+   {
+    "nom": "Zouafques",
+    "slug": "zouafques",
+    "pop": 599,
+    "n": 3,
+    "prix": 259000,
+    "m2": 1833.3333333333333
+   },
+   {
+    "nom": "Wardrecques",
+    "slug": "wardrecques",
+    "pop": 1345,
+    "n": 5,
+    "prix": 205500,
+    "m2": 1461.497005988024
+   },
+   {
+    "nom": "Mentque-Nortbécourt",
+    "slug": "mentque-nortbecourt",
+    "pop": 664,
+    "n": 5,
+    "prix": 209000,
+    "m2": 1615.3846153846155
    },
    {
     "nom": "Erny-Saint-Julien",
@@ -654,60 +678,12 @@
     "m2": 0
    },
    {
-    "nom": "Mentque-Nortbécourt",
-    "slug": "mentque-nortbecourt",
-    "pop": 664,
-    "n": 5,
-    "prix": 209000,
-    "m2": 1615.3846153846155
-   },
-   {
-    "nom": "Wardrecques",
-    "slug": "wardrecques",
-    "pop": 1345,
-    "n": 5,
-    "prix": 205500,
-    "m2": 1461.497005988024
-   },
-   {
-    "nom": "Zouafques",
-    "slug": "zouafques",
-    "pop": 599,
-    "n": 3,
-    "prix": 259000,
-    "m2": 1833.3333333333333
-   },
-   {
-    "nom": "Quiestède",
-    "slug": "quiestede",
-    "pop": 679,
-    "n": 3,
-    "prix": 155000,
-    "m2": 1987.179487179487
-   },
-   {
     "nom": "Tilques",
     "slug": "tilques",
     "pop": 1106,
     "n": 8,
     "prix": 130375,
     "m2": 1469.6344574663158
-   },
-   {
-    "nom": "Coyecques",
-    "slug": "coyecques",
-    "pop": 605,
-    "n": 5,
-    "prix": 114100,
-    "m2": 1342.3529411764705
-   },
-   {
-    "nom": "Campagne-lès-Wardrecques",
-    "slug": "campagne-les-wardrecques",
-    "pop": 1329,
-    "n": 4,
-    "prix": 271400,
-    "m2": 1970.7646176911544
    },
    {
     "nom": "Bayenghem-lès-Éperlecques",
@@ -718,6 +694,22 @@
     "m2": 1404.4871794871797
    },
    {
+    "nom": "Quiestède",
+    "slug": "quiestede",
+    "pop": 679,
+    "n": 3,
+    "prix": 155000,
+    "m2": 1987.179487179487
+   },
+   {
+    "nom": "Coyecques",
+    "slug": "coyecques",
+    "pop": 605,
+    "n": 5,
+    "prix": 114100,
+    "m2": 1342.3529411764705
+   },
+   {
     "nom": "Racquinghem",
     "slug": "racquinghem",
     "pop": 2284,
@@ -726,20 +718,12 @@
     "m2": 1500
    },
    {
-    "nom": "Nordausques",
-    "slug": "nordausques",
-    "pop": 1283,
-    "n": 8,
-    "prix": 164800,
-    "m2": 1893.8604353393087
-   },
-   {
-    "nom": "Moulle",
-    "slug": "moulle",
-    "pop": 1194,
-    "n": 3,
-    "prix": 199500,
-    "m2": 2142.8571428571427
+    "nom": "Campagne-lès-Wardrecques",
+    "slug": "campagne-les-wardrecques",
+    "pop": 1329,
+    "n": 4,
+    "prix": 271400,
+    "m2": 1970.7646176911544
    },
    {
     "nom": "Tournehem-sur-la-Hem",
@@ -758,6 +742,14 @@
     "m2": 1902.34375
    },
    {
+    "nom": "Nordausques",
+    "slug": "nordausques",
+    "pop": 1283,
+    "n": 8,
+    "prix": 164800,
+    "m2": 1893.8604353393087
+   },
+   {
     "nom": "Helfaut",
     "slug": "helfaut",
     "pop": 1752,
@@ -774,44 +766,20 @@
     "m2": 1868.095238095238
    },
    {
+    "nom": "Moulle",
+    "slug": "moulle",
+    "pop": 1194,
+    "n": 3,
+    "prix": 199500,
+    "m2": 2142.8571428571427
+   },
+   {
     "nom": "Bomy",
     "slug": "bomy",
     "pop": 630,
     "n": 6,
     "prix": 144800,
     "m2": 1587.126762126762
-   },
-   {
-    "nom": "Mametz",
-    "slug": "mametz",
-    "pop": 2000,
-    "n": 9,
-    "prix": 90000,
-    "m2": 1052.6315789473683
-   },
-   {
-    "nom": "Audincthun",
-    "slug": "audincthun",
-    "pop": 690,
-    "n": 2,
-    "prix": 166000,
-    "m2": 1562.2310057092666
-   },
-   {
-    "nom": "Beaumetz-lès-Aire",
-    "slug": "beaumetz-les-aire",
-    "pop": 224,
-    "n": 3,
-    "prix": 73500,
-    "m2": 769.2307692307693
-   },
-   {
-    "nom": "Delettes",
-    "slug": "delettes",
-    "pop": 1146,
-    "n": 5,
-    "prix": 214800,
-    "m2": 1518.348623853211
    },
    {
     "nom": "Renty",
@@ -822,20 +790,36 @@
     "m2": 1542.857142857143
    },
    {
-    "nom": "Salperwick",
-    "slug": "salperwick",
-    "pop": 531,
+    "nom": "Beaumetz-lès-Aire",
+    "slug": "beaumetz-les-aire",
+    "pop": 224,
     "n": 3,
-    "prix": 20000,
-    "m2": 1000
+    "prix": 73500,
+    "m2": 769.2307692307693
    },
    {
-    "nom": "Wittes",
-    "slug": "wittes",
-    "pop": 988,
+    "nom": "Audincthun",
+    "slug": "audincthun",
+    "pop": 690,
+    "n": 2,
+    "prix": 166000,
+    "m2": 1562.2310057092666
+   },
+   {
+    "nom": "Delettes",
+    "slug": "delettes",
+    "pop": 1146,
     "n": 5,
-    "prix": 187250,
-    "m2": 1720
+    "prix": 214800,
+    "m2": 1518.348623853211
+   },
+   {
+    "nom": "Mametz",
+    "slug": "mametz",
+    "pop": 2000,
+    "n": 9,
+    "prix": 90000,
+    "m2": 1052.6315789473683
    },
    {
     "nom": "Saint-Augustin",
@@ -846,12 +830,12 @@
     "m2": 1768.8729399255717
    },
    {
-    "nom": "Merck-Saint-Liévin",
-    "slug": "merck-saint-lievin",
-    "pop": 661,
-    "n": 8,
-    "prix": 110000,
-    "m2": 1485.8597285067874
+    "nom": "Salperwick",
+    "slug": "salperwick",
+    "pop": 531,
+    "n": 3,
+    "prix": 20000,
+    "m2": 1000
    },
    {
     "nom": "Laires",
@@ -862,6 +846,14 @@
     "m2": 1621.9184430027804
    },
    {
+    "nom": "Merck-Saint-Liévin",
+    "slug": "merck-saint-lievin",
+    "pop": 661,
+    "n": 8,
+    "prix": 110000,
+    "m2": 1485.8597285067874
+   },
+   {
     "nom": "Ecques",
     "slug": "ecques",
     "pop": 2226,
@@ -870,12 +862,12 @@
     "m2": 2109.2672413793102
    },
    {
-    "nom": "Bellinghem",
-    "slug": "bellinghem",
-    "pop": 1081,
-    "n": 6,
-    "prix": 199425,
-    "m2": 1960.9166666666665
+    "nom": "Wittes",
+    "slug": "wittes",
+    "pop": 988,
+    "n": 5,
+    "prix": 187250,
+    "m2": 1720
    },
    {
     "nom": "Reclinghem",
@@ -886,6 +878,14 @@
     "m2": 888.8888888888889
    },
    {
+    "nom": "Bellinghem",
+    "slug": "bellinghem",
+    "pop": 1081,
+    "n": 6,
+    "prix": 199425,
+    "m2": 1960.9166666666665
+   },
+   {
     "nom": "Hallines",
     "slug": "hallines",
     "pop": 1210,
@@ -894,20 +894,20 @@
     "m2": 1646.341463414634
    },
    {
-    "nom": "Enquin-lez-Guinegatte",
-    "slug": "enquin-lez-guinegatte",
-    "pop": 1618,
-    "n": 20,
-    "prix": 122500,
-    "m2": 1191.3934869631073
-   },
-   {
     "nom": "Thiembronne",
     "slug": "thiembronne",
     "pop": 826,
     "n": 9,
     "prix": 72000,
     "m2": 1018.5185185185185
+   },
+   {
+    "nom": "Enquin-lez-Guinegatte",
+    "slug": "enquin-lez-guinegatte",
+    "pop": 1618,
+    "n": 20,
+    "prix": 122500,
+    "m2": 1191.3934869631073
    }
   ]
  },
@@ -980,14 +980,15 @@
  "question": {
   "tag": "20261213",
   "q": {
-   "id": "q3",
-   "q": "Pour vos courses du quotidien, vous allez surtout…",
+   "id": "q1",
+   "q": "Que voulez-vous lire en plus dans cette lettre ?",
    "choix": [
-    "Au marché",
-    "Chez les commerçants",
-    "En grande surface"
+    "Les travaux et la circulation",
+    "Les offres d'emploi",
+    "Les bonnes tables"
    ]
   },
+  "actif": false,
   "avant": null
  },
  "photo": {
@@ -1026,190 +1027,190 @@
  },
  "aa": {
   "serie": [
+   524,
    522,
    521,
    522,
    521,
    520,
-   520,
+   519,
    520,
    521,
    519,
+   520,
+   521,
+   522,
+   520,
+   517,
+   518,
+   519,
+   522,
    521,
    520,
-   522,
-   522,
    519,
-   520,
    518,
    520,
-   519,
-   521,
-   521,
    517,
-   520,
-   520,
    519,
-   516,
-   519,
-   520,
+   521,
    515,
-   519,
-   518,
-   519,
-   517,
-   519,
-   517,
-   519,
-   519,
+   516,
    520,
    516,
-   516,
-   515,
-   517,
-   518,
-   520,
-   522,
    518,
    515,
-   519,
-   518,
-   517,
-   518,
-   516,
-   516,
-   517,
-   517,
-   517,
-   516,
-   517,
-   517,
-   519,
    516,
    520,
+   518,
+   518,
    519,
+   511,
+   517,
+   517,
+   517,
+   517,
+   519,
+   520,
+   517,
+   515,
+   520,
    518,
    517,
    518,
+   517,
+   517,
    518,
-   520,
-   522,
+   518,
+   517,
+   517,
+   517,
+   516,
+   518,
+   518,
    519,
-   518,
+   519,
+   519,
+   513,
+   519,
+   515,
+   519,
+   517,
    519,
    521,
-   517,
+   521,
    518,
-   520,
    516,
    518,
+   518,
    519,
+   519,
+   520,
    518,
-   518,
-   515,
+   519,
+   517,
+   516,
+   517,
    518,
    514,
    517,
-   518,
-   516,
    517,
-   521,
    521,
    520,
    523,
+   527,
    524,
-   528,
-   526,
-   526,
+   527,
+   527,
    528,
    527,
+   527,
+   548,
    542,
-   545,
-   539,
-   536,
-   530,
-   526,
-   526,
-   527,
-   530,
+   537,
    531,
+   530,
    528,
-   527,
    526,
-   527,
-   522,
-   523,
-   522,
-   521,
-   506,
-   511,
-   513,
-   517,
-   517,
-   516,
-   517,
-   519,
-   522,
-   522,
-   523,
-   523,
-   522,
-   520,
-   519,
-   520,
-   519,
-   517,
-   519,
-   519,
-   517,
-   515,
-   518,
-   517,
-   517,
-   517,
-   520,
-   511,
-   511,
-   513,
-   513,
-   514,
-   516,
-   515,
-   514,
-   515,
-   515,
-   515,
-   515,
-   511,
-   511,
-   514,
-   516,
-   518,
-   516,
-   516,
-   518,
-   517,
-   521,
-   524,
-   523,
-   525,
-   523,
-   521,
-   524,
-   527,
+   532,
+   530,
+   530,
    526,
    527,
    525,
-   527,
    525,
+   524,
+   521,
+   524,
+   504,
+   509,
+   513,
+   516,
+   518,
+   517,
+   518,
+   517,
+   522,
+   524,
+   523,
+   523,
    522,
    521,
    521,
-   521
+   521,
+   518,
+   520,
+   519,
+   519,
+   517,
+   519,
+   516,
+   517,
+   516,
+   517,
+   515,
+   514,
+   510,
+   513,
+   513,
+   516,
+   514,
+   516,
+   516,
+   514,
+   515,
+   515,
+   516,
+   515,
+   512,
+   511,
+   515,
+   514,
+   516,
+   517,
+   517,
+   517,
+   517,
+   524,
+   524,
+   522,
+   527,
+   523,
+   524,
+   525,
+   526,
+   528,
+   526,
+   523,
+   526,
+   526,
+   521,
+   521,
+   519,
+   519
   ],
-  "mm": 521,
+  "mm": 519,
   "cm7": 0,
-  "date": "2026-12-13T20:40:00Z",
+  "date": "2026-12-13T21:10:00Z",
   "niv": 1
  },
  "entreprises": {
@@ -1239,43 +1240,17 @@
   ]
  },
  "radar": null,
- "revue": [
-  {
-   "t": "Portée disparue à Saint-Omer, on a retrouvé la magie de Noël à Arques",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWHJweFduVV9rVWZVYU1sNTR3R2RxUjNtOXY2N1M3dUJnNHpLMXcxbUlmNzdzdXR5cHNGTmJOWk1hcGlfSUkxOVAtX2tweWlwV1hXYWFZWUpNb2E4TDl0alIxUzk4b0tmdGlseVdNelZqQTFrLVMyUW1ra0lqNkhXQ3lhQXplUjVqRTB2WUR3T2hJejZRdnFVYmRjZllUWEprbVZ4ZVF4V3pUQXcwMXFhRjlxMlU?oc=5",
-   "media": "La Voix du Nord",
-   "date": "2026-12-12T17:00:00.000Z"
-  },
-  {
-   "t": "Foot, Saint-Omer : Cyrille Strobbe rend hommage à son staff, ses adjoints",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTXlySDlDTDhMTUZmTXl5aXlCZ3hsUXBpNERnZWRvMHNsNjBWRWl1MG9zR1NiNURZcGhGbW5JLWFLRXp4WEFiQ0t2U2NCZG9NVk1fMHdMQU5seEpvNlh6N20zV0RKYW1NMFFnYUFEdm9Ed2xCSzhXZl9wRXBVS0lBUWxqTk05azU4SlhjMXBLMlJ3T1ZWdTlR?oc=5",
-   "media": "Delta FM",
-   "date": "2026-12-11T16:17:00.000Z"
-  },
-  {
-   "t": "« En gros, il ne reste que les murs » : deux couples de Saint-Omer ont fait le pari fou d’acheter un château fort",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcklVdEVGTlF4aE9tYzV3Wm9mQThnSTZwTGxySjk0WGY4MjJQYndkRHo4TTNtSjNKeHhtYnJyUG13UzVFZ3NCMXhqUTd0c2tjblltS0R0R01JNV82QmZHb2R0bEdCRUdXTG1JLXdqbF9IVEpXdHJ0OWF4V0YxZE4yYnF0dk9wd0FWMXRrcDFueFNTdnZpc3Y2REFDWmZMSk1DbDRrdHRKWWFMODlWeE9zNlVNdk1UcFNIMmFLVWl4V0IxUkNYX1kyNEQ0SQ?oc=5",
-   "media": "La Voix du Nord",
-   "date": "2026-12-09T10:14:26.000Z"
-  },
-  {
-   "t": "Saint-Omer : Saint-Nicolas a rendu visite aux enfants",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOVozZVl3RGxtZEo3MnV0S0V1M1BFNFNsdHdaZEhlTzVYYnZwWG03Rlpoa000eVdRaFlrWk9hYzgzNTRWcU5HaC1XdzhRazNxVnZ2QWJsMkZEU29FdVZUQmFnVnlNQmtRRnE2OGxreVNlWGd3WW0wVXR5QkRlaWN2dUtUajRIbTNJTlF5Ym1DVU5hSHp5aU9Cb21VRlFoQ01YdVVVT1F3?oc=5",
-   "media": "Nord Littoral",
-   "date": "2026-12-08T16:41:10.000Z"
-  }
- ],
  "jeu": {
   "q": {
-   "q": "Combien de communes compte l'agglomération du Pays de Saint-Omer ?",
+   "q": "Combien d'emplois compte l'Audomarois ?",
    "choix": [
-    "38",
-    "53",
-    "71"
+    "28 400",
+    "48 400",
+    "68 400"
    ],
-   "r": "53",
-   "detail": "53 communes.",
-   "source": "L'Audomarois en chiffres nº 1"
+   "r": "48 400",
+   "detail": "48 400 emplois.",
+   "source": "L'Audomarois en chiffres nº 5"
   },
   "hier": null
  }
