@@ -6,7 +6,7 @@ on:
     - cron: "10 5 * * 5"   # second passage une heure et demie plus tard, avant l'envoi de 8 h
   workflow_dispatch:
   push:
-    branches: [lettre-blocs, lettre-v2]
+    branches: [lettre-v2]
     paths:
       - "lettre/_tools/blocs.mjs"
 
