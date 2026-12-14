@@ -1,0 +1,93 @@
+{
+ "rubrique": "L'Audomarois en chiffres",
+ "slides": [
+  {
+   "type": "cover",
+   "numero": "8",
+   "serie": "Série · Noël dans l'Audomarois",
+   "kicker": "Le jeu du jeudi · répondez en commentaire",
+   "titre": "3, 13 ou 30 ?",
+   "titleSize": 104,
+   "sousTitre": "marchés de Noël dans le Pays de Saint-Omer",
+   "teasers": [
+    {"n": "A", "l": "3 marchés de Noël cet hiver"},
+    {"n": "B", "l": "13 marchés de Noël cet hiver"},
+    {"n": "C", "l": "30 marchés de Noël cet hiver"}
+   ]
+  },
+  {
+   "type": "kpi",
+   "fond": "marine",
+   "surtitre": "La réponse : C",
+   "chiffre": "≈ 30",
+   "unite": "marchés de Noël recensés",
+   "reperes": [
+    {"n": "28 nov.", "l": "premiers marchés, à Longuenesse, Racquinghem ou Renty"},
+    {"n": "20 déc.", "l": "dernier marché de la saison, à Rebergues"}
+   ],
+   "texte": "Salles des fêtes, places de village, Grand'Place : presque chaque week-end a les siens. **Une trentaine de marchés de Noël, du 28 novembre au 20 décembre.**",
+   "source": "Sources : marches-de-noel.fr, recensement au 25 nov. 2026 · Achetez en Pays de Saint-Omer · Office de tourisme"
+  },
+  {
+   "type": "teal",
+   "surtitre": "Saint-Omer, ville-centre",
+   "chiffre": "35",
+   "unite": "jours de fête",
+   "accroche": "Du 27 novembre au 31 décembre, places Victor-Hugo et Foch : quatre parades, le chalet du Père Noël, Saint-Nicolas le 6 décembre.",
+   "reperes": [
+    {"n": "4", "l": "parades, des bonshommes de neige aux ours polaires géants"},
+    {"n": "12 €", "l": "à dépenser pour 10 € : les chèques bonifiés des commerçants"}
+   ],
+   "source": "Source : Ville de Saint-Omer, programme « En attendant Noël » 2026"
+  },
+  {
+   "type": "cards",
+   "surtitre": "Arques et Aire-sur-la-Lys",
+   "cartes": [
+    {"kicker": "Arques", "chiffre": "35 m", "unite": "de grande roue, place Salengro", "n2": "30", "l2": "chalets, du 11\nau 20 décembre"},
+    {"kicker": "Aire-sur-la-Lys", "chiffre": "+30", "unite": "exposants sur la Grand'Place", "n2": "11-20", "l2": "décembre, les halles\nle week-end"}
+   ],
+   "texte": "En 2025, la grande roue tournait place Foch à Saint-Omer. **Cette année, elle est à Arques, inaugurée le 11 décembre avec un feu d'artifice.**",
+   "source": "Sources : La Voix du Nord, 12 déc. 2026 · marches-de-noel.fr · Office de tourisme · Delta FM, 28 nov. 2025"
+  },
+  {
+   "type": "kpi",
+   "fond": "papier",
+   "surtitre": "La Saison Merveilleuse",
+   "chiffre": "10e",
+   "unite": "édition cet hiver",
+   "reperes": [
+    {"n": "2017", "l": "première Saison Merveilleuse, lancée par l'Office de tourisme"},
+    {"n": "99", "l": "jours, du 7 novembre 2026 au 13 février 2027"}
+   ],
+   "texte": "Balades en bateau dans le marais, magie aux Passages merveilleux le 20 décembre, spectacles à Arques et Saint-Omer. **Dix hivers que le Pays de Saint-Omer se raconte en contes.**",
+   "source": "Source : Office de tourisme et des Congrès du Pays de Saint-Omer, agenda 2026-2027"
+  },
+  {
+   "type": "bars",
+   "surtitre": "Le sapin, en France",
+   "chiffre": "4,5 M",
+   "unite": "sapins naturels",
+   "sousUnite": "achetés en France en 2025",
+   "barres": [
+    {"l": "Nordmann", "pct": 0.77, "v": "77 %", "fort": true},
+    {"l": "Épicéa", "pct": 0.19, "v": "19 %"},
+    {"l": "Autres", "pct": 0.04, "v": "4 %"}
+   ],
+   "texte": "152 millions d'euros dépensés, 33,56 € le sapin en moyenne, 15 % des ménages. **À Saint-Omer, la vente de sapins du programme de Noël court jusqu'au 19 décembre.**",
+   "source": "Sources : FranceAgriMer · VALHOR, panel Kantar, achats 2025 · Ville de Saint-Omer"
+  },
+  {
+   "type": "sources",
+   "titre": "Chaque chiffre\na une source.",
+   "sources": [
+    {"n": "02", "t": "marches-de-noel.fr, recensement des marchés du Pays de Saint-Omer vérifié le 25 nov. 2026 · Achetez en Pays de Saint-Omer · Office de tourisme du Pays de Saint-Omer"},
+    {"n": "03", "t": "Ville de Saint-Omer, « En attendant Noël à Saint-Omer », programme publié le 24 nov. 2026"},
+    {"n": "04", "t": "La Voix du Nord, 12 déc. 2026 · marches-de-noel.fr · Office de tourisme, agenda d'Aire-sur-la-Lys · Delta FM, 28 nov. 2025"},
+    {"n": "05", "t": "Office de tourisme et des Congrès du Pays de Saint-Omer, « La Saison Merveilleuse fête ses 10 ans », 2026-2027"},
+    {"n": "06", "t": "FranceAgriMer · VALHOR, panel consommateurs Kantar, achats de sapins de Noël 2025 (oct. 2026) · Ville de Saint-Omer"}
+   ],
+   "prochain": "L'Audomarois en chiffres : 2026 en 7 chiffres, la rétro de l'année"
+  }
+ ]
+}
