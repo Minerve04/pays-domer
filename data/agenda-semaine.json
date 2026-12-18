@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T21:22:52.213Z",
+ "maj": "2026-12-18T09:59:47.810Z",
  "source": "https://www.tourisme-saintomer.com",
  "evenements": [
   {
@@ -11,20 +11,20 @@
    "l": "Musée Sandelin - 14 rue Carnot"
   },
   {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/animation-press-start-saint-omer-fr-5512062/",
+   "t": "ANIMATION | Press Start",
+   "d1": "2026-01-02",
+   "d2": "2026-12-22",
+   "c": "Saint-Omer",
+   "l": "Bibliothèque d'Agglomération du Pays de Saint-Omer - 40 Rue Gambetta (accès rue du lycée)"
+  },
+  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/cafe-polyglotte-de-saint-omer-saint-omer-fr-4196018/",
    "t": "Café polyglotte de Saint-Omer",
    "d1": "2026-01-06",
    "d2": "2026-12-29",
    "c": "Saint-Omer",
    "l": "Café de France ou Le Dream's - Place Victor Hugo ou 2rue du Minck"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-ladav-vous-aide-a-reparer-votre-velo-saint-omer-fr-4653357/",
-   "t": "ATELIER | L'ADAV vous aide à réparer votre vélo !",
-   "d1": "2026-01-21",
-   "d2": "2026-12-16",
-   "c": "Saint-Omer",
-   "l": "Atelier ADAV (ancienne ferronnerie) - 8 Place du 11 Novembre 1918"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-genie-du-vivant-reinventer-demain-au-musee-sandelin-saint-omer-fr-6317055/",
@@ -41,14 +41,6 @@
    "d2": "2026-12-31",
    "c": "Wizernes",
    "l": "La Coupole - Rue A. Clabaux"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-guidee-genie-du-vivant-reinventer-demain-au-musee-sandelin-saint-omer-fr-6721620/",
-   "t": "VISITE GUIDÉE | \"Génie du Vivant, réinventer demain\" au musée Sandelin",
-   "d1": "2026-08-16",
-   "d2": "2027-02-07",
-   "c": "Saint-Omer",
-   "l": "Musée Sandelin - 14 Rue Carnot"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/famille-dans-le-creux-de-mon-oreille-0-3-ans-saint-omer-fr-6796958/",
@@ -73,14 +65,6 @@
    "d2": "2027-01-01",
    "c": "Saint-Martin-au-Laërt",
    "l": "La Maison du Marais - 36 Avenue du Maréchal Joffre"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/cest-lheure-du-the-au-moulin-a-cafe-saint-omer-fr-6838995/",
-   "t": "C'est l'heure du thé au Moulin à Café !",
-   "d1": "2026-10-11",
-   "d2": "2027-04-11",
-   "c": "Saint-Omer",
-   "l": "Le Moulin à Café, dans la salle du foyer - Place Foch"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/saison-merveilleuse-la-saison-merveilleuse-fete-ses-10-ans-saint-omer-fr-6864774/",
@@ -131,12 +115,28 @@
    "l": "La Coupole - Rue A. Clabaux"
   },
   {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-les-ateliers-de-la-station-a-aire-sur-la-lys-aire-sur-la-lys-fr-5560900/",
+   "t": "ATELIER | Les ateliers de La Station à Aire-sur-la-Lys",
+   "d1": "2026-12-01",
+   "d2": "2026-12-22",
+   "c": "Aire-sur-la-Lys",
+   "l": "Aire-sur-la-Lys"
+  },
+  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/collecte-de-jouets-a-aire-sur-la-lys-aire-sur-la-lys-fr-6939566/",
    "t": "Collecte de jouets à Aire-sur-la-Lys",
    "d1": "2026-12-01",
    "d2": "2026-12-24",
    "c": "Aire-sur-la-Lys",
    "l": "Bureau d'Information Touristique - Le Bailliage - Grand-Place"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-les-ateliers-de-la-station-a-therouanne-therouanne-fr-5563138/",
+   "t": "ATELIER | Les ateliers de la Station à Thérouanne",
+   "d1": "2026-12-04",
+   "d2": "2026-12-18",
+   "c": "Thérouanne",
+   "l": "Maison de la Morinie - Place de la Morinie"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/train-touristique-trains-de-la-magie-de-noel-complet-arques-fr-6885578/",
@@ -155,14 +155,6 @@
    "l": "Chapelle des Jésuites - Rue du Lycée"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-daire-sur-la-lys-aire-sur-la-lys-fr-6141710/",
-   "t": "Marché de Noël d'Aire-sur-la-Lys",
-   "d1": "2026-12-11",
-   "d2": "2026-12-20",
-   "c": "Aire-sur-la-Lys",
-   "l": "Grand'Place"
-  },
-  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-darques-arques-fr-5272878/",
    "t": "Marché de Noël d'Arques",
    "d1": "2026-12-11",
@@ -177,134 +169,6 @@
    "d2": "2026-12-20",
    "c": "Éperlecques",
    "l": "Le Clos de l'Ange - 52 Rue de Bleue Maison"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-dhelfaut-helfaut-fr-4500021/",
-   "t": "Marché de Noël d'Helfaut",
-   "d1": "2026-12-12",
-   "d2": "2026-12-13",
-   "c": "Helfaut",
-   "l": "Salle des Fêtes Arthur Decloitre - 99, Rue d'Aire"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-fauquembergues-fauquembergues-fr-4579769/",
-   "t": "Marché de Noël de Fauquembergues",
-   "d1": "2026-12-12",
-   "d2": "2026-12-13",
-   "c": "Fauquembergues",
-   "l": "Salle des Fêtes - Rue de Waranges"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-therouanne-therouanne-fr-4568119/",
-   "t": "Marché de Noël de Thérouanne",
-   "d1": "2026-12-12",
-   "d2": "2026-12-13",
-   "c": "Thérouanne",
-   "l": "Salle des Fêtes - Place de l'Église"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-wizernes-wizernes-fr-4564547/",
-   "t": "Marché de Noël de Wizernes",
-   "d1": "2026-12-12",
-   "d2": "2026-12-13",
-   "c": "Wizernes",
-   "l": "Salle Emile Zola - Rue Léon Blum"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-mesogeia-saint-omer-fr-6881343/",
-   "t": "CONCERT | MESOGEIA",
-   "d1": "2026-12-13",
-   "d2": "2026-12-13",
-   "c": "Saint-Omer",
-   "l": "Eglise Saint-Denis - Enclos Saint-Denis"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-nielles-les-blequin-nielles-les-blequin-fr-6058476/",
-   "t": "Marché de Noël de Nielles-les-Bléquin",
-   "d1": "2026-12-13",
-   "d2": "2026-12-14",
-   "c": "Nielles-lès-Bléquin",
-   "l": "Salle des Fêtes"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-serques-serques-fr-4566167/",
-   "t": "Marché de Noël de Serques",
-   "d1": "2026-12-13",
-   "d2": "2026-12-13",
-   "c": "Serques",
-   "l": "Salle des Fêtes - Impasse de la Rue Verte"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/salon-salon-du-livre-a-heuringhem-heuringhem-fr-6956305/",
-   "t": "SALON | Salon du Livre à Heuringhem",
-   "d1": "2026-12-13",
-   "d2": "2026-12-13",
-   "c": "Heuringhem",
-   "l": "Salle polyvalente - 80 Rue de Saint Omer"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/telethon-marche-solidaire-de-8-km-a-arques-arques-fr-6958179/",
-   "t": "TELETHON | Marche Solidaire de 8 km à Arques",
-   "d1": "2026-12-13",
-   "d2": "2026-12-13",
-   "c": "Arques",
-   "l": "Hôtel de Ville - Place Roger Salengro"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-guidee-instant-archi-texture-le-beton-saint-omer-fr-6881334/",
-   "t": "VISITE GUIDÉE | Instant archi-texture, le béton",
-   "d1": "2026-12-13",
-   "d2": "2026-12-13",
-   "c": "Saint-Omer",
-   "l": "Maison du Patrimoine - 7 Enclos Notre Dame"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-lassociation-les-ames-soeurs-saint-omer-fr-6951440/",
-   "t": "Marché de Noël de l'association \"Les Âmes Sœurs\"",
-   "d1": "2026-12-14",
-   "d2": "2026-12-15",
-   "c": "Saint-Omer",
-   "l": "AudoMissTerre - 13 chemin du baroën"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-le-vivant-autrement-8-12-ans-saint-omer-fr-6920169/",
-   "t": "ATELIER | Le vivant autrement ! (8-12 ans)",
-   "d1": "2026-12-16",
-   "d2": "2026-12-16",
-   "c": "Saint-Omer",
-   "l": "musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/cine-gouter-film-le-grinch-a-la-coupole-wizernes-fr-6939573/",
-   "t": "CINÉ-GOÛTER | Film \"Le Grinch\" à La Coupole",
-   "d1": "2026-12-16",
-   "d2": "2026-12-16",
-   "c": "Wizernes",
-   "l": "La Coupole, Centre d'Histoire - Rue A. Clabaux"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-de-noel-au-marche-de-noel-daire-sur-la-lys-aire-sur-la-lys-fr-6947081/",
-   "t": "Concert de Noël au Marché de Noël d'Aire-sur-la-Lys",
-   "d1": "2026-12-16",
-   "d2": "2026-12-16",
-   "c": "Aire-sur-la-Lys",
-   "l": "Grand'Place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/rando-randonnee-de-126-km-ce-mercredi-a-wavrans-sur-laa-saint-omer-fr-6719756/",
-   "t": "RANDO | Randonnée de 12,6 km ce mercredi à Wavrans-sur-l'Aa",
-   "d1": "2026-12-16",
-   "d2": "2026-12-16",
-   "c": "Saint-Omer",
-   "l": "Parking de la Maison des Associations - Allée des glacis"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-guidee-resistance-repression-deportation-femmes-de-france-au-camp-de-concentration-de-ravensbruck-1942-1945-wizernes-fr-6939572/",
-   "t": "VISITE GUIDÉE | Résistance – Répression – Déportation. Femmes de France au camp de concentration de Ravensbrück, 1942-1945",
-   "d1": "2026-12-16",
-   "d2": "2026-12-16",
-   "c": "Wizernes",
-   "l": "La Coupole, Centre d'Histoire - Rue A. Clabaux"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/cine-de-noel-asterix-le-royaume-de-nubie-fauquembergues-fr-6939565/",
@@ -347,8 +211,8 @@
    "l": "Place du Maréchal Foch"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-du-lycee-saint-marie-daire-sur-la-lys-aire-sur-la-lys-fr-6947082/",
-   "t": "Marché de Noël du Lycée Saint-Marie d'Aire-sur-la-Lys",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-du-lycee-sainte-marie-daire-sur-la-lys-aire-sur-la-lys-fr-6947082/",
+   "t": "Marché de Noël du Lycée Sainte-Marie d'Aire-sur-la-Lys",
    "d1": "2026-12-18",
    "d2": "2026-12-18",
    "c": "Aire-sur-la-Lys",
@@ -377,6 +241,14 @@
    "d2": "2026-12-19",
    "c": "Saint-Omer",
    "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-photo-balade-argentique-saint-omer-fr-6966505/",
+   "t": "ATELIER PHOTO | Balade argentique",
+   "d1": "2026-12-19",
+   "d2": "2026-12-19",
+   "c": "Saint-Omer",
+   "l": "Rendez-vous Place Victor Hugo"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-chansons-pour-les-tout-petits-saint-omer-fr-6939568/",
@@ -451,6 +323,14 @@
    "l": "Salle des Fêtes"
   },
   {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/rando-randonnee-de-1152-km-ce-dimanche-a-wardrecques-saint-omer-fr-6895480/",
+   "t": "RANDO | Randonnée de 11,52 km ce dimanche à Wardrecques",
+   "d1": "2026-12-20",
+   "d2": "2026-12-20",
+   "c": "Saint-Omer",
+   "l": "Parking de la Maison des Associations - Allée des glacis"
+  },
+  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/rdv-de-la-comtesse-noel-au-18e-siecle-des-8-ans-saint-omer-fr-6144714/",
    "t": "RDV de la Comtesse | \"Noël au 18e siècle\" (dès 8 ans)",
    "d1": "2026-12-20",
@@ -465,6 +345,86 @@
    "d2": "2026-12-20",
    "c": "Saint-Omer",
    "l": "Jardin de l'Office de tourisme  -  Place Victor Hugo"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-mon-beau-sapin-3-10-ans-saint-omer-fr-6928117/",
+   "t": "ATELIER | Mon beau sapin (3-10 ans)",
+   "d1": "2026-12-21",
+   "d2": "2026-12-28",
+   "c": "Saint-Omer",
+   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-de-noel-a-therouanne-therouanne-fr-6947080/",
+   "t": "Concert de Noël à Thérouanne",
+   "d1": "2026-12-21",
+   "d2": "2026-12-21",
+   "c": "Thérouanne",
+   "l": "Eglise de Thérouanne"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/conte-de-noel-pagaille-sur-les-rails-a-enerlya-fauquembergues-fr-6817444/",
+   "t": "CONTE DE NOËL | \"Pagaille sur les rails\" à Enerlya",
+   "d1": "2026-12-21",
+   "d2": "2026-12-21",
+   "c": "Fauquembergues",
+   "l": "Enerlya - 30 avenue Roland Huguet"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-atelier-de-noel-aire-sur-la-lys-fr-6930959/",
+   "t": "ATELIER | Atelier de Noël",
+   "d1": "2026-12-22",
+   "d2": "2026-12-23",
+   "c": "Aire-sur-la-Lys",
+   "l": "CréAtelier des PaPillons - 3 Grand place"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-ciel-de-noel-6-10-ans-wizernes-fr-6939574/",
+   "t": "ATELIER | Ciel de Noël (6-10 ans)",
+   "d1": "2026-12-22",
+   "d2": "2026-12-22",
+   "c": "Wizernes",
+   "l": "La Coupole, Centre d'Histoire - Rue A. Clabaux"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lhiver-et-les-oiseaux-3-10-ans-saint-omer-fr-6928118/",
+   "t": "ATELIER | L'hiver et les oiseaux (3-10 ans)",
+   "d1": "2026-12-22",
+   "d2": "2026-12-29",
+   "c": "Saint-Omer",
+   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-enluminure-de-noel-des-6-ans-saint-omer-fr-6908114/",
+   "t": "ATELIER | Enluminure de Noël (dès 6 ans)",
+   "d1": "2026-12-23",
+   "d2": "2026-12-23",
+   "c": "Saint-Omer",
+   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lart-de-recycler-pour-offrir-3-10-ans-saint-omer-fr-6928120/",
+   "t": "ATELIER | L'art de recycler pour offrir (3-10 ans)",
+   "d1": "2026-12-23",
+   "d2": "2026-12-30",
+   "c": "Saint-Omer",
+   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/les-grands-bouts-dchou-en-musique-au-musee-3-5-ans-saint-omer-fr-6920170/",
+   "t": "LES GRANDS BOUTS D'CHOU | En musique au musée (3-5 ans)",
+   "d1": "2026-12-23",
+   "d2": "2026-12-23",
+   "c": "Saint-Omer",
+   "l": "musée Sandelin - 14 rue Carnot"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/spectacle-le-gardien-de-la-magie-de-noel-longuenesse-fr-6944958/",
+   "t": "SPECTACLE | Le Gardien de la magie de Noël",
+   "d1": "2026-12-23",
+   "d2": "2026-12-23",
+   "c": "Longuenesse",
+   "l": "Salle des Fêtes"
   }
  ]
 }
