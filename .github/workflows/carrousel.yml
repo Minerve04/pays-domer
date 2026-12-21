@@ -47,9 +47,10 @@ jobs:
         working-directory: carrousel/_tools
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
 
       - name: Rendu
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
         run: |
           for d in ${{ steps.dirs.outputs.list }}; do
             node carrousel/_tools/render.mjs "$d"

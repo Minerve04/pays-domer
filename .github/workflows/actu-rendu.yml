@@ -40,11 +40,14 @@ jobs:
         working-directory: carrousel/_tools
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          # Chrome est déjà installé sur les machines GitHub : pas de téléchargement de navigateur (rendu en moins d'une minute,
+          # le scénario Make 8237576 attend l'image 150 s). ffmpeg seulement pour les vidéos.
+          if grep -l "^video: oui" ${{ steps.files.outputs.list }} >/dev/null 2>&1; then which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); fi
 
       - name: Rendu
         if: steps.files.outputs.list != ''
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
         run: node carrousel/_tools/render-actu.mjs ${{ steps.files.outputs.list }}
 
       - name: Commit des images
