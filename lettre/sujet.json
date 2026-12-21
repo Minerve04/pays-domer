@@ -1,0 +1,16 @@
+{
+ "_mode_d_emploi": "Le sujet n'apparaît que dans la lettre du jour indiqué dans « pour » (AAAA-MM-JJ). Sans sujet valable, la lettre s'ouvre sur les titres de la presse locale. « echeance » (facultatif) affiche la grande date à gauche avec le compte à rebours. Chaque fait doit venir de la source citée.",
+ "pour": "2026-12-25",
+ "etiquette": "L’eau change de main",
+ "objet": "Au 1er janvier, un seul gestionnaire pour l’eau de l’agglo",
+ "titre": "L’eau du robinet de toute l’agglo passe à un seul gestionnaire",
+ "chapo": "Au 1<sup>er</sup> janvier, Véolia, via la Société des eaux de Saint-Omer, gère l’eau potable du Pays de Saint-Omer pour dix ans. Un contrat unique remplace les délégations héritées d’avant la création de la Capso.",
+ "echeance": "2027-01-01",
+ "changements": [
+  { "v": "2027–2030", "t": "une légère hausse du prix, le temps d’aligner les tarifs" },
+  { "v": "Un tarif", "t": "identique ensuite pour tous, selon la tranche de consommation" },
+  { "v": "3 réservoirs", "t": "rénovés, et des compteurs relevés à distance" }
+ ],
+ "source": "Décidé au conseil de la Capso du 18 décembre 2025",
+ "lien": "https://www.lagazettefrance.fr/article/capso-gestion-de-l-eau-et-creation-d-un-tiers-lieu-a-l-ordre-du-jour"
+}

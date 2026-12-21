@@ -1,5 +1,6 @@
 // Pays d'Omer — La lettre du vendredi, fabriquée entièrement par ce script.
-// Aucune IA : chaque rubrique recopie une source publique. Une rubrique en échec ou vide est omise.
+// Format v3 (21 déc. 2026). Chaque rubrique recopie une source publique ; le sujet de la semaine vient de lettre/sujet.json,
+// valable pour la seule lettre dont la date figure dans « pour ». Une rubrique en échec ou vide est omise.
 // Usage : node lettre/_tools/blocs.mjs                      -> lit les sources, écrit newsletter-latest.html, lettre/derniere.json, lettre/journal.txt
 //         node lettre/_tools/blocs.mjs --sonde              -> écrit en plus les réponses brutes dans lettre/_sonde/
 //         node lettre/_tools/blocs.mjs --donnees f.json     -> pas de réseau : refabrique la lettre à partir d'un fichier de données
@@ -133,7 +134,7 @@ async function entreprises() {
     if (pers && pers.typePersonne && pers.typePersonne !== "pm") continue; // pas de personnes physiques
     const nom = pers?.denomination || r.commercant; if (!nom || vus.has(nom)) continue; vus.add(nom);
     if (/civile immobili/i.test(pers?.formeJuridique || "")) continue; // les SCI ne sont pas des commerces
-    const item = { nom, commune, act: court(String(etab?.activite || pers?.activite || "").split(/[.;]/)[0], 90) };
+    const item = { nom, commune, enseigne: etab?.enseigne || pers?.nomCommercial || "", act: court(String(etab?.activite || pers?.activite || "").split(/[.;]/)[0], 90) };
     if (/vente|cession/i.test(fam)) ventes.push(item);
     else if (/cr[ée]ation|immatriculation/i.test(fam)) crea.push(item);
   }
@@ -311,49 +312,8 @@ function jeu() {
   return { q: L[Math.floor(n / 2) % L.length], hier: null };
 }
 
-// ═══════════════════════ LA MISE EN PAGE (charte « Presse chic ») ═══════════════════════
-const C = { nuit: "#0E2822", vert: "#12332B", or: "#C2A05A", creme: "#F7F2E8", fond: "#EDEAE1", sarcelle: "#2F6E78", gris: "#6B7A72", clair: "#9AA69E", filet: "#E4DDCC", blanc: "#FFFDF8" };
-const SANS = "font-family:Arial,Helvetica,sans-serif;", SERIF = "font-family:Georgia,serif;";
-let nRub = 0;
-const rubrique = (t, sous) => `<tr><td class='px' style='padding:38px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='border-top:2px solid ${C.or};padding-top:12px;'><span style='${SERIF}font-size:15px;font-style:italic;color:${C.or};'>${String(++nRub).padStart(2, "0")}</span><span style='${SANS}font-size:13px;font-weight:bold;letter-spacing:2.5px;color:${C.vert};text-transform:uppercase;'>&nbsp;&nbsp;${t}</span>${sous ? `<div style='${SERIF}font-size:22px;line-height:1.25;color:${C.vert};padding-top:8px;'>${sous}</div>` : ""}</td></tr></table></td></tr>`;
-const lignes = items => `<tr><td class='px' style='padding:6px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${items.map((it, i) => `<tr><td style='padding:12px 0;${i < items.length - 1 ? `border-bottom:1px solid ${C.filet};` : ""}'>${it.k ? `<div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${it.k}</div>` : ""}<div style='${SERIF}font-size:17px;line-height:1.35;color:${C.vert};${it.k ? "margin-top:2px;" : ""}'>${it.t}</div>${it.m ? `<div style='${SANS}font-size:13px;line-height:1.45;color:${C.gris};margin-top:2px;'>${it.m}</div>` : ""}</td></tr>`).join("")}</table></td></tr>`;
-const note = t => `<tr><td class='px' style='padding:10px 40px 0;'><p style='margin:0;${SANS}font-size:11.5px;line-height:1.5;color:${C.clair};'>${t}</p></td></tr>`;
-const lien = (u, t) => `<a href='${esc(u)}' style='color:${C.vert};text-decoration:none;'>${t}</a>`;
-const souligne = (u, t) => `<a href='${esc(u)}' style='color:${C.sarcelle};text-decoration:underline;'>${t}</a>`;
-const bouton = (u, t) => `<tr><td align='center' style='padding:22px 40px 0;'><table role='presentation' cellpadding='0' cellspacing='0'><tr><td style='background:${C.or};'><a href='${esc(u)}' style='display:inline-block;padding:14px 28px;${SANS}font-size:12.5px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${C.vert};text-decoration:none;'>${t}</a></td></tr></table></td></tr>`;
 
-// — Une courbe en image PNG, dessinée point par point (aucune bibliothèque) —
-function png(W, H, rgb) {
-  const T = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
-  const crc = b => { let c = 0xFFFFFFFF; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-  const morceau = (type, data) => { const t = Buffer.concat([Buffer.from(type), data]), o = Buffer.alloc(8 + t.length); o.writeUInt32BE(data.length, 0); t.copy(o, 4); o.writeUInt32BE(crc(t), 4 + t.length); return o; };
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 2;
-  const brut = Buffer.alloc(H * (W * 3 + 1)); for (let y = 0; y < H; y++) Buffer.from(rgb.buffer, y * W * 3, W * 3).copy(brut, y * (W * 3 + 1) + 1);
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), morceau("IHDR", ihdr), morceau("IDAT", deflateSync(brut, { level: 9 })), morceau("IEND", Buffer.alloc(0))]);
-}
-function courbe(serie) {
-  const W = 1040, H = 260, mg = 16, px = new Uint8Array(W * H * 3);
-  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const fond = hex(C.blanc), trait = hex(C.sarcelle), grille = hex(C.filet), point = hex(C.or);
-  let lo = Math.min(...serie), hi = Math.max(...serie); if (hi - lo < 40) { const m = (hi + lo) / 2; lo = m - 20; hi = m + 20; }
-  const marge = (hi - lo) * 0.15; lo -= marge; hi += marge;
-  const Y = v => mg + (H - 2 * mg) * (1 - (v - lo) / (hi - lo));
-  const yx = new Float64Array(W), pente = new Float64Array(W);
-  for (let x = 0; x < W; x++) { const f = x / (W - 1) * (serie.length - 1), i = Math.min(serie.length - 2, Math.floor(f)); yx[x] = Y(serie[i] + (serie[i + 1] - serie[i]) * (f - i)); }
-  for (let x = 0; x < W; x++) pente[x] = (yx[Math.min(W - 1, x + 1)] - yx[Math.max(0, x - 1)]) / 2;
-  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const xp = W - 14, yp = yx[xp];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    let c = fond;
-    if ([0.25, 0.5, 0.75].some(g => y === Math.round(H * g))) c = grille;
-    if (y > yx[x]) c = mix(c, trait, 0.13);
-    const ep = 3 * Math.sqrt(1 + pente[x] ** 2), d = Math.abs(y - yx[x]); if (d < ep + 1) c = mix(c, trait, Math.max(0, Math.min(1, ep + 0.5 - d)));
-    const r = Math.hypot(x - xp, y - yp); if (r < 11) c = mix(c, point, Math.max(0, Math.min(1, 10.5 - r)));
-    px.set(c, (y * W + x) * 3);
-  }
-  return png(W, H, px);
-}
-
+// ——— La page publique des sorties de la semaine (sorties.html), refaite à chaque fabrication ———
 // — Agenda : tri des événements de la semaine en « tout le week-end » et « jour par jour » —
 function trierAgenda(ev) {
   const ven = iso(NOW), sam = plus(ven, 1), dim = plus(ven, 2);
@@ -367,67 +327,10 @@ function trierAgenda(ev) {
   for (const j of parJour) j.items = varier(j.items);
   return { ven, dim, total: ev.length, we: we.length, communes: new Set(we.map(e => e.c).filter(Boolean)).size, noel: we.filter(e => /march[ée] de no[ëe]l/i.test(e.t)).length, long: varier(long), parJour, permanents: ev.filter(e => duree(e) > 14).length };
 }
-
-function page(D) {
-  nRub = 0;
-  const A = D.agenda?.length ? trierAgenda(D.agenda) : null;
-  const gazole = D.carburant?.items.find(x => x.nom === "Gazole");
-  const VIGI = { 1: ["verte", "#3E8E5A"], 2: ["jaune", "#D9B100"], 3: ["orange", "#D9731A"], 4: ["rouge", "#B3261E"] };
-  const prix3 = p => p.toFixed(3).replace(".", ",");
-  const metres = mm => (mm / 1000).toFixed(2).replace(".", ",");
-  let h = "";
+function ecrireSorties(D) {
+  if (!D.agenda?.length) return;
+  const A = trierAgenda(D.agenda);
   const texte = s => s.replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/<[^>]+>/g, "");
-  const immoOK = D.immo && D.immo.maisons.n >= 5;
-  const objet = [A?.we ? `${A.we} sorties ce week-end` : "", gazole ? `le gazole à ${prix3(gazole.prix)} €` : "", immoOK ? `une maison à ${texte(nb(D.immo.maisons.prix))} € à ${D.immo.commune}` : ""].filter(Boolean).join(", ") || "Votre semaine dans l'Audomarois";
-
-  // — L'essentiel : quatre lignes calculées, pour qui n'a que trente secondes —
-  const ess = [];
-  if (A?.we) ess.push(`<b>${pluriel(A.we, "sortie", "sorties")}</b> ce week-end dans ${pluriel(A.communes, "commune", "communes")}${A.noel > 1 ? `, dont ${A.noel}&nbsp;marchés de Noël` : ""}.`);
-  if (D.immo?.maisons.n >= 5) ess.push(`À ${esc(D.immo.commune)}, une maison s'est vendue <b>${euro(D.immo.maisons.prix)}</b> en prix médian.`);
-  if (gazole) ess.push(`Le gazole le moins cher de l'agglo : <b>${prix3(gazole.prix)}&nbsp;€</b> à ${esc(gazole.ville)}.`);
-  const CIEL = c => c === 0 ? "Ciel dégagé" : c === 1 ? "Peu nuageux" : c === 2 ? "Éclaircies" : c === 3 ? "Couvert" : c <= 48 ? "Brouillard" : c <= 57 ? "Bruine" : c <= 65 ? "Pluie" : c <= 67 ? "Pluie verglaçante" : c <= 77 ? "Neige" : c <= 82 ? "Averses" : c <= 86 ? "Averses de neige" : "Orage";
-  const samedi = iso(NOW.getTime() + 864e5), dimanche = iso(NOW.getTime() + 2 * 864e5);
-  const MW = (D.meteo || []).filter(x => x.d === samedi || x.d === dimanche);
-  const aaMonte = D.aa && (D.aa.niv >= 2 || D.aa.cm7 >= 10);
-  if (aaMonte) ess.push(`L'Aa est à <b>${metres(D.aa.mm)}&nbsp;m</b> à Wizernes${D.aa.cm7 > 0 ? `, en hausse de ${D.aa.cm7}&nbsp;cm en sept jours` : ""}${VIGI[D.aa.niv] ? `, vigilance ${VIGI[D.aa.niv][0]}` : ""}.`);
-  else if (MW[0]) ess.push(`${jourSem(MW[0].d).split(" ")[0]} : <b>${CIEL(MW[0].code).toLowerCase()}</b>, de ${Math.round(MW[0].tmin)} à ${Math.round(MW[0].tmax)}&nbsp;°C.`);
-  if (D.entreprises && ess.length < 4) ess.push(`<b>${pluriel(D.entreprises.crea.length, "société créée", "sociétés créées")}</b> et ${pluriel(D.entreprises.ventes.length, "fonds cédé", "fonds cédés")} en dix jours.`);
-  if (ess.length) h += `<tr><td class='px' style='padding:30px 40px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>L'essentiel en trente secondes</div><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:6px;'>${ess.slice(0, 4).map(l => `<tr><td width='18' valign='top' style='${SERIF}font-size:18px;line-height:1.5;color:${C.or};padding-top:6px;'>&bull;</td><td style='${SERIF}font-size:18px;line-height:1.5;color:${C.vert};padding-top:6px;'>${l}</td></tr>`).join("")}</table></td></tr>`;
-
-  // — Le chiffre de la semaine : un seul nombre, en très grand —
-  if (D.immo && (D.immo.maisons.n >= 5 || D.immo.apparts.n >= 5)) {
-    const m = D.immo.maisons.n >= 5 ? D.immo.maisons : D.immo.apparts, quoi = D.immo.maisons.n >= 5 ? "maison" : "appartement";
-    const ph = D.photo && D.photo.commune === D.immo.commune && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(D.photo.url || "") ? D.photo : null;
-    h += `<tr><td class='px' style='padding:34px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.vert};'>${ph ? `<tr><td style='padding:0;'><a href='${esc(ph.page)}'><img src='${esc(ph.url)}' width='518' alt="${esc(ph.titre)}" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></a></td></tr>` : ""}<tr><td align='center' style='padding:30px 24px 28px;'>`
-      + `<div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2.5px;color:${C.or};text-transform:uppercase;'>Le chiffre de la semaine &middot; ${esc(D.immo.commune)}</div>`
-      + `<div class='geant' style='${SERIF}font-size:60px;line-height:1.1;color:${C.creme};padding-top:10px;'>${euro(m.prix)}</div>`
-      + `<div style='${SERIF}font-size:18px;line-height:1.4;color:${C.creme};padding-top:6px;'>le prix médian d'une ${quoi} vendue à ${esc(D.immo.commune)}</div>`
-      + `<div style='${SANS}font-size:13px;line-height:1.5;color:#B9C7BF;padding-top:10px;'>${pluriel(m.n, "vente", "ventes")} en ${D.immo.an} &middot; ${euro(m.m2)} le m²${quoi === "maison" && D.immo.apparts.n >= 5 ? ` &middot; appartements : ${euro(D.immo.apparts.prix)}` : ""}</div>`
-      + `<div style='padding-top:14px;'><a href='https://paysdomer.fr/commune/${esc(D.immo.slug)}.html?utm_source=lettre' style='${SANS}font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:${C.or};text-decoration:none;'>La fiche de ${esc(D.immo.commune)} &rarr;</a></div>`
-      + `</td></tr></table></td></tr>`
-      + note(`Ventes de ${D.immo.an} enregistrées jusqu'au ${jourAn(D.immo.fin)}, dernières données publiées par l'État (Demandes de valeurs foncières). Calcul Pays d'Omer : ventes d'un seul logement, hors lots multiples. ${esc(D.immo.commune)} est la commune de la semaine.${ph ? ` Photo : «&nbsp;${esc(ph.titre)}&nbsp;», ${esc(ph.auteur)}, licence ${esc(ph.licence)}, ${souligne(ph.page, "Wikimedia Commons")}.` : ""}`);
-  }
-
-  // — Ce week-end : trois sorties à la une, le reste en lignes courtes —
-  if (A?.we) {
-    const AG = "https://paysdomer.fr/agenda.html?utm_source=lettre";
-    h += rubrique("Ce week-end", `${pluriel(A.we, "idée", "idées")} de sortie, du ${A.ven.slice(5, 7) === A.dim.slice(5, 7) ? +A.ven.slice(8) : jour(A.ven + "T12:00:00Z")} au ${jour(A.dim + "T12:00:00Z")}`);
-    // la une : une sortie par jour, le genre le plus rare d'abord (règle fixe, pas de jugement)
-    const PRIO = ["ANIMATION", "SPECTACLE", "CONCERT", "FESTIVITES", "SAISON MERVEILLEUSE", "EVENEMENT", "CINE", "VISITE", "RDV", "PORTES OUVERTES", "ATELIER", "SALON", "RANDO", "NOEL", "MARCHE DE NOEL"];
-    const rang = e => { const k = norm(e.k), i = PRIO.findIndex(p => k.startsWith(p)); return i < 0 ? 50 : i; };
-    const une = [], pris = new Set();
-    for (const j of A.parJour) { const c = j.items.filter(e => !pris.has(norm(e.t))).sort((a, b) => rang(a) - rang(b))[0]; if (c) { une.push({ ...c, aff: j.d }); pris.add(norm(c.t)); } }
-    for (const e of [...A.long].sort((a, b) => rang(a) - rang(b))) { if (une.length >= 3) break; if (!pris.has(norm(e.t))) { une.push({ ...e, aff: e.d1 < A.ven ? A.ven : e.d1 }); pris.add(norm(e.t)); } }
-    une.sort((a, b) => a.aff.localeCompare(b.aff));
-    const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
-    const lieu = e => [e.c ? esc(e.c) : "", e.l && !/^\d/.test(e.l) ? esc(court(e.l.split(" - ")[0], 50)) : "", e.d2 > e.d1 ? `jusqu'au ${jour(e.d2 + "T12:00:00Z")}` : ""].filter(Boolean).join(" &middot; ");
-    const carte = e => { const d = new Date(e.aff + "T12:00:00Z"); return `<tr><td style='padding:0 0 10px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td width='78' align='center' valign='middle' style='background:${C.vert};padding:16px 0;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:2px;color:${C.or};text-transform:uppercase;'>${JOURS[d.getUTCDay()]}</div><div style='${SERIF}font-size:32px;line-height:1.1;color:${C.creme};'>${d.getUTCDate()}</div></td><td valign='middle' style='padding:14px 16px;'><div style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${esc(e.k)}</div><div style='${SERIF}font-size:20px;line-height:1.25;color:${C.vert};margin-top:3px;'>${lien(e.u, esc(e.t))}</div><div style='${SANS}font-size:13px;line-height:1.45;color:${C.gris};margin-top:4px;'>${lieu(e)}</div></td></tr></table></td></tr>`; };
-    h += `<tr><td class='px' style='padding:16px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${une.map(carte).join("")}</table></td></tr>`;
-    const deja = new Set(une.map(e => e.u)), SO = "https://paysdomer.fr/sorties.html";
-    const reste = [...A.parJour.map(j => [jourSem(j.d), j.items.filter(e => !deja.has(e.u)).length, `j-${j.d}`]), ["Tout le week-end", A.long.filter(e => !deja.has(e.u)).length, "week-end"]].filter(x => x[1]);
-    if (reste.length) h += `<tr><td class='px' style='padding:8px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${reste.map(([t, n, a], i) => `<tr><td style='padding:10px 0;${i < reste.length - 1 ? `border-bottom:1px solid ${C.filet};` : ""}'><a href='${SO}#${a}' style='text-decoration:none;'><span style='${SERIF}font-size:17px;font-style:italic;color:${C.sarcelle};'>${t}</span><span style='${SANS}font-size:14px;color:${C.gris};'> &nbsp;&middot;&nbsp; ${n} autre${n > 1 ? "s" : ""} sortie${n > 1 ? "s" : ""}&nbsp;&rarr;</span></a></td></tr>`).join("")}</table></td></tr>`;
-    h += bouton(`${SO}?utm_source=lettre`, "Toutes les sorties de la semaine &rarr;");
-    h += note(`Dates et lieux repris des fiches de l'Office de tourisme du Pays de Saint-Omer. Les trois sorties à la une sont tirées par une règle fixe : une par jour, en variant les genres. Vérifiez horaires et réservations sur chaque fiche.`);
     // la page publique des sorties de la semaine, refaite à chaque fabrication
     const sem = ev => `<ul>${ev.map(e => `<li><a href="${esc(e.u)}">${esc(e.t)}</a><span> · ${esc([e.k, e.c, e.d2 > e.d1 ? `jusqu'au ${texte(jour(e.d2 + "T12:00:00Z"))}` : ""].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`;
     const tous = D.agenda.map(e => { const m = e.t.split(/\s*[|│]\s*/); return m.length > 1 ? { ...e, k: m[0].trim(), t: m.slice(1).join(" – ").trim() } : { ...e, k: "" }; });
@@ -451,151 +354,186 @@ ${corps}
 <p class="note" style="margin-top:28px">Chaque vendredi, la lettre de Pays d'Omer choisit trois sorties et résume la semaine dans l'Audomarois.<br><a class="bouton" href="/lettre.html?utm_source=sorties">Recevoir la lettre</a></p>
 </div></div></body></html>
 `);
-  }
+}
 
-  // — Votre week-end pratique : la météo, le plein, et l'Aa seulement quand elle monte —
-  const tuile = (c, i, n) => `<td width='${Math.floor(100 / n)}%' valign='top' align='center' style='background:${C.blanc};border:1px solid ${C.filet};${i ? "border-left:0;" : ""}padding:16px 6px 14px;'><div style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>${c.k}</div><div class='cadran' style='${SERIF}font-size:27px;line-height:1.2;color:${C.vert};padding-top:6px;'>${c.v}</div><div style='${SANS}font-size:11.5px;line-height:1.45;color:${C.gris};padding-top:6px;'>${c.m}</div></td>`;
-  const rangee = l => l.length ? `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${l.map((c, i) => tuile(c, i, l.length)).join("")}</tr></table></td></tr>` : "";
-  const ciel = MW.map(x => ({ k: jourSem(x.d).split(" ")[0], v: `${Math.round(x.tmin)}°&nbsp;/&nbsp;${Math.round(x.tmax)}°`, m: `<b style='color:${C.vert};'>${CIEL(x.code)}</b><br>pluie ${Math.round(x.pluie ?? 0)}&nbsp;% &middot; rafales ${Math.round(x.rafales ?? 0)}&nbsp;km/h` }));
-  const plein = (D.carburant?.items || []).slice(0, aaMonte ? 2 : 3).map(c => ({ k: c.nom, v: `${prix3(c.prix)}&nbsp;€`, m: `${esc(c.ville)}<br>relevé le ${jour(c.maj)}` }));
-  if (aaMonte) plein.push({ k: "L'Aa à Wizernes", v: `${metres(D.aa.mm)}&nbsp;m`, m: `${D.aa.cm7 > 0 ? "+" : "−"}${Math.abs(D.aa.cm7)}&nbsp;cm en 7 jours${VIGI[D.aa.niv] ? `<br><span style='color:${VIGI[D.aa.niv][1]};'>&#9679;</span> vigilance ${VIGI[D.aa.niv][0]}` : ""}` });
-  if (ciel.length || plein.length) {
-    h += rubrique("Votre week-end pratique");
-    h += `<tr><td style='font-size:0;line-height:0;height:4px;'>&nbsp;</td></tr>` + rangee(ciel) + rangee(plein);
-    if (aaMonte && D.aa.serie?.length > 20) {
-      const f = `lettre/img/aa-${iso(NOW)}.png`, s = D.aa.serie;
-      mkdirSync("lettre/img", { recursive: true }); writeFileSync(f, courbe(s));
-      h += `<tr><td class='px' style='padding:10px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:${C.blanc};border:1px solid ${C.filet};'><tr><td style='padding:14px 16px 4px;'><span style='${SANS}font-size:10.5px;font-weight:bold;letter-spacing:1.5px;color:${C.or};text-transform:uppercase;'>L'Aa à Wizernes, sept derniers jours</span><span style='${SANS}font-size:12px;color:${C.gris};'> &nbsp;entre ${metres(Math.min(...s))} et ${metres(Math.max(...s))}&nbsp;m</span></td></tr><tr><td style='padding:0;'><img src='${BASE}/${f}' width='518' alt="Courbe de la hauteur de l'Aa à Wizernes sur sept jours" style='display:block;width:100%;max-width:518px;height:auto;border:0;'></td></tr><tr><td style='padding:4px 16px 12px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SANS}font-size:11px;color:${C.clair};'>il y a sept jours</td><td align='right' style='${SANS}font-size:11px;color:${C.clair};'>${jour(D.aa.date)}</td></tr></table></td></tr></table></td></tr>`;
+// ═══════════════════════ LA MISE EN PAGE — version 3 (maquette validée le 21 déc. 2026) ═══════════════════════
+// Règles : pas de météo, pas de carburant, pas de palmarès. Un sujet local en ouverture, l'agenda au cœur,
+// « Ça bouge » sous le nom d'enseigne, l'avis des habitants seulement sur des enquêtes récentes.
+// Les fonds sont écrits avec bgcolor + background-color (jamais le raccourci « background: », que certains outils suppriment).
+const C = { nuit: "#0E2822", vert: "#12332B", or: "#C2A05A", ocre: "#8A6A2B", creme: "#F7F2E8", fond: "#EDEAE1", sarcelle: "#2F6E78", gris: "#5A6862", texte: "#3E4F48", filet: "#E4DDCC", blanc: "#FFFDF8", ligne: "#2E5247" };
+const SERIF = "font-family:Georgia,serif;";
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MOISC = ["JANV.", "FÉVR.", "MARS", "AVR.", "MAI", "JUIN", "JUIL.", "AOÛT", "SEPT.", "OCT.", "NOV.", "DÉC."];
+const jourCourt = d => { const x = new Date(d + "T12:00:00Z"), j = x.getUTCDate(); return `${j === 1 ? "1<sup>er</sup>" : j}&nbsp;${["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][x.getUTCMonth()]}`; };
+const fond = (c, extra = "") => `bgcolor="${c}" style="background-color:${c};${extra}"`;
+let nRub = 0;
+const titreRub = (t, sous) => `<div><span style="${SERIF}font-style:italic;font-size:20px;color:${C.ocre}">${String(++nRub).padStart(2, "0")}</span>&nbsp;&nbsp;<span style="font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:bold">${t}</span></div>${sous ? `<div style="${SERIF}font-size:30px;line-height:1.15;margin-top:8px">${sous}</div>` : ""}`;
+const sousTitre = t => `<div style="margin-top:30px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold">${t}</div>`;
+const petite = t => `<div style="margin-top:10px;font-size:12px;line-height:1.6;color:${C.gris}">${t}</div>`;
+const fleche = `&nbsp;<span style="color:${C.sarcelle}">&rarr;</span>`;
+const bloc = (contenu, haut = 50) => `<tr><td style="padding:${haut}px 44px 0">\n${contenu}\n</td></tr>\n`;
+const deuxColonnes = cartes => { let r = ""; for (let i = 0; i < cartes.length; i += 2) r += `${i ? `<tr><td colspan="3" height="12"></td></tr>` : ""}<tr>${cartes[i]}<td width="2%"></td>${cartes[i + 1] || `<td width="49%"></td>`}</tr>`; return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px">${r}</table>`; };
+
+// — Les sorties : une à la une, « Avec les enfants », « Dernière chance » —
+const titreEv = e => { const m = e.t.split(/\s*[|│]\s*/); return m.length > 1 ? { genre: m[0].trim(), nom: m.slice(1).join(" – ").trim() } : { genre: "", nom: e.t.trim() }; };
+const ageDe = t => { let m = t.match(/\((\d+)\s*[-–à]\s*(\d+)\s*ans\)/i); if (m) return `${m[1]}–${m[2]} ANS`; m = t.match(/d[èe]s\s*(\d+)\s*ans/i); if (m) return `DÈS ${m[1]} ANS`; m = t.match(/\((\d+)\s*ans\)/i); if (m) return `${m[1]} ANS`; return null; };
+const propreTitre = s => s.replace(/^visitez\s+/i, "").replace(/["“”«»]/g, "").replace(/'/g, "’").replace(/\s+/g, " ").trim();
+const sansAge = s => propreTitre(s).replace(/\s*\((\d+\s*[-–à]\s*\d+|\d+|d[èe]s\s*\d+)\s*ans\)\s*/ig, " ").replace(/\s*\(tout public\)\s*/i, " ").trim();
+const FAMILLE = /p[èe]re[- ]no[ëe]l|enfant|famille|bouts? d.chou|conte|marionnet|ludo|jeunesse/i;
+function choisirSorties(ev) {
+  const ven = iso(NOW), fin = plus(ven, 9), duree = e => (new Date(e.d2) - new Date(e.d1)) / 864e5;
+  const actifs = ev.filter(e => e.d1 <= fin && e.d2 >= ven && !/complet/i.test(e.t));
+  const pris = new Set(), prendre = e => { pris.add(e.u); return e; };
+  // à la une : le grand rendez-vous de la période (genres festifs d'abord, puis le plus long encore à venir), hors visites permanentes
+  const FETE = /^(EVENEMENT|FESTIVITES|SPECTACLE|ANIMATION|CONCERT|SAISON MERVEILLEUSE)/;
+  const cand = actifs.filter(e => duree(e) <= 60 && FETE.test(norm(titreEv(e).genre)) && !ageDe(e.t));
+  cand.sort((a, b) => (norm(titreEv(a).genre).startsWith("EVENEMENT") || norm(titreEv(a).genre).startsWith("FESTIVITES") ? 0 : 1) - (norm(titreEv(b).genre).startsWith("EVENEMENT") || norm(titreEv(b).genre).startsWith("FESTIVITES") ? 0 : 1) || duree(b) - duree(a));
+  const une = cand[0] ? prendre(cand[0]) : null;
+  // dernière chance : expositions installées depuis longtemps qui ferment dans les quinze jours
+  const fermeture = actifs.filter(e => !pris.has(e.u) && /^EXPO/.test(norm(titreEv(e).genre)) && duree(e) > 20 && e.d2 <= plus(ven, 14)).sort((a, b) => a.d2.localeCompare(b.d2)).slice(0, 3).map(prendre);
+  // avec les enfants : une tranche d'âge dans le titre, ou un rendez-vous familial ; les plus proches d'abord, un par lieu
+  const lieux = new Set();
+  const enfants = actifs.filter(e => !pris.has(e.u) && (ageDe(e.t) || FAMILLE.test(e.t)) && !/0\s*[-–]\s*3\s*ans/.test(e.t))
+    .sort((a, b) => (a.d1 < ven ? ven : a.d1).localeCompare(b.d1 < ven ? ven : b.d1) || duree(a) - duree(b))
+    .filter(e => { const k = norm(e.l).slice(0, 18) + e.c; if (lieux.has(k)) return false; lieux.add(k); return true; }).slice(0, 4);
+  if (enfants.length > 1 && enfants.length % 2) enfants.pop(); // des cartes par deux
+  enfants.forEach(prendre);
+  return { ven, fin, une, enfants, fermeture, total: actifs.length };
+}
+
+// — Ça bouge : seulement les commerces qu'on peut pousser, avec un libellé lisible —
+const METIERS = [[/tacos|snack|restauration rapide|fast/i, "Restauration rapide"], [/pizz/i, "Pizzeria"], [/restaura/i, "Restaurant"], [/caf[ée]|\bbar\b|d[ée]bit de boissons|brasserie(?! artisan)/i, "Café, bar"], [/tabac/i, "Tabac"], [/boulang/i, "Boulangerie"], [/p[âa]tisser/i, "Pâtisserie"], [/boucher|charcut/i, "Boucherie"], [/traiteur/i, "Traiteur"], [/[ée]picerie|alimentation g[ée]n[ée]rale|supérette/i, "Épicerie"], [/coiff/i, "Salon de coiffure"], [/esth[ée]ti|institut de beaut|onglerie/i, "Institut de beauté"], [/fleur/i, "Fleuriste"], [/librair/i, "Librairie"], [/pr[êe]t-[àa]-porter|v[êe]tement/i, "Boutique de vêtements"], [/chaussur/i, "Chaussures"], [/bijou/i, "Bijouterie"], [/optique|opticien/i, "Opticien"], [/pharmac/i, "Pharmacie"], [/garage|r[ée]paration (de )?v[ée]hicul|carrosserie/i, "Garage"], [/h[ôo]tel(?!ier)/i, "Hôtel"], [/g[îi]te|chambres? d.h[ôo]tes/i, "Gîte, chambres d'hôtes"], [/salle de sport|fitness|musculation/i, "Salle de sport"], [/toilettage/i, "Toilettage"], [/caviste|\bcave\b|vente de vins/i, "Caviste"], [/brasseur|bi[èe]re artisan|brasserie artisan/i, "Brasserie artisanale"]];
+const metier = act => { const l = []; for (const [re, nom] of METIERS) if (re.test(act) && !l.includes(nom)) l.push(nom); if (l.includes("Restauration rapide") || l.includes("Pizzeria")) l.splice(l.indexOf("Restaurant") >>> 0, l.includes("Restaurant") ? 1 : 0); return l.slice(0, 2).map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join(", "); };
+const FORMES = /^(SNC|SARL|SAS|SASU|EURL|SCI|SA|SCEA|EARL|SELARL)\s+|\s+(SNC|SARL|SAS|SASU|EURL)$/i;
+
+function page(D) {
+  nRub = 0;
+  const auj = iso(NOW), tags = [];
+  let h = "";
+
+  // ——— 1. Le sujet de la semaine (lettre/sujet.json, valable pour une seule lettre) ———
+  const S = D.sujet && D.sujet.pour === auj ? D.sujet : null;
+  if (S) {
+    tags.push(S.etiquette || "Le sujet de la semaine");
+    let date = "";
+    if (S.echeance) {
+      const x = new Date(S.echeance + "T12:00:00Z"), j = x.getUTCDate(), dans = Math.round((x - new Date(auj + "T12:00:00Z")) / 864e5);
+      date = `<td ${fond(C.vert, `color:${C.creme};padding:20px 8px`)} width="130" valign="top" align="center"><div style="${SERIF}font-size:52px;line-height:1">${j}${j === 1 ? `<sup style="font-size:20px">er</sup>` : ""}</div><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.or};font-weight:bold;margin-top:8px">${MOIS[x.getUTCMonth()]}</div>${dans > 0 ? `<div style="font-size:12px;color:#CBD6CF;margin-top:12px">dans ${dans}&nbsp;jour${dans > 1 ? "s" : ""}</div>` : ""}</td><td width="24"></td>`;
     }
-    const adr = (D.carburant?.items || []).map(c => `${c.nom} : ${esc(c.adresse)}, ${esc(c.ville)}`).join(" &middot; ");
-    h += note(`${ciel.length ? "Météo : prévisions Open-Meteo pour Saint-Omer, relevées à la fabrication de la lettre. " : ""}${adr ? `Carburants : stations les moins chères de l'agglo, prix déclarés sur prix-carburants.gouv.fr. ${adr}. ` : ""}${D.aa ? `L'Aa est à ${metres(D.aa.mm)}&nbsp;m à Wizernes${aaMonte ? "" : ", sans hausse notable"} : ${souligne("https://paysdomer.fr/aa_en_direct.html?utm_source=lettre", "l'Aa en direct")}.` : ""}`);
+    const ch = S.changements || [];
+    h += bloc(`<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.ocre};font-weight:bold">Le sujet de la semaine</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px"><tr>${date}<td valign="top"><div style="${SERIF}font-size:27px;line-height:1.2">${S.titre}</div><div style="${SERIF}font-size:16px;line-height:1.6;color:#2A3F38;margin-top:12px">${S.chapo}</div></td></tr></table>
+${ch.length ? `<table ${fond(C.blanc, `margin-top:24px;border:1px solid ${C.filet}`)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:20px 22px"><div style="font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold">Ce que ça change pour vous</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr>${ch.map((c, i) => `<td width="${Math.floor(100 / ch.length)}%" valign="top" style="${i < ch.length - 1 ? "padding-right:12px" : ""}"><div style="${SERIF}font-size:22px;color:${C.sarcelle}">${c.v}</div><div style="font-size:13px;line-height:1.5;color:${C.texte};margin-top:6px">${c.t}</div></td>`).join("")}</tr></table></td></tr></table>` : ""}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr><td style="font-size:12px;color:${C.gris}">${S.source || ""}</td>${S.lien ? `<td align="right"><a href="${esc(S.lien)}" style="font-size:14px;font-weight:bold;color:${C.sarcelle};text-decoration:none">Lire l’article&nbsp;&rarr;</a></td>` : ""}</tr></table>`, 44);
+  } else if (D.revue?.length) {
+    // à défaut de sujet : les titres de la presse locale, tels quels
+    tags.push("La presse locale");
+    h += bloc(`<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.ocre};font-weight:bold">Ce qu’on lit cette semaine</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px">${D.revue.slice(0, 3).map((a, i, l) => `<tr><td style="padding:16px 0;${i < l.length - 1 ? `border-bottom:1px solid ${C.filet}` : ""}"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:${C.ocre}">${esc(a.media)} &middot; ${jourCourt(iso(a.date))}</div><a href="${esc(a.url)}" style="display:block;margin-top:6px;${SERIF}font-size:21px;line-height:1.3;color:${C.vert};text-decoration:none">${esc(a.t)}${fleche}</a></td></tr>`).join("")}</table>
+${petite("Titres repris tels quels. Les articles appartiennent aux journaux cités ; certains sont réservés à leurs abonnés.")}`, 44);
   }
 
-  // — Le palmarès : les 53 communes classées sur un critère, différent chaque semaine —
-  if (D.palmares) {
-    const P = D.palmares, vente = x => x.n >= 5;
-    const CRIT = [
-      { t: "Où il se vend le plus de maisons", v: x => x.n / x.pop * 1000, ok: vente, f: v => `${v.toFixed(1).replace(".", ",")} pour 1&nbsp;000 habitants`, bas: "Le marché le plus calme" },
-      { t: "Les communes les plus peuplées", v: x => x.pop, ok: () => true, f: v => `${nb(v)} habitants`, bas: "La moins peuplée" },
-      { t: "Où le mètre carré est le plus cher", v: x => x.m2, ok: vente, f: v => `${euro(v)} le m²`, bas: "Le moins cher" },
-    ], cr = CRIT[semaineISO() % CRIT.length];
-    const cl = P.communes.filter(cr.ok).map(x => ({ ...x, val: cr.v(x) })).sort((a, b) => b.val - a.val);
-    if (cl.length >= 8) {
-      const max = cl[0].val, sem = D.immo?.commune, rs = cl.findIndex(x => x.nom === sem);
-      const ligne = (x, r, dernier) => `<tr><td width='34' valign='top' style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}${SERIF}font-size:22px;font-style:italic;color:${C.or};'>${r}</td><td style='padding:10px 0;${dernier ? "" : `border-bottom:1px solid ${C.filet};`}'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='${SERIF}font-size:17px;color:${C.vert};'><a href='https://paysdomer.fr/commune/${esc(x.slug)}.html?utm_source=lettre' style='color:${C.vert};text-decoration:none;'>${esc(x.nom)}</a></td><td align='right' style='${SANS}font-size:13px;color:${C.gris};white-space:nowrap;'>${cr.f(x.val)}${cr.ok === vente ? `<span style='color:${C.clair};'> &middot; ${x.n} ventes</span>` : ""}</td></tr></table><table role='presentation' width='${Math.max(4, Math.round(x.val / max * 100))}%' cellpadding='0' cellspacing='0' style='margin-top:6px;'><tr><td style='background:${C.sarcelle};height:5px;line-height:5px;font-size:0;'>&nbsp;</td></tr></table></td></tr>`;
-      h += rubrique("Le palmarès", cr.t);
-      h += `<tr><td class='px' style='padding:8px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${cl.slice(0, 5).map((x, i) => ligne(x, i + 1, i === 4)).join("")}</table></td></tr>`;
-      const bas = cl[cl.length - 1];
-      h += `<tr><td class='px' style='padding:12px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>${cr.bas} : <b style='color:${C.vert};'>${esc(bas.nom)}</b>, ${cr.f(bas.val)} (${cl.length}<sup>e</sup>).${rs >= 5 && rs < cl.length - 1 ? ` ${esc(sem)}, commune de la semaine, est ${rs + 1}<sup>e</sup>.` : ""}</p></td></tr>`;
-      h += note(`${cl.length} communes classées sur 53${cr.ok === vente ? ` : celles qui comptent moins de cinq ventes de maisons en ${P.an} sont écartées. Ventes de maisons en ${P.an} (Demandes de valeurs foncières) et population 2026 (Insee), calcul Pays d'Omer` : `. Population totale en vigueur en 2026, source Insee`}. ${souligne("https://paysdomer.fr/communes.html?utm_source=lettre", "Les 53 fiches communes")}.`);
+  // ——— Le chiffre de la semaine ———
+  const im = D.immo && (D.immo.maisons.n >= 5 ? ["maison", D.immo.maisons] : D.immo.apparts.n >= 5 ? ["appartement", D.immo.apparts] : null);
+  if (im) h += bloc(`<table ${fond(C.vert)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="padding:24px 0 24px 28px;${SERIF}font-size:46px;color:${C.creme};white-space:nowrap">${euro(im[1].prix)}</td>
+<td style="padding:24px 28px 24px 20px"><div style="border-left:2px solid ${C.or};padding-left:18px"><div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:${C.or};font-weight:bold">Le chiffre de la semaine</div><div style="${SERIF}font-size:15px;line-height:1.45;color:${C.creme};margin-top:6px">le prix médian d’une ${im[0]} vendue à <a href="https://paysdomer.fr/commune/${esc(D.immo.slug)}.html?utm_source=lettre" style="color:${C.creme}">${esc(D.immo.commune)}</a> en ${D.immo.an}, sur ${im[1].n}&nbsp;ventes</div></div></td></tr></table>
+${petite(`Ventes enregistrées jusqu’au ${jourAn(D.immo.fin)} (Demandes de valeurs foncières, État). Calcul Pays d’Omer : ventes d’un seul logement.`)}`, S || D.revue?.length ? 36 : 44);
+
+  // ——— L'Aa, seulement quand elle monte ———
+  const VIGI = { 2: "jaune", 3: "orange", 4: "rouge" };
+  if (D.aa && (D.aa.niv >= 2 || D.aa.cm7 >= 10)) {
+    tags.push("L’Aa monte");
+    h += bloc(`<table ${fond(C.blanc, `border:1px solid ${C.filet}`)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td ${fond(VIGI[D.aa.niv] ? "#D9731A" : C.sarcelle)} width="8"></td><td style="padding:18px 22px"><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:${C.sarcelle}">L’Aa à Wizernes</div><div style="${SERIF}font-size:20px;line-height:1.35;margin-top:6px">${(D.aa.mm / 1000).toFixed(2).replace(".", ",")}&nbsp;m${D.aa.cm7 > 0 ? `, en hausse de ${D.aa.cm7}&nbsp;cm en sept jours` : ""}${VIGI[D.aa.niv] ? `, vigilance ${VIGI[D.aa.niv]}` : ""}.</div><a href="https://paysdomer.fr/aa_en_direct.html?utm_source=lettre" style="display:inline-block;margin-top:8px;font-size:13px;font-weight:bold;color:${C.sarcelle};text-decoration:none">Suivre le niveau en direct&nbsp;&rarr;</a></td></tr></table>
+${petite("Hauteur mesurée par Hub’Eau, vigilance publiée par Vigicrues.")}`, 36);
+  }
+
+  // ——— 2. Les sorties ———
+  const A = D.agenda?.length ? choisirSorties(D.agenda) : null, SO = "https://paysdomer.fr/sorties.html?utm_source=lettre";
+  const nIdees = A ? (A.une ? 1 : 0) + A.enfants.length + A.fermeture.length : 0;
+  if (nIdees >= 2) {
+    const N = ["", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix"][nIdees] || String(nIdees);
+    const noel = A.ven >= `${A.ven.slice(0, 4)}-12-18` && A.ven <= `${A.ven.slice(0, 4)}-12-31`;
+    tags.push(`Vos sorties : ${nIdees} idées`);
+    let s = titreRub(noel ? "Vos vacances" : "Vos sorties", `${N} idées pour ${noel ? "la semaine de Noël" : "cette semaine"}`);
+    const quand = e => e.d1 > A.ven ? (e.d2 > e.d1 ? `du ${jourCourt(e.d1)} au ${jourCourt(e.d2)}` : `le ${jourCourt(e.d1)}`) : `jusqu’au ${jourCourt(e.d2)}`;
+    const lieu = e => [e.l && !/^\d/.test(e.l) ? esc(court(e.l.split(" - ")[0], 40)) : "", e.c && !norm(e.l).includes(norm(e.c)) ? esc(e.c) : ""].filter(Boolean).join(", ");
+    if (A.une) {
+      const t = titreEv(A.une);
+      s += `\n<table ${fond(C.sarcelle, "margin-top:22px")} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:28px 30px;color:${C.creme}"><div style="font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#F2D9A0;font-weight:bold">À la une &middot; ${quand(A.une)}</div><div style="${SERIF}font-size:27px;line-height:1.2;margin-top:10px;color:${C.creme}">${esc(sansAge(t.nom))}</div><div style="font-size:14px;color:#E3EEEC;margin-top:8px">${lieu(A.une)}</div><table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr><td ${fond(C.creme)}><a href="${esc(A.une.u)}" style="display:inline-block;padding:12px 18px;color:${C.vert};text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">Voir la fiche&nbsp;&rarr;</a></td></tr></table></td></tr></table>`;
     }
+    if (A.enfants.length) {
+      s += sousTitre("Avec les enfants");
+      s += deuxColonnes(A.enfants.map(e => { const age = ageDe(e.t); return `<td ${fond(C.blanc, `border:1px solid ${C.filet};padding:18px`)} width="49%" valign="top"><span ${fond(age ? "#F2E6C8" : "#DCEAE8", `color:${age ? "#6B5220" : "#1F4E55"};font-size:11px;font-weight:bold;letter-spacing:1px;padding:3px 8px`)}>${age || "EN FAMILLE"}</span><div style="${SERIF}font-size:18px;line-height:1.25;margin-top:10px"><a href="${esc(e.u)}" style="color:${C.vert};text-decoration:none">${esc(sansAge(titreEv(e).nom))}${fleche}</a></div><div style="font-size:12px;color:${C.gris};margin-top:6px">${lieu(e)} &middot; ${quand(e)}</div></td>`; }));
+    }
+    if (A.fermeture.length) {
+      s += sousTitre("Dernière chance : ces expositions ferment bientôt");
+      s += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px">${A.fermeture.map((e, i, l) => { const bord = i < l.length - 1 ? `border-bottom:1px solid ${C.filet}` : "", j = Math.round((new Date(e.d2) - new Date(A.ven)) / 864e5), x = new Date(e.d2 + "T12:00:00Z"); return `<tr><td width="60" style="padding:14px 0;${bord}"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td ${fond(C.vert, `color:${C.creme}`)} width="58" height="58" align="center"><div style="${SERIF}font-size:21px;line-height:1">${j ? `J-${j}` : "Auj."}</div><div style="font-size:9px;letter-spacing:1px;color:${C.or};margin-top:3px">${x.getUTCDate()}&nbsp;${MOISC[x.getUTCMonth()]}</div></td></tr></table></td><td style="padding:14px 0 14px 16px;${bord}"><a href="${esc(e.u)}" style="${SERIF}font-size:18px;color:${C.vert};text-decoration:none">${esc(propreTitre(titreEv(e).nom).replace(/\s+(au|à la|à l’|à)\s+.*$/i, ""))}${fleche}</a><div style="font-size:12px;color:${C.gris};margin-top:4px">${lieu(e)}</div></td></tr>`; }).join("")}</table>`;
+    }
+    s += `\n<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td ${fond(C.or)} align="center"><a href="${SO}" style="display:block;padding:17px;color:${C.vert};text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase">Toutes les sorties de la semaine&nbsp;&rarr;</a></td></tr></table>`;
+    s += petite("Dates et lieux repris des fiches de l’Office de tourisme du Pays de Saint-Omer. Vérifiez horaires et réservations sur chaque fiche.");
+    h += bloc(s);
   }
 
-  // — Ça bouge : seulement les enseignes qu'un habitant peut croiser —
+  // ——— 3. Ça bouge ———
   if (D.entreprises) {
-    const e = D.entreprises;
-    const VITRINE = /restaura|caf[ée]|\bbar\b|brasserie|boulang|p[âa]tisser|boucher|traiteur|pizz|tacos|snack|[ée]picerie|alimenta|coiff|esth[ée]ti|beaut[ée]|institut|fleur|librair|pr[êe]t-[àa]-porter|v[êe]tement|chaussur|bijou|optique|pharmac|garage|r[ée]paration|tabac|commerce de d[ée]tail|vente au d[ée]tail|boutique|magasin|h[ôo]tel|g[îi]te|salle de sport|fitness|toilettage|jardin|\bcave\b|\bvins?\b|bi[èe]re|brasseur/i;
-    const vit = x => VITRINE.test(x.act) || VITRINE.test(x.nom);
-    const items = [...e.crea.filter(vit).slice(0, 3).map(x => ({ ...x, k: "Ouverture" })), ...e.ventes.filter(vit).slice(0, 2).map(x => ({ ...x, k: "Changement de propriétaire" }))];
-    if (items.length) h += rubrique("Ça bouge", "Les enseignes qui ouvrent ou changent de main") + lignes(items.map(x => ({ k: `${x.k} &middot; ${esc(x.commune)}`, t: esc(propre(x.nom)), m: esc(court(x.act.replace(/…$/, ""), 70)) })));
-    if (items.length) h += note(`${pluriel(e.crea.length, "société créée", "sociétés créées")} et ${pluriel(e.ventes.length, "fonds cédé", "fonds cédés")} dans l'agglo en dix jours${items.length ? ". Seules les enseignes ouvertes au public sont listées" : ", aucune enseigne ouverte au public parmi eux"}. Source : Bodacc, bulletin officiel des annonces civiles et commerciales.`);
+    const e = D.entreprises, vus = new Set();
+    const items = [...e.crea.map(x => ({ ...x, k: "Nouvelle adresse" })), ...e.ventes.map(x => ({ ...x, k: "Nouveau propriétaire" }))]
+      .map(x => ({ ...x, m: metier(`${x.act} ${x.nom} ${x.enseigne || ""}`) })).filter(x => x.m)
+      .map(x => ({ ...x, titre: x.enseigne ? propre(x.enseigne) : x.k === "Nouvelle adresse" ? propre(x.nom.replace(FORMES, "")) : x.m }))
+      .filter(x => { const c = norm(x.titre + x.commune); if (vus.has(c)) return false; vus.add(c); return true; }).slice(0, 4);
+    if (items.length) {
+      tags.push("Ça bouge");
+      h += bloc(`${titreRub("Ça bouge")}
+${items.map((x, i) => `<table ${fond(C.blanc, `margin-top:${i ? 12 : 16}px;border:1px solid ${C.filet}`)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td ${fond(x.k === "Nouvelle adresse" ? C.sarcelle : C.or)} width="8"></td><td style="padding:20px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:${x.k === "Nouvelle adresse" ? C.sarcelle : C.ocre}">${x.k}</td><td align="right" style="font-size:13px;color:${C.gris}">${esc(x.commune)}</td></tr></table><div style="${SERIF}font-size:24px;margin-top:8px">${esc(x.titre)}</div>${x.titre !== x.m ? `<div style="font-size:14px;color:${C.texte};margin-top:4px">${esc(x.m)}</div>` : ""}</td></tr></table>`).join("\n")}
+${petite("Seuls les commerces ouverts au public sont listés, sous leur nom d’enseigne quand il est déclaré. Source : Bodacc, annonces des dix derniers jours.")}`);
+    }
   }
 
-  // — Votre commune a décidé —
-  if (D.radar) {
-    h += rubrique("Votre commune a décidé");
-    h += lignes([...D.radar.conseils.map(x => ({ k: esc(x.c), t: x.u ? lien(x.u, esc(x.t)) : esc(x.t) })), ...D.radar.enquetes.map(x => ({ k: `Enquête publique &middot; ${esc(x.c)}`, t: x.u ? lien(x.u, esc(x.t)) : esc(x.t), m: esc(x.p || "") }))]);
-    h += note(`Relevé automatique des pages officielles${D.radar.maj ? `, veille du ${jour(D.radar.maj + "T12:00:00Z")}` : ""}. ${souligne("https://paysdomer.fr/radar.html?utm_source=lettre", "Tout le Radar d'Omer")}.`);
+  // ——— 4. À vous de donner votre avis : enquêtes publiques publiées depuis moins de deux mois ———
+  const MOISN = Object.fromEntries(MOIS.map((m, i) => [norm(m), i]));
+  const publiee = p => { const m = norm(p).match(/(\d{1,2}) ([A-Z]+) (\d{4})/); return m && MOISN[m[2]] != null ? iso(Date.UTC(+m[3], MOISN[m[2]], +m[1], 12)) : null; };
+  const avis = (D.radar?.enquetes || []).map(x => ({ ...x, d: publiee(x.p || "") })).filter(x => x.d && x.d >= isoJours(60) && x.u).slice(0, 2);
+  if (avis.length) {
+    tags.push("Donnez votre avis");
+    const lisible = t => { t = t.replace(/^projet (de |d’|d')/i, m => "").replace(/\bPLUI\b/g, "plan local d’urbanisme intercommunal").replace(/'/g, "’"); return t[0].toUpperCase() + t.slice(1); };
+    h += bloc(`${titreRub("À vous de donner votre avis")}
+${deuxColonnes(avis.map(x => `<td ${fond(C.blanc, `border:1px solid ${C.filet};padding:18px`)} width="49%" valign="top"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:${C.ocre}">Enquête publique &middot; ${esc(x.c === "CAPSO" ? "Capso" : x.c)}</div><div style="${SERIF}font-size:18px;line-height:1.3;margin-top:8px">${esc(lisible(x.t))}</div><a href="${esc(x.u)}" style="display:inline-block;margin-top:10px;font-size:13px;color:${C.sarcelle};font-weight:bold;text-decoration:none">Publiée le ${jourCourt(x.d)}&nbsp;&rarr;</a></td>`))}
+${petite(`Relevé automatique des pages officielles. ${`<a href="https://paysdomer.fr/radar.html?utm_source=lettre" style="color:${C.sarcelle}">Tout le Radar d’Omer</a>`}.`)}`);
   }
 
-  // — Lu ailleurs —
-  if (D.revue) {
-    h += rubrique("Lu ailleurs");
-    h += lignes(D.revue.map(a => ({ k: `${esc(a.media)} &middot; ${jour(a.date)}`, t: lien(a.url, esc(a.t)) })));
-    h += note("Titres et liens repris tels quels. Les articles appartiennent aux journaux cités : certains sont réservés à leurs abonnés.");
-  }
+  // ——— Garde-fou : une lettre presque vide n'est pas une lettre ———
+  if (!S && !D.revue?.length && nIdees < 2) throw new Error("ni sujet, ni presse, ni sorties : lettre trop pauvre pour partir");
 
-  // — La question aux lecteurs : un clic, résultat la semaine suivante —
-  const resultat = () => { const Q = D.question; if (!Q?.avant) return ""; const tot = Q.avant.votes.reduce((a, b) => a + b, 0), g = Q.avant.votes.indexOf(Math.max(...Q.avant.votes)); return `<tr><td class='px' style='padding:14px 40px 0;'><p style='margin:0;${SANS}font-size:14px;line-height:1.6;color:${C.gris};'>La semaine dernière, à «&nbsp;${esc(Q.avant.q.q)}&nbsp;», vous avez répondu <b style='color:${C.vert};'>${esc(Q.avant.q.choix[g].toLowerCase())}</b> à ${Math.round(Q.avant.votes[g] / tot * 100)}&nbsp;% (${tot}&nbsp;réponses).</p></td></tr>`; };
-  if (D.question?.actif) {
-    const Q = D.question;
-    h += rubrique("La question de la semaine", esc(Q.q.q));
-    h += `<tr><td class='px' style='padding:12px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'>${Q.q.choix.map((c, i) => `<tr><td style='padding:0 0 6px;'><a href='https://paysdomer.fr/jeux/question.html?s=${Q.tag}&amp;q=${esc(Q.q.id)}&amp;c=${i}' style='display:block;background:${C.blanc};border:1px solid ${C.or};padding:13px 16px;${SERIF}font-size:17px;color:${C.vert};text-decoration:none;'>${esc(c)}<span style='float:right;color:${C.or};'>&rarr;</span></a></td></tr>`).join("")}</table></td></tr>`;
-    h += note("Un clic suffit. Le vote est anonyme : seul le nombre de réponses par choix est compté. Résultat dans la prochaine lettre.");
-  }
-
-  // — Le jeu : chaque réponse est un lien vers la page qui donne le résultat —
-  if (D.jeu && !D.question?.actif) {
-    const q = D.jeu.q, L = JSON.parse(readFileSync("lettre/devinettes.json", "utf8")).liste, n = Math.max(0, L.findIndex(x => x.q === q.q));
-    h += rubrique("Le chiffre à deviner", esc(q.q));
-    h += `<tr><td class='px' style='padding:14px 40px 0;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>${q.choix.map((c, i) => `<td width='33%' align='center' style='background:${C.vert};${i ? `border-left:3px solid ${C.creme};` : ""}'><a href='https://paysdomer.fr/jeux/chiffre.html?q=${n}&amp;c=${i}' style='display:block;padding:14px 4px;text-decoration:none;'><span style='${SANS}font-size:11px;font-weight:bold;letter-spacing:1px;color:${C.or};'>${"ABC"[i]}</span><br><span style='${SERIF}font-size:19px;color:${C.creme};'>${esc(c).replace(/ /g, "&nbsp;")}</span></a></td>`).join("")}</tr></table></td></tr>`;
-    h += note("Touchez votre réponse : le résultat s'affiche tout de suite, avec sa source.");
-    h += resultat();
-  }
-
-  const date = jourSem(iso(NOW)) + " " + NOW.getUTCFullYear();
-  const pre0 = ess.length ? ess.slice(0, 2).join(" ").replace(/<[^>]+>/g, "") : "Votre semaine dans l'Audomarois.";
-  return `<!DOCTYPE html>
-<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
-<title>Pays d'Omer — La lettre du vendredi</title>
-<!--[if mso]>
-<style>table,td,div,p,a,span{font-family:Georgia,'Times New Roman',serif !important;}</style>
-<![endif]-->
-<style>
-  body{margin:0;padding:0;background:${C.fond};}
-  a{color:${C.sarcelle};}
-  @media (max-width:620px){
-    .container{width:100% !important;}
-    .px{padding-left:22px !important;padding-right:22px !important;}
-    .wordmark{font-size:38px !important;}
-    .geant{font-size:46px !important;}
-    .cadran{font-size:21px !important;}
-  }
-</style>
-</head>
-<body style="margin:0;padding:0;background:${C.fond};">
-<!--OBJET:${objet[0].toUpperCase() + objet.slice(1)}-->
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${C.fond};">${pre0}</div>
-<!-- lettre fabriquée le ${NOW.toISOString()} -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.fond};">
-<tr><td align="center" style="padding:26px 12px;">
-  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${C.creme};border:1px solid #E2DCCB;">
-    <tr><td style="background:${C.vert};padding:38px 24px 30px;text-align:center;">
-      <div class="wordmark" style="${SERIF}font-size:46px;line-height:1;color:${C.creme};letter-spacing:.5px;">Pays d&rsquo;Omer</div>
-      <div style="width:56px;height:3px;background:${C.or};margin:16px auto 14px;line-height:3px;font-size:0;">&nbsp;</div>
-      <div style="${SANS}font-size:12px;letter-spacing:4px;color:${C.or};text-transform:uppercase;">La lettre du vendredi</div>
-    </td></tr>
-    <tr><td style="background:${C.nuit};padding:11px 24px;text-align:center;"><span style="${SANS}font-size:11.5px;letter-spacing:1.5px;color:#CBD6CF;text-transform:uppercase;">${date} &middot; trois minutes de lecture</span></td></tr>
-${h}
-    <tr><td class="px" style="padding:36px 40px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.blanc};border:1px solid ${C.filet};"><tr><td style="padding:18px 20px;">
-      <div style="${SANS}font-size:11px;font-weight:bold;letter-spacing:2px;color:${C.or};text-transform:uppercase;">Comment cette lettre est faite</div>
-      <p style="margin:8px 0 0;${SANS}font-size:13px;line-height:1.6;color:${C.gris};">Elle est assemblée automatiquement chaque vendredi à partir de sources publiques, citées sous chaque rubrique, sans réécriture par une intelligence artificielle. Elle est éditée par Thomas Valentin. Une erreur, une idée de rubrique&nbsp;? Répondez simplement à ce message.</p>
-    </td></tr></table></td></tr>
-    <!-- FOOTER -->
-    <tr><td style="padding:28px 40px 34px;">
-      <div style="border-top:1px solid #E2DCCB;padding-top:22px;text-align:center;">
-        <div style="${SERIF}font-size:16px;color:${C.vert};">Pays d&rsquo;Omer</div>
-        <div style="${SANS}font-size:11px;letter-spacing:2px;color:${C.clair};text-transform:uppercase;margin-top:4px;">La lettre de l&rsquo;Audomarois</div>
-        <p style="margin:16px 0 0;${SANS}font-size:12px;line-height:1.6;color:${C.clair};">
-          Vous recevez cette lettre car vous vous êtes inscrit sur
-          <a href="https://paysdomer.fr" style="color:${C.gris};">paysdomer.fr</a>.<br>
-          <a href="mailto:contact@paysdomer.fr?subject=D%C3%A9sinscription%20newsletter" style="color:${C.gris};text-decoration:underline;">Se désinscrire</a>
-          &nbsp;&middot;&nbsp;
-          <a href="https://paysdomer.fr/mentions-legales.html" style="color:${C.gris};text-decoration:underline;">Mentions légales</a>
-        </p>
-      </div>
-    </td></tr>
-  </table>
+  const dateTxt = (() => { const s = new Date(auj + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); return s[0].toUpperCase() + s.slice(1); })();
+  const objet = [S ? (S.objet || S.titre) : "", nIdees >= 2 ? `${nIdees} idées de sortie` : ""].filter(Boolean).join(" · ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ") || "Votre semaine dans l’Audomarois";
+  const pre = S ? S.chapo.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ") : "Ce qui compte cette semaine dans l’Audomarois.";
+  return `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Pays d’Omer — ${dateTxt}</title>
+<style>@media (max-width:620px){.px{padding-left:22px !important;padding-right:22px !important}}</style></head>
+<body style="margin:0;padding:0;background-color:${C.fond}">
+<!--OBJET:${objet}-->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${C.fond}">${pre}</div>
+<!-- lettre fabriquée le ${NOW.toISOString()} pour le ${auj} -->
+<table ${fond(C.fond)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 8px">
+<table ${fond(C.creme, `width:640px;max-width:100%;font-family:Arial,Helvetica,sans-serif;color:${C.vert}`)} role="presentation" width="640" cellpadding="0" cellspacing="0">
+<tr><td ${fond(C.vert, "padding:40px 44px 0")}>
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${C.or};font-weight:bold">&#9679;&nbsp; La lettre du vendredi</div>
+<div style="${SERIF}font-size:58px;line-height:1.05;color:${C.creme};margin-top:12px">Pays d’Omer</div>
+<div style="${SERIF}font-style:italic;font-size:18px;color:#CBD6CF;margin-top:12px">Ce qui compte cette semaine dans l’Audomarois.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:1px solid ${C.ligne}"><tr><td style="padding:15px 0 17px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.creme}">${dateTxt}</td><td align="right" style="padding:15px 0 17px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.or}">7&nbsp;h &middot; 3&nbsp;min</td></tr></table>
 </td></tr>
-</table>
-</body>
-</html>
+${tags.length ? `<tr><td ${fond(C.nuit, `padding:14px 44px;font-size:12px;line-height:2.2;color:${C.creme}`)}>${tags.map(t => `<span style="border:1px solid ${C.ligne};border-radius:20px;padding:5px 12px;white-space:nowrap">${t}</span>`).join("&nbsp;\n")}</td></tr>` : ""}
+${h}
+<tr><td style="padding:50px 44px 0"><div style="border-top:2px solid ${C.or};padding-top:20px"><div style="font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${C.ocre}">Comment cette lettre est faite</div><div style="margin-top:8px;font-size:14px;line-height:1.7;color:${C.texte}">Assemblée automatiquement chaque vendredi à partir de sources publiques, citées sous chaque rubrique, et éditée par Thomas Valentin. Une erreur, une idée&nbsp;? Répondez simplement à ce message.</div></div></td></tr>
+<!-- FOOTER -->
+<tr><td style="padding:40px 0 0"><table ${fond(C.vert)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:30px 44px">
+<div style="${SERIF}font-size:22px;color:${C.creme}">Pays d’Omer</div>
+<div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${C.or};margin-top:6px">La lettre de l’Audomarois</div>
+<div style="margin-top:16px;font-size:12px;line-height:1.7;color:#CBD6CF">Vous recevez cette lettre car vous vous êtes inscrit sur <a href="https://paysdomer.fr" style="color:${C.creme}">paysdomer.fr</a>.<br><a href="mailto:contact@paysdomer.fr?subject=D%C3%A9sinscription%20newsletter" style="color:#CBD6CF">Se désinscrire</a> &middot; <a href="https://paysdomer.fr/mentions-legales.html" style="color:#CBD6CF">Mentions légales</a></div>
+</td></tr></table></td></tr>
+</table></td></tr></table>
+</body></html>
 `;
 }
 
@@ -604,16 +542,18 @@ let D;
 if (DONNEES) D = JSON.parse(readFileSync(DONNEES, "utf8"));
 else {
   D = {};
-  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["palmares", () => palmares(D.immo?.an)], ["meteo", meteo], ["question", question], ["photo", photo], ["carburant", carburant], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["jeu", jeu]]) {
+  for (const [nom, f] of [["agenda", agenda], ["immo", immo], ["aa", aa], ["entreprises", entreprises], ["radar", radar], ["revue", revue]]) {
     try { D[nom] = await f(); } catch (e) { D[nom] = null; log(nom, `ÉCHEC, rubrique omise : ${e.message}`); }
   }
   writeFileSync("lettre/derniere.json", JSON.stringify({ fabrication: NOW.toISOString(), ...D }, null, 1));
   try {
     const hf = "lettre/historique.json", hist = existsSync(hf) ? JSON.parse(readFileSync(hf, "utf8")) : [];
-    const ligne = { date: iso(NOW), aa_mm: D.aa?.mm ?? null }; for (const c of D.carburant?.items || []) ligne[c.nom] = c.prix;
-    writeFileSync(hf, JSON.stringify([...hist.filter(x => x.date !== ligne.date), ligne], null, 1));
+    writeFileSync(hf, JSON.stringify([...hist.filter(x => x.date !== iso(NOW)), { date: iso(NOW), aa_mm: D.aa?.mm ?? null }], null, 1));
   } catch (e) { log("historique", e.message); }
   writeFileSync("lettre/journal.txt", `${NOW.toISOString()}\n${journal.join("\n")}\n`);
 }
+try { D.sujet = JSON.parse(readFileSync("lettre/sujet.json", "utf8")); } catch { D.sujet = null; }
+log("sujet", D.sujet?.pour === iso(NOW) ? `« ${D.sujet.titre.replace(/<[^>]+>/g, "")} »` : "aucun sujet pour cette date : la presse locale ouvre la lettre");
+try { ecrireSorties(D); } catch (e) { log("sorties", e.message); }
 writeFileSync(SORTIE, page(D));
 console.log(`Lettre écrite dans ${SORTIE} (${nRub} rubriques numérotées)`);
