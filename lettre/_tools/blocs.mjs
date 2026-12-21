@@ -525,7 +525,7 @@ ${petite(`Relevé automatique des pages officielles. ${`<a href="https://paysdom
 </td></tr>
 ${tags.length ? `<tr><td ${fond(C.nuit, `padding:14px 44px;font-size:12px;line-height:2.2;color:${C.creme}`)}>${tags.map(t => `<span style="border:1px solid ${C.ligne};border-radius:20px;padding:5px 12px;white-space:nowrap">${t}</span>`).join("&nbsp;\n")}</td></tr>` : ""}
 ${h}
-<tr><td style="padding:50px 44px 0"><div style="border-top:2px solid ${C.or};padding-top:20px"><div style="font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${C.ocre}">Comment cette lettre est faite</div><div style="margin-top:8px;font-size:14px;line-height:1.7;color:${C.texte}">Assemblée automatiquement chaque vendredi à partir de sources publiques, citées sous chaque rubrique, et éditée par Thomas Valentin. Une erreur, une idée&nbsp;? Répondez simplement à ce message.</div></div></td></tr>
+<tr><td style="padding:50px 44px 0"><div style="border-top:2px solid ${C.or};padding-top:20px"><div style="font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:bold;color:${C.ocre}">Comment cette lettre est faite</div><div style="margin-top:8px;font-size:14px;line-height:1.7;color:${C.texte}">Assemblée automatiquement chaque vendredi à partir de sources publiques, citées sous chaque rubrique. Une erreur, une idée&nbsp;? Répondez simplement à ce message.</div></div></td></tr>
 <!-- FOOTER -->
 <tr><td style="padding:40px 0 0"><table ${fond(C.vert)} role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:30px 44px">
 <div style="${SERIF}font-size:22px;color:${C.creme}">Pays d’Omer</div>
