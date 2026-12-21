@@ -1,359 +1,260 @@
 {
  "marais": {
-  "candidats": []
- },
- "cathedrale": {
-  "candidats": [
+  "choix": [
    {
-    "titre": "File:Cathédrale Notre-Dame-de-Saint-Omer - L'autel de Notre-Dame des Miracles.jpg",
+    "titre": "File:Le marais audomarois en juillet.jpg",
     "lic": "CC BY-SA 4.0",
     "auteur": "JackyM59",
-    "w": 3234,
-    "h": 5380,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_L%27autel_de_Notre-Dame_des_Miracles.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_L%27autel_de_Notre-Dame_des_Miracles.jpg/1920px-Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_L%27autel_de_Notre-Dame_des_Miracles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "L'autel de Notre-Dame des Miracles dans la Cathédrale Notre-Dame-de-Saint-Omer",
-    "date": "2026-08-02 12:05:46",
-    "bon": false
+    "w": 5808,
+    "h": 3872,
+    "page": "https://commons.wikimedia.org/wiki/File:Le_marais_audomarois_en_juillet.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Le_marais_audomarois_en_juillet.jpg/1920px-Le_marais_audomarois_en_juillet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-07-23 12:11:16",
+    "q": "cat:Marais audomarois",
+    "fichier": "marais-1.jpg"
    },
    {
-    "titre": "File:Cathédrale Notre-Dame-de-Saint-Omer - Cadran solaire.jpg",
+    "titre": "File:Le Marais audomarois.jpg",
     "lic": "CC BY-SA 4.0",
     "auteur": "JackyM59",
-    "w": 2685,
-    "h": 4845,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Cadran_solaire.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Cadran_solaire.jpg/1920px-Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Cadran_solaire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Cathédrale Notre-Dame-de-Saint-Omer - Portail sud et Cadran solaire",
-    "date": "2026-08-02 11:58:29",
-    "bon": false
+    "w": 5744,
+    "h": 3231,
+    "page": "https://commons.wikimedia.org/wiki/File:Le_Marais_audomarois.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Le_Marais_audomarois.jpg/1920px-Le_Marais_audomarois.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-07-23 12:07:17",
+    "q": "cat:Marais audomarois",
+    "fichier": "marais-2.jpg"
    },
    {
-    "titre": "File:St omer cathedrale ND.jpg",
-    "lic": "CC BY-SA 3.0",
-    "auteur": "Velvet",
-    "w": 3140,
-    "h": 1730,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:St_omer_cathedrale_ND.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/St_omer_cathedrale_ND.jpg/1920px-St_omer_cathedrale_ND.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "La cathédrale Notre-Dame de Saint-Omer (Pas-de-Calais).",
-    "date": "2009-03",
-    "bon": true
-   },
-   {
-    "titre": "File:Orgue de tribune de la Cathédrale Notre-Dame de Saint-Omer.jpg",
+    "titre": "File:Marais audomarois - La grande mer.jpg",
     "lic": "CC BY-SA 4.0",
     "auteur": "JackyM59",
-    "w": 3127,
-    "h": 5167,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Orgue_de_tribune_de_la_Cath%C3%A9drale_Notre-Dame_de_Saint-Omer.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Orgue_de_tribune_de_la_Cath%C3%A9drale_Notre-Dame_de_Saint-Omer.jpg/1920px-Orgue_de_tribune_de_la_Cath%C3%A9drale_Notre-Dame_de_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Orgue de tribune de la Cathédrale Notre-Dame de Saint-Omer",
-    "date": "2026-08-02 12:12:16",
-    "bon": false
-   },
-   {
-    "titre": "File:Cathédrale Notre-Dame-de-Saint-Omer - Chevet.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 4971,
-    "h": 3356,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Chevet.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Chevet.jpg/1920px-Cath%C3%A9drale_Notre-Dame-de-Saint-Omer_-_Chevet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Cathédrale Notre-Dame-de-Saint-Omer - Chevet",
-    "date": "2026-08-02 12:00:06",
-    "bon": true
-   },
-   {
-    "titre": "File:Cathédrale Notre-Dame de Saint-Omer - Chapelle.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 3781,
-    "h": 5667,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Saint-Omer_-_Chapelle.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Cath%C3%A9drale_Notre-Dame_de_Saint-Omer_-_Chapelle.jpg/1920px-Cath%C3%A9drale_Notre-Dame_de_Saint-Omer_-_Chapelle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Cathédrale Notre-Dame de Saint-Omer - Chapelle",
-    "date": "2026-08-02 12:08:05",
-    "bon": false
+    "w": 5261,
+    "h": 3507,
+    "page": "https://commons.wikimedia.org/wiki/File:Marais_audomarois_-_La_grande_mer.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Marais_audomarois_-_La_grande_mer.jpg/1920px-Marais_audomarois_-_La_grande_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-07-23 12:06:32",
+    "q": "cat:Marais audomarois",
+    "fichier": "marais-3.jpg"
    }
   ],
-  "choix": {
-   "titre": "File:St omer cathedrale ND.jpg",
-   "lic": "CC BY-SA 3.0",
-   "auteur": "Velvet",
-   "w": 3140,
-   "h": 1730,
-   "mime": "image/jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:St_omer_cathedrale_ND.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/St_omer_cathedrale_ND.jpg/1920px-St_omer_cathedrale_ND.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "desc": "La cathédrale Notre-Dame de Saint-Omer (Pas-de-Calais).",
-   "date": "2009-03"
-  },
-  "requete": "Cathédrale Notre-Dame de Saint-Omer"
+  "vus": 29
  },
  "aa": {
-  "candidats": [
+  "choix": [
    {
-    "titre": "File:St-Omer-gare-1.jpg",
-    "lic": "CC0",
-    "auteur": "Lucien Pollet, éditeur",
-    "w": 1077,
-    "h": 680,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:St-Omer-gare-1.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ef/St-Omer-gare-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "La gare de Saint-Omer vers 1920",
-    "date": "2022-05-13 18:03:11",
-    "bon": false
-   },
-   {
-    "titre": "File:Corot - Saint-Omer.jpg",
+    "titre": "File:Wizernes, Royal Air Force Bomber Command, 1942-1945 C5637.jpg",
     "lic": "Public domain",
-    "auteur": "Jean-Baptiste Camille Corot",
-    "w": 1000,
-    "h": 717,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Corot_-_Saint-Omer.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Corot_-_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "Saint-Omer",
-    "date": "19th centurydate QS:P571,+1850-00-00T00:",
-    "bon": false
+    "auteur": "Bridge B (Fg Off), Royal Air Force official photographer",
+    "w": 2343,
+    "h": 1772,
+    "page": "https://commons.wikimedia.org/wiki/File:Wizernes,_Royal_Air_Force_Bomber_Command,_1942-1945_C5637.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Wizernes%2C_Royal_Air_Force_Bomber_Command%2C_1942-1945_C5637.jpg/1920px-Wizernes%2C_Royal_Air_Force_Bomber_Command%2C_1942-1945_C5637.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "between 1943 and 1945date",
+    "q": "cat:Wizernes",
+    "fichier": "aa-1.jpg"
    },
    {
-    "titre": "File:Pont levant, Canal de l’Aa, Saint-Omer 01 09.jpg",
-    "lic": "CC BY-SA 3.0",
-    "auteur": "Хрюша",
-    "w": 1575,
-    "h": 1049,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pont_levant,_Canal_de_l%E2%80%99Aa,_Saint-Omer_01_09.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/61/Pont_levant%2C_Canal_de_l%E2%80%99Aa%2C_Saint-Omer_01_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "Bascule bridge over the Aa channel, Saint-Omer; Pas-de-Calais, France.",
-    "date": "2009-09-09",
-    "bon": false
+    "titre": "File:Wizernes (Pas-de-Calais, Fr) moulin à papier (01) entrée.JPG",
+    "lic": "CC0",
+    "auteur": "Havang(nl)",
+    "w": 4320,
+    "h": 3240,
+    "page": "https://commons.wikimedia.org/wiki/File:Wizernes_(Pas-de-Calais,_Fr)_moulin_%C3%A0_papier_(01)_entr%C3%A9e.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Wizernes_%28Pas-de-Calais%2C_Fr%29_moulin_%C3%A0_papier_%2801%29_entr%C3%A9e.JPG/1920px-Wizernes_%28Pas-de-Calais%2C_Fr%29_moulin_%C3%A0_papier_%2801%29_entr%C3%A9e.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2013-08-19 17:39:26",
+    "q": "cat:Wizernes",
+    "fichier": "aa-2.jpg"
    },
    {
-    "titre": "File:Aa anoxie.jpg",
-    "lic": "CC BY-SA 3.0",
-    "auteur": "F Lamiot",
-    "w": 856,
-    "h": 566,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Aa_anoxie.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Aa_anoxie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "Dans la décennie 1985/1995, l'Aa subit une lourde pollution chronique d'origine industrielle (3 papeteries et d'autres usines) et urbaine (peu de station d'épuration ou station dysfonctinnant). De Ble",
-    "date": "1996-09",
-    "bon": false
-   },
-   {
-    "titre": "File:AaRiverFrance Rubanier couvert bactéries.jpg",
-    "lic": "CC BY-SA 3.0",
-    "auteur": "F Lamiot",
-    "w": 844,
-    "h": 551,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:AaRiverFrance_Rubanier_couvert_bact%C3%A9ries.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3c/AaRiverFrance_Rubanier_couvert_bact%C3%A9ries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "Feuille de rubanier asphyxiée par la pullulation de bactéries filamenteuses, dans l'Aa où ce phénomène était constant sur 10 km environ dans les années 1985-1990. C'est sur cette section de l'Aa qu'on",
-    "date": "circa 1990date QS:P,+1990-00-00T00:00:00",
-    "bon": false
+    "titre": "File:Wizernes (Pas-de-Calais, Fr) moulin à papier (02) bâtiment principal.JPG",
+    "lic": "CC0",
+    "auteur": "Havang(nl)",
+    "w": 4320,
+    "h": 3240,
+    "page": "https://commons.wikimedia.org/wiki/File:Wizernes_(Pas-de-Calais,_Fr)_moulin_%C3%A0_papier_(02)_b%C3%A2timent_principal.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Wizernes_%28Pas-de-Calais%2C_Fr%29_moulin_%C3%A0_papier_%2802%29_b%C3%A2timent_principal.JPG/1920px-Wizernes_%28Pas-de-Calais%2C_Fr%29_moulin_%C3%A0_papier_%2802%29_b%C3%A2timent_principal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2013-08-19 17:37:42",
+    "q": "cat:Wizernes",
+    "fichier": "aa-3.jpg"
    }
-  ]
+  ],
+  "vus": 13
  },
  "hoteldeville": {
-  "candidats": []
- },
- "placefoch": {
-  "candidats": [
+  "choix": [
    {
-    "titre": "File:La scelle ou conciergerie - Place du Maréchal Foch à Saint-Omer.jpg",
+    "titre": "File:Saint-Omer - Hôtel de Ville.jpg",
     "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 4132,
-    "h": 3099,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg/1920px-La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "La scelle ou conciergerie - Place du Maréchal Foch à Saint-Omer",
-    "date": "2026-08-02 11:44:36",
-    "bon": true
+    "auteur": "Jean-Christophe BENOIST",
+    "w": 3850,
+    "h": 2888,
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Omer_-_H%C3%B4tel_de_Ville.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Saint-Omer_-_H%C3%B4tel_de_Ville.jpg/1920px-Saint-Omer_-_H%C3%B4tel_de_Ville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2022-05-26 19:30:29",
+    "q": "Saint-Omer hôtel de ville",
+    "fichier": "hoteldeville-1.jpg"
    },
    {
-    "titre": "File:Maison 42 bis place du maréchal Foch SAINT OMER.jpg",
+    "titre": "File:Saint-Omer - Hôtel de Ville (cropped).jpg",
     "lic": "CC BY-SA 4.0",
-    "auteur": "Grainedesucre",
-    "w": 800,
-    "h": 600,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Maison_42_bis_place_du_mar%C3%A9chal_Foch_SAINT_OMER.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/80/Maison_42_bis_place_du_mar%C3%A9chal_Foch_SAINT_OMER.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "haut de la façade",
-    "date": "2017-09-12 14:54:27",
-    "bon": false
+    "auteur": "Jean-Christophe BENOIST",
+    "w": 2790,
+    "h": 1917,
+    "page": "https://commons.wikimedia.org/wiki/File:Saint-Omer_-_H%C3%B4tel_de_Ville_(cropped).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Saint-Omer_-_H%C3%B4tel_de_Ville_%28cropped%29.jpg/1920px-Saint-Omer_-_H%C3%B4tel_de_Ville_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2022-05-26 19:30:29",
+    "q": "Saint-Omer hôtel de ville",
+    "fichier": "hoteldeville-2.jpg"
    },
    {
-    "titre": "File:Place du Maréchal Foch - Saint-Omer.jpg",
+    "titre": "File:Maire de Saint-Omer.jpg",
     "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 5354,
-    "h": 3315,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Place_du_Mar%C3%A9chal_Foch_-_Saint-Omer.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Place_du_Mar%C3%A9chal_Foch_-_Saint-Omer.jpg/1920px-Place_du_Mar%C3%A9chal_Foch_-_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Place du Maréchal Foch et Théâtre La Barcarolle - Saint-Omer",
-    "date": "2026-08-02 11:46:14",
-    "bon": true
+    "auteur": "Hug77",
+    "w": 1440,
+    "h": 1080,
+    "page": "https://commons.wikimedia.org/wiki/File:Maire_de_Saint-Omer.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Maire_de_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "date": "2019-07-01",
+    "q": "Saint-Omer hôtel de ville",
+    "fichier": "hoteldeville-3.jpg"
    }
   ],
-  "choix": {
-   "titre": "File:La scelle ou conciergerie - Place du Maréchal Foch à Saint-Omer.jpg",
-   "lic": "CC BY-SA 4.0",
-   "auteur": "JackyM59",
-   "w": 4132,
-   "h": 3099,
-   "mime": "image/jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg/1920px-La_scelle_ou_conciergerie_-_Place_du_Mar%C3%A9chal_Foch_%C3%A0_Saint-Omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "desc": "La scelle ou conciergerie - Place du Maréchal Foch à Saint-Omer",
-   "date": "2026-08-02 11:44:36"
-  },
-  "requete": "Place du Maréchal Foch Saint-Omer"
+  "vus": 16
  },
  "rue": {
-  "candidats": []
+  "choix": [],
+  "vus": 0
  },
  "eau": {
-  "candidats": [
-   {
-    "titre": "File:Pont levant, Canal de l’Aa, Saint-Omer 01 09.jpg",
-    "lic": "CC BY-SA 3.0",
-    "auteur": "Хрюша",
-    "w": 1575,
-    "h": 1049,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pont_levant,_Canal_de_l%E2%80%99Aa,_Saint-Omer_01_09.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/61/Pont_levant%2C_Canal_de_l%E2%80%99Aa%2C_Saint-Omer_01_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "desc": "Bascule bridge over the Aa channel, Saint-Omer; Pas-de-Calais, France.",
-    "date": "2009-09-09",
-    "bon": false
-   },
-   {
-    "titre": "File:Carte du Cours de la Rivière d'Aa depuis St. Omer jusqu'à Gravelines et de celui de la Colme depuis Watte jusqu'à Bergues et du canal de Bergues à Dunkerque - btv1b8493090w.jpg",
-    "lic": "Public domain",
-    "auteur": "",
-    "w": 9329,
-    "h": 7898,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Carte_du_Cours_de_la_Rivi%C3%A8re_d%27Aa_depuis_St._Omer_jusqu%27%C3%A0_Gravelines_et_de_celui_de_la_Colme_depuis_Watte_jusqu%27%C3%A0_Bergues_et_du_canal_de_Bergues_%C3%A0_Dunkerque_-_btv1b8493090w.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Carte_du_Cours_de_la_Rivi%C3%A8re_d%27Aa_depuis_St._Omer_jusqu%27%C3%A0_Gravelines_et_de_celui_de_la_Colme_depuis_Watte_jusqu%27%C3%A0_Bergues_et_du_canal_de_Bergues_%C3%A0_Dunkerque_-_btv1b8493090w.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Sujet : Voies navigables\nCours d'eau\nColme (cours d'eau)\nAa (cours d'eau) -- Saint-Omer - Gravelines\nÉchelle(s) : 2500 Toises [= Om. 065 ; 1:75 000 environ]\nCouverture : France\nLangue : français\n\nÉdit",
-    "date": "1750date QS:P571,+1750-00-00T00:00:00Z/9",
-    "bon": false
-   }
-  ]
- },
- "coupole": {
-  "candidats": [
-   {
-    "titre": "File:La coupole (Centre d'Histoire 39-45) à Wizernes - Bombe volante allemande V-1.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 5632,
-    "h": 3168,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_coupole_(Centre_d%27Histoire_39-45)_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg/1920px-La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Fusée V1, tiré de la forêt d'Eux et dégagé d'un marais à Ponts-et-Marais en 1975",
-    "date": "2026-07-23 15:00:17",
-    "bon": true
-   },
-   {
-    "titre": "File:La coupole à Wizernes - Le dôme.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 4790,
-    "h": 2697,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_coupole_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/La_coupole_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg/1920px-La_coupole_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "La coupole à Wizernes - Le dôme",
-    "date": "2026-07-23 13:52:38",
-    "bon": true
-   },
-   {
-    "titre": "File:La coupole (Centre d'Histoire 39-45) à Wizernes - L'entrée.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 3980,
-    "h": 2991,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_coupole_(Centre_d%27Histoire_39-45)_%C3%A0_Wizernes_-_L%27entr%C3%A9e.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_L%27entr%C3%A9e.jpg/1920px-La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_L%27entr%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "La coupole à Wizernes - Le dôme et l'entrée",
-    "date": "2026-07-23 13:51:59",
-    "bon": true
-   },
-   {
-    "titre": "File:La coupole (Centre d'Histoire 39-45) à Wizernes - Le dôme.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 5027,
-    "h": 3008,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_coupole_(Centre_d%27Histoire_39-45)_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg/1920px-La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Le_d%C3%B4me.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "La coupole à Wizernes - Le dôme",
-    "date": "2026-07-23 13:46:04",
-    "bon": true
-   },
-   {
-    "titre": "File:La Coupole, Helfaut-Wizernes.jpg",
-    "lic": "CC BY 2.0",
-    "auteur": "Clare Wilkinson",
-    "w": 2816,
-    "h": 2112,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_Coupole,_Helfaut-Wizernes.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/La_Coupole%2C_Helfaut-Wizernes.jpg/1920px-La_Coupole%2C_Helfaut-Wizernes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Exterior view of la Coupole",
-    "date": "2007-09-15 12:45:41",
-    "bon": true
-   },
-   {
-    "titre": "File:La coupole (Centre d'Histoire 39-45) à Wizernes - Fusée V2.jpg",
-    "lic": "CC BY-SA 4.0",
-    "auteur": "JackyM59",
-    "w": 5332,
-    "h": 3999,
-    "mime": "image/jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:La_coupole_(Centre_d%27Histoire_39-45)_%C3%A0_Wizernes_-_Fus%C3%A9e_V2.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Fus%C3%A9e_V2.jpg/1920px-La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Fus%C3%A9e_V2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "desc": "Une fusée V2",
-    "date": "2026-07-23 14:14:21",
-    "bon": true
-   }
-  ],
-  "choix": {
-   "titre": "File:La coupole (Centre d'Histoire 39-45) à Wizernes - Bombe volante allemande V-1.jpg",
-   "lic": "CC BY-SA 4.0",
-   "auteur": "JackyM59",
-   "w": 5632,
-   "h": 3168,
-   "mime": "image/jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:La_coupole_(Centre_d%27Histoire_39-45)_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg/1920px-La_coupole_%28Centre_d%27Histoire_39-45%29_%C3%A0_Wizernes_-_Bombe_volante_allemande_V-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "desc": "Fusée V1, tiré de la forêt d'Eux et dégagé d'un marais à Ponts-et-Marais en 1975",
-   "date": "2026-07-23 15:00:17"
-  },
-  "requete": "La Coupole Wizernes"
+  "choix": [],
+  "vus": 0
  },
  "jardin": {
-  "candidats": []
+  "choix": [
+   {
+    "titre": "File:P.ère vue du grand jardin. G.30783.jpg",
+    "lic": "CC0",
+    "auteur": "Desaulx, Jean (Saint-Omer - Viry-Châtillon), graveur",
+    "w": 7248,
+    "h": 5824,
+    "page": "https://commons.wikimedia.org/wiki/File:P.%C3%A8re_vue_du_grand_jardin._G.30783.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/P.%C3%A8re_vue_du_grand_jardin._G.30783.jpg/1920px-P.%C3%A8re_vue_du_grand_jardin._G.30783.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "Unknown",
+    "q": "Saint-Omer jardin public",
+    "fichier": "jardin-1.jpg"
+   },
+   {
+    "titre": "File:Rassemblement militaire garde nationale de Paris, XIème Légion. Théorie, pratique. D.4452.jpg",
+    "lic": "CC0",
+    "auteur": "Blanchard, Emile-Théophile (Saint-Omer, 04–01–1795 - en 1860), dessinateur",
+    "w": 6017,
+    "h": 3376,
+    "page": "https://commons.wikimedia.org/wiki/File:Rassemblement_militaire_garde_nationale_de_Paris,_XI%C3%A8me_L%C3%A9gion._Th%C3%A9orie,_pratique._D.4452.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Rassemblement_militaire_garde_nationale_de_Paris%2C_XI%C3%A8me_L%C3%A9gion._Th%C3%A9orie%2C_pratique._D.4452.jpg/1920px-Rassemblement_militaire_garde_nationale_de_Paris%2C_XI%C3%A8me_L%C3%A9gion._Th%C3%A9orie%2C_pratique._D.4452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "En 1844",
+    "q": "Saint-Omer jardin public",
+    "fichier": "jardin-2.jpg"
+   },
+   {
+    "titre": "File:Jardin public de Saint-Omer, Jardin à la Française.jpg",
+    "lic": "CC BY-SA 4.0",
+    "auteur": "JackyM59",
+    "w": 6000,
+    "h": 4000,
+    "page": "https://commons.wikimedia.org/wiki/File:Jardin_public_de_Saint-Omer,_Jardin_%C3%A0_la_Fran%C3%A7aise.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Jardin_public_de_Saint-Omer%2C_Jardin_%C3%A0_la_Fran%C3%A7aise.jpg/1920px-Jardin_public_de_Saint-Omer%2C_Jardin_%C3%A0_la_Fran%C3%A7aise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-08-02 15:32:19",
+    "q": "Saint-Omer jardin public",
+    "fichier": "jardin-3.jpg"
+   }
+  ],
+  "vus": 12
+ },
+ "coupole": {
+  "choix": [
+   {
+    "titre": "File:La Coupole.jpg",
+    "lic": "CC BY 2.0",
+    "auteur": "Tomoyoshi NOGUCHI from OSLO, NORWAY",
+    "w": 2048,
+    "h": 1361,
+    "page": "https://commons.wikimedia.org/wiki/File:La_Coupole.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/La_Coupole.jpg/1920px-La_Coupole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "Photo made and uploaded o",
+    "q": "cat:La Coupole",
+    "fichier": "coupole-1.jpg"
+   },
+   {
+    "titre": "File:Paris 14e - Restaurant La Coupole - Devanture à la tombée de la nuit.jpg",
+    "lic": "CC0",
+    "auteur": "Romainbehar",
+    "w": 4000,
+    "h": 3000,
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_14e_-_Restaurant_La_Coupole_-_Devanture_%C3%A0_la_tomb%C3%A9e_de_la_nuit.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Paris_14e_-_Restaurant_La_Coupole_-_Devanture_%C3%A0_la_tomb%C3%A9e_de_la_nuit.jpg/1920px-Paris_14e_-_Restaurant_La_Coupole_-_Devanture_%C3%A0_la_tomb%C3%A9e_de_la_nuit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-11-16 17:09:34",
+    "q": "cat:La Coupole",
+    "fichier": "coupole-2.jpg"
+   },
+   {
+    "titre": "File:Paris 14e - Restaurant La Coupole - Aile de raie aux câpres.jpg",
+    "lic": "CC0",
+    "auteur": "Romainbehar",
+    "w": 4000,
+    "h": 3000,
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_14e_-_Restaurant_La_Coupole_-_Aile_de_raie_aux_c%C3%A2pres.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Paris_14e_-_Restaurant_La_Coupole_-_Aile_de_raie_aux_c%C3%A2pres.jpg/1920px-Paris_14e_-_Restaurant_La_Coupole_-_Aile_de_raie_aux_c%C3%A2pres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2026-11-16 16:19:49",
+    "q": "cat:La Coupole",
+    "fichier": "coupole-3.jpg"
+   }
+  ],
+  "vus": 26
+ },
+ "placefoch": {
+  "choix": [],
+  "vus": 0
+ },
+ "cathedrale": {
+  "choix": [
+   {
+    "titre": "File:Plan-chevet.jpg",
+    "lic": "CC BY-SA 4.0",
+    "auteur": "Cousin-alain",
+    "w": 2000,
+    "h": 1414,
+    "page": "https://commons.wikimedia.org/wiki/File:Plan-chevet.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Plan-chevet.jpg/1920px-Plan-chevet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2024-08-16",
+    "q": "cat:Cathédrale Notre-Dame de Saint-Omer",
+    "fichier": "cathedrale-1.jpg"
+   },
+   {
+    "titre": "File:Plan visite cathédrale saint-omer.jpg",
+    "lic": "CC BY-SA 4.0",
+    "auteur": "Cousin-alain",
+    "w": 2000,
+    "h": 1133,
+    "page": "https://commons.wikimedia.org/wiki/File:Plan_visite_cath%C3%A9drale_saint-omer.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Plan_visite_cath%C3%A9drale_saint-omer.jpg/1920px-Plan_visite_cath%C3%A9drale_saint-omer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2020-07-19",
+    "q": "cat:Cathédrale Notre-Dame de Saint-Omer",
+    "fichier": "cathedrale-2.jpg"
+   },
+   {
+    "titre": "File:Légendes chapelles.jpg",
+    "lic": "CC BY-SA 4.0",
+    "auteur": "Cousin-alain",
+    "w": 2000,
+    "h": 1133,
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A9gendes_chapelles.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/L%C3%A9gendes_chapelles.jpg/1920px-L%C3%A9gendes_chapelles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "date": "2020-07-19",
+    "q": "cat:Cathédrale Notre-Dame de Saint-Omer",
+    "fichier": "cathedrale-3.jpg"
+   }
+  ],
+  "vus": 6
  }
 }
