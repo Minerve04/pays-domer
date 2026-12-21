@@ -1,0 +1,18 @@
+name: Photos du site (recherche Commons, test)
+on:
+  push:
+    branches: [photos-site]
+    paths: ["photos-site/_tools/cherche.mjs"]
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: node photos-site/_tools/cherche.mjs
+      - run: |
+          git config user.name "paysdomer-bot"; git config user.email "bot@paysdomer.fr"
+          git add photos-site; git commit -m "Photos du site : résultats Commons" && git push
