@@ -372,7 +372,7 @@ const sousTitre = t => `<div style="margin-top:30px;font-size:12px;letter-spacin
 const petite = t => `<div style="margin-top:10px;font-size:12px;line-height:1.6;color:${C.gris}">${t}</div>`;
 const fleche = `&nbsp;<span style="color:${C.sarcelle}">&rarr;</span>`;
 const bloc = (contenu, haut = 50) => `<tr><td style="padding:${haut}px 44px 0">\n${contenu}\n</td></tr>\n`;
-const deuxColonnes = cartes => { let r = ""; for (let i = 0; i < cartes.length; i += 2) r += `${i ? `<tr><td colspan="3" height="12"></td></tr>` : ""}<tr>${cartes[i]}<td width="2%"></td>${cartes[i + 1] || `<td width="49%"></td>`}</tr>`; return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px">${r}</table>`; };
+const deuxColonnes = cartes => { if (cartes.length === 1) return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px"><tr>${cartes[0].replace('width="49%"', 'width="100%"')}</tr></table>`; let r = ""; for (let i = 0; i < cartes.length; i += 2) r += `${i ? `<tr><td colspan="3" height="12"></td></tr>` : ""}<tr>${cartes[i]}<td width="2%"></td>${cartes[i + 1] || `<td width="49%"></td>`}</tr>`; return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px">${r}</table>`; };
 
 // — Les sorties : une à la une, « Avec les enfants », « Dernière chance » —
 const titreEv = e => { const m = e.t.split(/\s*[|│]\s*/); return m.length > 1 ? { genre: m[0].trim(), nom: m.slice(1).join(" – ").trim() } : { genre: "", nom: e.t.trim() }; };
