@@ -36,3 +36,7 @@ body > div > footer .signature,body > div > footer .sig{color:#C2A05A !important
 body > div > footer a{color:#CBD6CF !important}
 body > div > footer a:hover{color:#F7F2E8 !important}
 body > div > footer .fnav{margin-top:12px;font-size:14px;line-height:2}
+
+/* Signature des articles (Google Actualités : auteur et date visibles entre le titre et le texte) */
+.byline{text-align:center;font-size:14px;color:#5A6862;margin:-12px 0 22px}
+.byline a{color:#2F6E78;font-weight:600;text-decoration:none}

@@ -1,0 +1,34 @@
+name: Plan du site Google Actualités
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/*.html"
+  schedule:
+    - cron: "17 */6 * * *"   # toutes les 6 heures : les articles de plus de 48 h sortent du plan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-sitemap
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: news-sitemap.xml
+        run: python3 .github/scripts/news-sitemap.py
+      - name: Commit
+        run: |
+          git config user.name "paysdomer-bot"
+          git config user.email "bot@paysdomer.fr"
+          git add news-sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Plan du site Google Actualités"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
