@@ -1,0 +1,38 @@
+/* Pays d'Omer — charte de décembre 2026 (vert, or, crème, sarcelle ; Fraunces et Public Sans).
+   Feuille chargée APRÈS le style propre de chaque page : elle habille les pages d'avant la refonte
+   (structure <div class="wrap"><header>…</header>…<footer>…</footer></div>) aux couleurs de l'accueil.
+   Les pages refaites (accueil, lettre) ont leur en-tête directement sous <body> et ne sont pas touchées. */
+:root{--marine:#12332B !important;--blanc:#F7F2E8 !important;--sarcelle:#2F6E78 !important;--gris:#5A6862 !important;--filet:#E4DDCC !important;--or:#C2A05A;--or-txt:#8A6A2B;--papier:#FFFDF8;--clair:#CBD6CF}
+html{background:#F7F2E8}
+body{background:#F7F2E8 !important;color:#12332B !important;font-family:'Public Sans',Arial,Helvetica,sans-serif !important}
+body > div h1,body > div h2,body > div h3,.logotype,.nl-titre,.titre,.q-titre,.question,.score,.carte h2{font-family:Fraunces,Georgia,serif !important;font-weight:400 !important;letter-spacing:-.01em}
+a{color:#2F6E78}
+
+/* En-tête : bandeau vert sur toute la largeur, marque à gauche, menu en dessous */
+body > div > header{position:relative;background:#12332B;color:#F7F2E8;box-shadow:0 0 0 100vmax #12332B;clip-path:inset(0 -100vmax);
+  display:flex !important;flex-wrap:wrap;align-items:baseline;gap:6px 14px;text-align:left !important;padding:20px 0 14px !important;margin:-32px 0 34px !important}
+body > div > header .logotype{font-size:28px !important;font-weight:400 !important;letter-spacing:0 !important;color:#F7F2E8 !important;margin:0 !important}
+body > div > header .logotype a{color:#F7F2E8 !important;text-decoration:none}
+body > div > header .filet-marque,body > div > header .fm{display:none !important}
+body > div > header .signature,body > div > header .sig{font-size:11px !important;letter-spacing:2.5px !important;text-transform:uppercase;font-weight:700;color:#C2A05A !important;margin:0 !important}
+body > div > header .topnav{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:flex-start !important;gap:4px 20px !important;margin:8px 0 0 !important}
+body > div > header .topnav a{color:#F7F2E8 !important;font-size:15px !important;font-weight:400 !important;letter-spacing:0 !important;text-transform:none !important;text-decoration:none;padding:6px 0 !important;border-bottom:2px solid transparent !important}
+body > div > header .topnav a:hover,body > div > header .topnav a.active{border-bottom-color:#C2A05A !important;color:#F7F2E8 !important}
+.filet-eau,.fe{display:none !important}
+
+/* Repères de lecture */
+.kicker,.ad,.bc{color:#8A6A2B !important;letter-spacing:2.5px}
+.bc a{color:#8A6A2B !important}
+.intro,.sub{color:#3E4F48 !important}
+button,.btn,input[type=submit]{border-radius:0}
+.nl-box,.module,.carte-outil{background:#FFFDF8;border-color:#E4DDCC !important;border-top-color:#C2A05A !important}
+.nl-form button,.nl-box button{background:#C2A05A !important;color:#12332B !important;font-weight:700}
+.nl-form button:hover,.nl-box button:hover{background:#D2B26C !important}
+.nl-kicker{color:#8A6A2B !important}
+
+/* Pied de page : bandeau vert sur toute la largeur */
+body > div > footer{background:#12332B;color:#CBD6CF;box-shadow:0 0 0 100vmax #12332B;clip-path:inset(0 -100vmax);padding:34px 0 44px !important;margin-top:64px !important;text-align:left !important}
+body > div > footer .signature,body > div > footer .sig{color:#C2A05A !important;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+body > div > footer a{color:#CBD6CF !important}
+body > div > footer a:hover{color:#F7F2E8 !important}
+body > div > footer .fnav{margin-top:12px;font-size:14px;line-height:2}
