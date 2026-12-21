@@ -1,0 +1,4 @@
+404 https://files.data.gouv.fr/geo-dvf/latest/csv/2026/communes/62/62811.csv
+
+<?xml version='1.0' encoding='UTF-8'?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><RequestId>txba5409ebaf44444085318-006b295da8</RequestId><Key>latest/csv/2026/communes/62/62811.csv</Key></Error>
