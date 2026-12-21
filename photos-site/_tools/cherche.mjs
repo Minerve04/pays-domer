@@ -4,17 +4,12 @@ mkdirSync("photos-site/candidates", { recursive: true });
 const UA = { "user-agent": "paysdomer-bot/1.0 (https://paysdomer.fr; contact@paysdomer.fr)" };
 const OK = /^(CC BY(-SA)? [0-9.]+( [a-z]+)?|CC0|Public domain|PD.*)$/i;
 const slots = {
-  marais: ["cat:Marais audomarois", "cat:Clairmarais", "Marais audomarois"],
-  aa: ["cat:Aa (river)", "cat:Wizernes", "Aa Saint-Omer"],
-  hoteldeville: ["cat:Hôtel de ville de Saint-Omer", "Saint-Omer hôtel de ville"],
-  rue: ["cat:Streets in Saint-Omer", "Saint-Omer rue"],
-  eau: ["cat:Haut-Pont (Saint-Omer)", "cat:Canals in Saint-Omer", "Saint-Omer canal"],
-  jardin: ["cat:Jardin public de Saint-Omer", "Saint-Omer jardin public"],
-  coupole: ["cat:La Coupole", "La Coupole Wizernes dôme"],
-  placefoch: ["cat:Place du Maréchal-Foch (Saint-Omer)", "Saint-Omer place Foch"],
-  cathedrale: ["cat:Cathédrale Notre-Dame de Saint-Omer", "Cathédrale Saint-Omer"],
+  aa: ["Pont levant Canal de l'Aa Saint-Omer", "canal de l'Aa Saint-Omer", "Aa Arques", "Aa Blendecques", "Lumbres Aa"],
+  rue: ["Saint-Omer rue commerçante", "Saint-Omer centre-ville rue", "Saint-Omer rue des Clouteries", "Saint-Omer rue de Dunkerque", "Saint-Omer place Victor-Hugo"],
+  hautpont: ["Haut-Pont Saint-Omer", "Saint-Omer faubourg Haut-Pont", "watergang Saint-Omer"],
+  marche: ["Saint-Omer marché place Foch", "Saint-Omer marché", "Saint-Omer marché de Noël"],
 };
-const res = {}, pris = new Set();
+const res = {}, pris = new Set(["File:Le marais audomarois en juillet.jpg","File:Le Marais audomarois.jpg","File:Marais audomarois - La grande mer.jpg","File:Pont levant, Canal de l’Aa, Saint-Omer 01 09.jpg_x"]);
 const api = q => "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1800&" +
   (q.startsWith("cat:") ? "generator=categorymembers&gcmtype=file&gcmlimit=200&gcmtitle=" + encodeURIComponent("Category:" + q.slice(4))
                         : "generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=" + encodeURIComponent(q + " filetype:bitmap"));
@@ -41,9 +36,9 @@ for (const [slot, qs] of Object.entries(slots)) {
   let i = 0;
   for (const c of res[slot].choix) {
     i++;
-    try { const r = await fetch(c.thumb, { headers: UA }); writeFileSync(`photos-site/candidates/${slot}-${i}.jpg`, Buffer.from(await r.arrayBuffer())); c.fichier = `${slot}-${i}.jpg`; } catch (e) { c.erreur_dl = String(e); }
+    try { const r = await fetch(c.thumb, { headers: UA }); writeFileSync(`photos-site/candidates/p3-${slot}-${i}.jpg`, Buffer.from(await r.arrayBuffer())); c.fichier = `p3-${slot}-${i}.jpg`; } catch (e) { c.erreur_dl = String(e); }
     await new Promise(ok => setTimeout(ok, 400));
   }
 }
-writeFileSync("photos-site/credits.json", JSON.stringify(res, null, 1));
+writeFileSync("photos-site/credits3.json", JSON.stringify(res, null, 1));
 console.log(Object.fromEntries(Object.entries(res).map(([k, v]) => [k, v.choix.length + " / " + v.vus])));
