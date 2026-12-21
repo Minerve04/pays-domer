@@ -3,104 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La lettre de l'Audomarois — Pays d'Omer</title>
-<meta name="description" content="Chaque vendredi, gratuitement : les sorties du week-end et les rendez-vous de la semaine dans l'Audomarois.">
-<meta property="og:title" content="La lettre de l'Audomarois — Pays d'Omer">
-<meta property="og:description" content="Chaque vendredi, gratuitement : les sorties du week-end et les rendez-vous de la semaine dans l'Audomarois.">
+<title>La lettre du vendredi — Pays d’Omer</title>
+<meta name="description" content="Chaque vendredi à 7 h, gratuitement : le sujet local de la semaine, les sorties, les commerces qui ouvrent et les enquêtes publiques de l’Audomarois. Trois minutes de lecture.">
+<meta property="og:title" content="La lettre du vendredi — Pays d’Omer">
+<meta property="og:description" content="Trois minutes pour savoir ce qui compte chez vous, chaque vendredi à 7 h. Gratuit.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://paysdomer.fr/lettre.html">
+<meta property="og:image" content="https://paysdomer.fr/og-cover.png">
+<link rel="canonical" href="https://paysdomer.fr/lettre.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#122E26">
+<meta name="theme-color" content="#12332B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--marine:#14263A;--blanc:#FBFBF9;--sarcelle:#2F6E78;--gris:#5D6B72;--filet:#E0E4E2}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--blanc);color:var(--marine);font-family:"Liberation Sans",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
-  header{text-align:center;padding-bottom:18px}
-  .logotype{font-family:"Liberation Serif",Georgia,"Times New Roman",serif;font-size:34px;font-weight:700;letter-spacing:.5px}
-  .filet-marque{width:64px;height:2px;background:var(--sarcelle);margin:10px auto 8px}
-  .signature{font-size:10.5px;letter-spacing:3px;color:var(--gris);text-transform:uppercase}
-  .topnav{display:flex;justify-content:center;gap:6px 22px;flex-wrap:wrap;margin:18px 0 0}
-  .topnav a{color:var(--gris);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:4px 2px;border-bottom:2px solid transparent}
-  .topnav a:hover{color:var(--sarcelle)}
-  .topnav a.active{color:var(--marine);border-bottom-color:var(--sarcelle)}
-  .filet-eau{margin:26px 0;height:5px;position:relative}
-  .filet-eau::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--marine)}
-  .filet-eau::after{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:var(--filet)}
-  .hero{text-align:center;margin:8px 0 34px}
-  .hero h1{font-family:"Liberation Serif",Georgia,serif;font-size:36px;line-height:1.2;margin-bottom:12px}
-  .hero p{color:var(--gris);font-size:17px;max-width:540px;margin:0 auto}
-  .modules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
-  .module{border:1px solid var(--filet);border-top:2px solid var(--sarcelle);padding:22px;display:block;text-decoration:none;color:var(--marine);transition:border-color .15s}
-  .module:hover{border-color:var(--sarcelle)}
-  .module .m-kicker{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sarcelle);font-weight:700;margin-bottom:8px}
-  .module h2{font-family:"Liberation Serif",Georgia,serif;font-size:22px;margin-bottom:8px}
-  .module p{color:var(--gris);font-size:14.5px}
-  .module .m-lien{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--sarcelle)}
-  .nl-box{margin:38px auto 0;max-width:520px;padding:26px 26px 20px;border:1px solid var(--filet);border-top:2px solid var(--sarcelle);text-align:center}
-  .nl-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sarcelle);font-weight:700;margin-bottom:8px}
-  .nl-titre{font-family:"Liberation Serif",Georgia,serif;font-size:24px;margin-bottom:8px}
-  .nl-text{font-size:15px;color:var(--gris);margin-bottom:18px}
-  .nl-form{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
-  .nl-form input{border:1px solid var(--filet);padding:13px 14px;font-size:15px;font-family:inherit;color:var(--marine);background:transparent;outline:none}
-  .nl-form input:focus{border-color:var(--sarcelle)}
-  .nl-form button{background:var(--marine);color:var(--blanc);border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px}
-  .nl-form button:hover{background:var(--sarcelle)}
-  .nl-rgpd{font-size:11.5px;color:var(--gris);margin-top:12px;opacity:.85}
-  .nl-merci{font-size:14px;color:var(--sarcelle);font-weight:700;display:none;padding:10px 0}
-  footer{margin-top:44px;text-align:center}
-  footer .fnav{margin-top:12px;font-size:12px}
-  footer .fnav a{color:var(--gris);text-decoration:none;margin:0 8px}
-  footer .fnav a:hover{color:var(--sarcelle)}
-  @media(max-width:560px){.modules{grid-template-columns:1fr}.hero h1{font-size:29px}}
-  .nl-box{margin-top:10px}
+:root{--vert:#12332B;--vert2:#0E2822;--or:#C2A05A;--or-txt:#8A6A2B;--creme:#F7F2E8;--papier:#FFFDF8;--sarcelle:#2F6E78;--gris:#5A6862;--texte:#2A3F38;--filet:#E4DDCC;--clair:#CBD6CF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--vert);font-family:'Public Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--sarcelle)}a:hover{color:var(--vert)}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--or-txt)}
+.lien{font-weight:700;color:var(--sarcelle);text-decoration:none}
+/* en-tête */
+.top{background:var(--vert);color:var(--creme)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:18px;padding-bottom:18px}
+.marque{text-decoration:none;color:var(--creme);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.marque b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:28px}
+.marque span{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.nav a{color:var(--creme);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.actif{border-bottom-color:var(--or)}
+.btn-or{background:var(--or);color:var(--vert);text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;display:inline-block;border:0;cursor:pointer;font-family:inherit}
+.btn-or:hover{background:#D2B26C;color:var(--vert)}
+.btn-ligne{border:1px solid #4E6F65;color:var(--creme);text-decoration:none;font-weight:600;font-size:16px;padding:15px 24px;display:inline-block}
+.btn-ligne:hover{border-color:var(--or);color:var(--creme)}
+/* hero */
+.hero{background:var(--vert);color:var(--creme);overflow:hidden}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;padding-top:56px;padding-bottom:72px}
+.hero-txt{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{margin:20px 0 0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(46px,6vw,78px);line-height:1.02;letter-spacing:-1.5px;animation:monte .9s ease-out}
+.hero h1 em{color:var(--or)}
+.hero p{margin:26px 0 0;font-size:19px;line-height:1.6;color:var(--clair);max-width:520px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-img{flex:1 1 500px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{position:relative;overflow:hidden;margin:0;background:#1F4A40}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+a:hover .photo img,.photo:hover img{transform:scale(1.04)}
+.photo figcaption{position:absolute;left:0;bottom:0;background:rgba(14,40,34,.78);color:var(--creme);font-size:11px;line-height:1.4;padding:5px 9px;max-width:100%}
+.photo figcaption a{color:var(--creme)}
+.aa-tuile{background:var(--or);color:var(--vert);padding:20px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;text-decoration:none}
+.aa-tuile:hover{color:var(--vert);background:#CDAE6A}
+.aa-tuile .v{font-family:Fraunces,Georgia,serif;font-size:clamp(36px,4vw,50px);line-height:1}
+/* bandeau */
+.bandeau{background:var(--or);color:var(--vert);overflow:hidden;border-top:1px solid #A8884A;border-bottom:1px solid #A8884A}
+.bandeau .piste{display:flex;width:max-content;gap:48px;padding:14px 0;font-size:15px;font-weight:600;white-space:nowrap;animation:defile 45s linear infinite}
+.bandeau:hover .piste{animation-play-state:paused}
+.bandeau a{color:var(--vert);text-decoration:none}.bandeau a:hover{text-decoration:underline}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes monte{from{transform:translateY(16px);opacity:.3}to{transform:none;opacity:1}}
+/* sections */
+main section.wrap{margin-top:88px}
+.une{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.une .photo{flex:1 1 500px;aspect-ratio:3/2}
+.une-txt{flex:1 1 440px;min-width:0}
+.badge{background:var(--vert);color:var(--creme);font-size:11px;letter-spacing:2px;font-weight:700;padding:6px 10px}
+h2.titre{margin:10px 0 0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.1}
+.une p{margin:18px 0 0;font-size:18px;line-height:1.65;color:var(--texte)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.trio div{border-top:3px solid var(--sarcelle);padding-top:10px}
+.trio b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:30px}
+.trio span{font-size:13px;color:var(--gris)}
+.chiffres{background:var(--vert);color:var(--creme);padding:44px 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.chiffres b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:56px;line-height:1}
+.chiffres span{display:block;font-size:14px;color:var(--clair);margin-top:8px}
+.entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.entete p{margin:0;font-size:16px;color:var(--gris);max-width:420px}
+.outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.carte{text-decoration:none;color:var(--vert);background:var(--papier);border:1px solid var(--filet);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,51,43,.12);color:var(--vert)}
+.carte .photo{aspect-ratio:16/10}
+.carte .corps{padding:22px 24px 26px}
+.carte .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--or-txt)}
+.carte h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;margin:6px 0 0}
+.carte p{font-size:15px;line-height:1.55;color:#3E4F48;margin:8px 0 0}
+.carte .go{font-weight:700;color:var(--sarcelle);margin-top:14px;display:block}
+.liste-svc{aspect-ratio:16/10;background:var(--vert);color:var(--creme);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:22px}
+.liste-svc span:nth-child(n+3){color:var(--or)}
+.carte-jeu{background:var(--sarcelle);color:var(--creme);border:0;padding:28px 26px;justify-content:space-between}
+.carte-jeu:hover{color:var(--creme)}
+.carte-jeu h3{font-size:34px;line-height:1.15;margin-top:10px}
+.carte-jeu p{color:#E3EEEC}
+.duo{display:flex;flex-wrap:wrap;gap:48px}
+.duo .g{flex:3 1 560px;min-width:0}.duo .d{flex:2 1 340px;min-width:0}
+.sorties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.sortie-une{grid-column:1/3;text-decoration:none;color:var(--creme);background:var(--vert);display:flex;flex-wrap:wrap;min-height:220px}
+.sortie-une:hover{color:var(--creme)}
+.sortie-une .photo{flex:1 1 280px;min-height:220px}
+.sortie-une .txt{flex:1 1 280px;padding:28px}
+.sortie-une .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--or)}
+.sortie-une h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;margin:10px 0 0}
+.sortie-une .lieu{font-size:14px;color:var(--clair);margin-top:10px}
+.sortie{text-decoration:none;color:var(--vert);background:var(--papier);border:1px solid var(--filet);padding:20px;display:flex;gap:16px;align-items:center}
+.sortie:hover{border-color:var(--or);color:var(--vert)}
+.pastille{flex:0 0 62px;height:62px;background:var(--or);color:var(--vert);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;text-align:center}
+.pastille small{font-family:'Public Sans',Arial;font-size:9px;letter-spacing:1px;margin-top:3px}
+.pastille.bleue{background:#DCEAE8;color:#1F4E55;font-family:'Public Sans',Arial;font-size:10px;font-weight:700;letter-spacing:1px}
+.sortie b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;line-height:1.25}
+.sortie span.m{display:block;font-size:13px;color:var(--gris);margin-top:4px}
+#fil a{display:block;text-decoration:none;color:var(--vert);padding:20px 0;border-bottom:1px solid var(--filet)}
+#fil a:hover b{color:var(--sarcelle)}
+#fil small{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--sarcelle)}
+#fil b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px;line-height:1.3;margin-top:6px}
+.lettre{background:var(--sarcelle);color:var(--creme);display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:56px}
+.lettre .k{color:#F2D9A0}
+.lettre h2{margin:12px 0 0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.1}
+.lettre p{margin:14px 0 0;font-size:17px;line-height:1.6;color:#E3EEEC}
+.lettre form{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.lettre .champ{display:flex;flex-wrap:wrap;gap:10px}
+.lettre input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:16px;border:0;background:var(--creme);color:var(--vert)}
+.lettre .merci{display:none;font-family:Fraunces,Georgia,serif;font-size:24px}
+footer{background:var(--vert);color:var(--clair);margin-top:96px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;padding-top:48px;padding-bottom:32px}
+footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;font-size:14px}
+footer a{color:var(--clair)}footer a:hover{color:var(--creme)}
+.credits{display:block!important;font-size:12px;line-height:1.7;color:#9AB0A7;padding-bottom:36px}
+.credits a{color:#9AB0A7}
+@media (max-width:860px){
+ .wrap{padding:0 20px}
+ .outils{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chiffres{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 24px}
+ .lettre{padding:36px 24px}
+ main section.wrap{margin-top:64px}
+}
+@media (max-width:560px){
+ .outils,.sorties{grid-template-columns:minmax(0,1fr)}
+ .sortie-une{grid-column:auto}
+ .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trio b{font-size:24px}
+ .chiffres b{font-size:42px}
+ .nav{gap:4px 16px;font-size:14px}
+ .hero .wrap{padding-top:36px;padding-bottom:48px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.apercu{flex:1 1 440px;min-width:0;max-width:520px;background:var(--creme);color:var(--vert);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.2deg);align-self:center}
+.apercu .t{background:var(--vert);padding:26px 28px 0;border-bottom:1px solid #2E5247}
+.apercu .t .k{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:700}
+.apercu .t b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:40px;color:var(--creme);margin-top:6px}
+.apercu .t .d{display:flex;justify-content:space-between;border-top:1px solid #2E5247;margin-top:18px;padding:11px 0 13px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--creme)}
+.apercu .t .d span:last-child{color:var(--or)}
+.apercu .pills{background:var(--vert2);padding:10px 28px;display:flex;flex-wrap:wrap;gap:6px}
+.apercu .pills span{border:1px solid #2E5247;border-radius:20px;padding:3px 10px;font-size:11px;color:var(--creme)}
+.apercu .c{padding:22px 28px 26px}
+.apercu .c .k{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--or-txt)}
+.apercu .ligne{display:flex;gap:16px;margin-top:12px}
+.apercu .date{flex:0 0 78px;background:var(--vert);color:var(--creme);text-align:center;padding:12px 4px;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1}
+.apercu .date small{display:block;font-family:'Public Sans',Arial;font-size:9px;letter-spacing:1.5px;color:var(--or);font-weight:700;margin-top:6px}
+.apercu h4{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}
+.apercu .ap-une{background:var(--sarcelle);color:var(--creme);padding:16px 18px;margin-top:16px}
+.apercu .ap-une small{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#F2D9A0}
+.apercu .ap-une div{font-family:Fraunces,Georgia,serif;font-size:19px;margin-top:4px}
+.hero form{margin-top:34px;max-width:520px}
+.hero .champ{display:flex;flex-wrap:wrap;gap:10px}
+.hero input{flex:1 1 240px;min-width:0;font:inherit;font-size:16px;padding:16px;border:0;background:var(--creme);color:var(--vert)}
+.hero .rgpd{font-size:13px;color:var(--clair);margin:12px 0 0}
+.hero .merci{display:none;margin-top:34px;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--or)}
+.rubriques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.rub{background:var(--papier);border:1px solid var(--filet);padding:28px 26px}
+.rub .n{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:26px;color:var(--or-txt)}
+.rub h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;margin:8px 0 0}
+.rub p{font-size:15px;line-height:1.6;color:#3E4F48;margin:10px 0 0}
+.rub.vert{background:var(--vert);color:var(--creme);border:0}.rub.vert p{color:var(--clair)}.rub.vert .n{color:var(--or)}
+.engagements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:2px solid var(--or);padding-top:30px}
+.engagements b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px}
+.engagements span{display:block;font-size:14px;line-height:1.55;color:var(--gris);margin-top:8px}
+@media (max-width:860px){.rubriques{grid-template-columns:repeat(2,minmax(0,1fr))}.engagements{grid-template-columns:repeat(2,minmax(0,1fr))}.apercu{transform:none}}
+@media (max-width:560px){.rubriques,.engagements{grid-template-columns:minmax(0,1fr)}.apercu .t b{font-size:32px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logotype">Pays d&rsquo;Omer</div>
-    <div class="filet-marque"></div>
-    <div class="signature">La lettre de l&rsquo;Audomarois</div>
-    <nav class="topnav">
-      <a href="/">Accueil</a>
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="/"><b>Pays d’Omer</b><span>L’Audomarois, vérifié</span></a>
+    <nav class="nav" aria-label="Navigation principale">
       <a href="/agenda.html">Agenda</a>
-      <a href="/aa_en_direct.html">L&rsquo;Aa en direct</a>
+      <a href="/aa_en_direct.html">L’Aa en direct</a>
       <a href="/services.html">Services</a>
       <a href="/commerces.html">Commerces</a>
       <a href="/radar.html">Radar</a>
       <a href="/blog.html">Journal</a>
       <a href="/quiz.html">Quiz</a>
     </nav>
-  </header>
-  <div class="filet-eau"></div>
-  <div class="nl-box" id="nl-box">
-    <div class="nl-kicker">Chaque vendredi, gratuit</div>
-    <div class="nl-titre">La lettre de l&rsquo;Audomarois</div>
-    <p class="nl-text">Chaque vendredi matin, dans votre boîte mail : les sorties du week-end et les rendez-vous de la semaine dans l&rsquo;Audomarois.</p>
-    <form class="nl-form" onsubmit="submitEmail(event)">
-      <input type="email" id="nl-email" placeholder="votre@email.fr" required>
-      <button type="submit" id="nl-btn">Je m&rsquo;abonne</button>
-    </form>
-    <p class="nl-rgpd">Votre adresse ne sert qu&rsquo;à l&rsquo;envoi de la lettre. Jamais partagée, désinscription en un clic dans chaque envoi.</p>
+    <a class="btn-or" href="#inscription">Recevoir la lettre</a>
   </div>
-  <p class="nl-merci" id="nl-merci" style="text-align:center">C&rsquo;est noté : première lettre vendredi matin.</p>
-  <footer>
-    <div class="filet-eau"></div>
-    <div class="signature">Pays d&rsquo;Omer &middot; La lettre de l&rsquo;Audomarois</div>
-    <div class="fnav">
-      <a href="/agenda.html">Agenda</a> ·
-      <a href="/aa_en_direct.html">L&rsquo;Aa en direct</a> ·
-      <a href="/services.html">Gardes &amp; services</a> ·
-      <a href="/commerces.html">Commerces</a> ·
-      <a href="/quiz.html">Quiz</a> ·
-      <a href="/mentions-legales.html">Mentions légales</a>
+</header>
+
+<div class="hero" id="inscription">
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="kicker" style="color:var(--or)">La lettre du vendredi · 7 h · gratuite</div>
+      <h1>Trois minutes pour savoir <em>ce qui compte chez vous.</em></h1>
+      <p>Chaque vendredi matin : le sujet local de la semaine, les sorties à ne pas manquer, les commerces qui ouvrent et les enquêtes publiques où donner votre avis. Pour les 53 communes du Pays de Saint-Omer.</p>
+      <form id="nl-box" onsubmit="submitEmail(event)">
+        <div class="champ">
+          <label for="nl-email" style="position:absolute;left:-9999px">Votre adresse e-mail</label>
+          <input type="email" id="nl-email" placeholder="prenom@exemple.fr" required autocomplete="email">
+          <button class="btn-or" type="submit" id="nl-btn" style="font-size:16px;padding:16px 26px">Je m’inscris</button>
+        </div>
+        <p class="rgpd">Votre adresse ne sert qu’à l’envoi de la lettre. Jamais partagée, désinscription en un clic dans chaque envoi.</p>
+      </form>
+      <div class="merci" id="nl-merci">C’est noté. Première lettre vendredi, 7 h.</div>
     </div>
-  </footer>
+    <div class="apercu" aria-hidden="true">
+      <div class="t"><span class="k">● La lettre du vendredi</span><b>Pays d’Omer</b><div class="d"><span>Vendredi 25 décembre 2026</span><span>7 h · 3 min</span></div></div>
+      <div class="pills"><span>L’eau change de main</span><span>Vos sorties : 8 idées</span><span>Donnez votre avis</span></div>
+      <div class="c">
+        <div class="k">Le sujet de la semaine</div>
+        <div class="ligne"><div class="date">1<sup style="font-size:14px">er</sup><small>JANVIER</small></div><h4>L’eau du robinet de toute l’agglo passe à un seul gestionnaire</h4></div>
+        <div class="ap-une"><small>À la une · jusqu’au 30 déc.</small><div>Festivités de Noël à Saint-Omer</div></div>
+      </div>
+    </div>
+  </div>
 </div>
+
+<main>
+<section class="wrap">
+  <div class="entete"><div><div class="kicker">Au sommaire chaque vendredi</div><h2 class="titre">Ce que vous recevez</h2></div><p>Des faits locaux, datés et sourcés. Pas de météo ni de publicité : seulement ce qui change quelque chose pour vous.</p></div>
+  <div class="rubriques">
+    <div class="rub vert"><div class="n">À la une</div><h3>Le sujet de la semaine</h3><p>Une décision, des travaux, un tarif, un service : ce qui se passe, ce que ça change pour vous, et le lien vers la source.</p></div>
+    <div class="rub"><div class="n">01</div><h3>Vos sorties</h3><p>Une sortie à la une, des idées avec les enfants selon leur âge, et les expositions qui ferment bientôt, avec le compte à rebours.</p></div>
+    <div class="rub"><div class="n">02</div><h3>Ça bouge</h3><p>Les commerces qui ouvrent ou changent de propriétaire près de chez vous, sous leur nom d’enseigne.</p></div>
+    <div class="rub"><div class="n">03</div><h3>À vous de donner votre avis</h3><p>Les enquêtes publiques ouvertes dans l’agglo, expliquées simplement, avec le lien pour participer.</p></div>
+    <div class="rub"><div class="n">Le chiffre</div><h3>Le chiffre de la semaine</h3><p>Un nombre qui dit quelque chose de votre commune, comme le prix médian d’une maison vendue l’an dernier.</p></div>
+    <div class="rub"><div class="n">Quand l’Aa monte</div><h3>L’alerte rivière</h3><p>Si l’Aa monte nettement ou passe en vigilance, la lettre vous le dit, avec le lien pour suivre le niveau en direct.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="engagements">
+    <div><b>7 h, chaque vendredi</b><span>Une lettre courte, lue en trois minutes avant de partir.</span></div>
+    <div><b>Sources citées</b><span>Office de tourisme, Capso, mairies, Bodacc, données de l’État : chaque rubrique dit d’où elle vient.</span></div>
+    <div><b>Éditée par Thomas Valentin</b><span>Assemblée automatiquement à partir de sources publiques ; il valide le sujet de la semaine avant l’envoi. Une erreur ? Répondez au message.</span></div>
+    <div><b>Gratuite, sans pub</b><span>Votre adresse ne sert qu’à l’envoi. Désinscription en un clic.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div style="font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--creme)">Pays d’Omer</div><div style="font-size:14px;margin-top:8px;max-width:360px;line-height:1.6">Média de l’Audomarois assemblé à partir de sources publiques, édité par Thomas Valentin.</div></div>
+    <nav aria-label="Pied de page">
+      <a href="/agenda.html">Agenda</a><a href="/aa_en_direct.html">L’Aa en direct</a>
+      <a href="/services.html">Gardes et services</a><a href="/commerces.html">Commerces</a>
+      <a href="/communes.html">Les 53 communes</a><a href="/mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+  </footer>
+
 <script>
 const WEBHOOK = "https://hook.eu1.make.com/b01dyy5stb8wdq8k6syxxv1m9y7sn3to";
 function submitEmail(ev){
