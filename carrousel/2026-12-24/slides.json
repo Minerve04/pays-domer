@@ -1,0 +1,174 @@
+{
+ "rubrique": "L'Audomarois en chiffres",
+ "slides": [
+  {
+   "type": "cover",
+   "numero": "9",
+   "serie": "Série · 2026, la rétro",
+   "kicker": "Le jeu du jeudi · répondez en commentaire",
+   "titre": "28, 38 ou 48 % ?",
+   "titleSize": 104,
+   "sousTitre": "d'abstention à Saint‑Omer en mars",
+   "teasers": [
+    {
+     "n": "A",
+     "l": "28 % d'abstention"
+    },
+    {
+     "n": "B",
+     "l": "38 % d'abstention"
+    },
+    {
+     "n": "C",
+     "l": "48 % d'abstention"
+    }
+   ]
+  },
+  {
+   "type": "kpi",
+   "fond": "marine",
+   "surtitre": "La réponse : C",
+   "chiffre": "48,5 %",
+   "unite": "d'abstention",
+   "reperes": [
+    {
+     "n": "8 768",
+     "l": "inscrits à Saint-Omer, 4 519 votants"
+    },
+    {
+     "n": "33",
+     "l": "sièges du conseil municipal pourvus dès le premier tour"
+    }
+   ],
+   "texte": "François Decoster est réélu dès le premier tour, avec 72,1 % des suffrages exprimés face à Gwenaële Sorreau. **Près d'un inscrit sur deux n'a pas voté.**",
+   "source": "Source : Ministère de l'Intérieur, résultats des élections municipales 2026, Saint-Omer",
+   "taille": 200
+  },
+  {
+   "type": "teal",
+   "surtitre": "Arc, l'année de la reprise",
+   "chiffre": "721",
+   "unite": "postes supprimés",
+   "accroche": "Redressement judiciaire le 7 janvier, cession à Timothée Durand le 20 mars : le premier employeur du territoire change de mains.",
+   "reperes": [
+    {
+     "n": "3 501",
+     "l": "salariés début 2026, selon la réponse ministérielle du 26 mai"
+    },
+    {
+     "n": "9 mars",
+     "l": "accord sur le plan social, validé par la DREETS le 30 mars"
+    }
+   ],
+   "source": "Sources : réponse ministérielle, JO du 26 mai 2026 · La Gazette Nord-Pas-de-Calais, 13 mars 2026"
+  },
+  {
+   "type": "stats",
+   "surtitre": "Brasserie de Saint-Omer, 1866-2026",
+   "chiffre": "160",
+   "unite": "ans de brassage\nà Saint-Omer",
+   "stats": [
+    {
+     "n": "1986",
+     "l": "reprise par André Pecqueur, ≈ 50 salariés"
+    },
+    {
+     "n": "800",
+     "l": "salariés dans le groupe"
+    },
+    {
+     "n": "5,5 M",
+     "l": "d'hectolitres par an"
+    },
+    {
+     "n": "≈ 100",
+     "l": "camions par jour vers le Royaume-Uni"
+    }
+   ],
+   "texte": "Reprise en dépôt de bilan en 1986, la brasserie est devenue **le premier groupe brassicole familial et indépendant de France.**",
+   "source": "Source : La Gazette Nord-Pas-de-Calais, 28 mai 2026"
+  },
+  {
+   "type": "bars",
+   "surtitre": "Les déchets, l'année du changement",
+   "chiffre": "22 160",
+   "taille": 180,
+   "unite": "tonnes",
+   "sousUnite": "d'ordures ménagères en 2025",
+   "barres": [
+    {
+     "l": "Ordures ménagères",
+     "pct": 1,
+     "v": "22 160 t",
+     "fort": true
+    },
+    {
+     "l": "Verre",
+     "pct": 0.24,
+     "v": "5 400 t"
+    },
+    {
+     "l": "Papiers-cartons",
+     "pct": 0.12,
+     "v": "2 690 t"
+    },
+    {
+     "l": "Emballages",
+     "pct": 0.12,
+     "v": "2 670 t"
+    }
+   ],
+   "texte": "1 087 tonnes de refus de tri en 2025. **Depuis le 1er janvier 2026, la tarification incitative s'applique aux 53 communes.**",
+   "source": "Source : CAPSO, rapport d'activités 2025, mai 2026"
+  },
+  {
+   "type": "cards",
+   "surtitre": "Deux repères officiels de 2026",
+   "cartes": [
+    {
+     "kicker": "Population légale",
+     "chiffre": "−0,2 %",
+     "unite": "par an dans l'agglomération, 2017-2023",
+     "n2": "14 382",
+     "l2": "habitants\nà Saint-Omer (2023)"
+    },
+    {
+     "kicker": "Pays d'art et d'histoire",
+     "chiffre": "53",
+     "unite": "communes labellisées en 2026",
+     "n2": "32",
+     "l2": "communes au label\nde 2014"
+    }
+   ],
+   "texte": "Les populations de référence 2023 sont en vigueur depuis le 1er janvier 2026. **Le label du ministère de la Culture s'étend cette année à toute l'agglomération.**",
+   "source": "Sources : INSEE, populations légales 2023 · VPAH Hauts-de-France, rendez-vous 2026 · CAPSO"
+  },
+  {
+   "type": "sources",
+   "titre": "Chaque chiffre\na une source.",
+   "sources": [
+    {
+     "n": "02",
+     "t": "Ministère de l'Intérieur, résultats des élections municipales 2026, commune de Saint-Omer, 1er tour du 15 mars 2026"
+    },
+    {
+     "n": "03",
+     "t": "Réponse ministérielle à la question écrite nº 13315, JO du 26 mai 2026 · La Gazette Nord-Pas-de-Calais, 13 mars 2026 · La Clé Publique, 16 mai 2026"
+    },
+    {
+     "n": "04",
+     "t": "La Gazette Nord-Pas-de-Calais, « Brasserie de Saint-Omer : l'indépendance comme moteur de croissance », 28 mai 2026"
+    },
+    {
+     "n": "05",
+     "t": "Communauté d'agglomération du Pays de Saint-Omer, rapport d'activités 2025, chiffres clés déchets, mai 2026"
+    },
+    {
+     "n": "06",
+     "t": "INSEE, populations de référence 2023 en vigueur au 1er janvier 2026 · Villes et Pays d'art et d'histoire Hauts-de-France, rendez-vous avril-août 2026 · CAPSO, 53 communes"
+    }
+   ],
+   "prochain": "L'Audomarois en chiffres : la démographie"
+  }
+ ]
+}
