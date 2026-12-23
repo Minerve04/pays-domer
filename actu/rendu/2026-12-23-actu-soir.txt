@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Wednesday 23 December
+titre: Le pont vert de Saint-Omer rouvre avant les fêtes
+chapo: Le pont vert de Saint-Omer rouvre à la circulation avant les fêtes après la fin des travaux de réfection.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Th%C3%A9%C3%A2tre_La_Barcarolle_%28Le_Moulin_%C3%A0_Caf%C3%A9%29_de_Saint-Omer.jpg/1280px-Th%C3%A9%C3%A2tre_La_Barcarolle_%28Le_Moulin_%C3%A0_Caf%C3%A9%29_de_Saint-Omer.jpg
+credit: Photo d'illustration (le Moulin à café (théâtre La Barcarolle), à Saint-Omer) : JackyM59 / Wikimedia Commons (CC BY-SA 4.0)
+source: Delta FM
+---
+SAINT-OMER
