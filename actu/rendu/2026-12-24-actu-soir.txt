@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Thursday 24 December
+titre: Financement Veolia pour l'usine d'Aire-sur-la-Lys
+chapo: Veolia obtient 120 millions d'euros pour financer la modernisation de son usine d'Aire-sur-la-Lys.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Noord-Frankrijk_Aire-Sur-La-Lys_Place_des_beguines_-_356495_-_onroerenderfgoed.jpg/1280px-Noord-Frankrijk_Aire-Sur-La-Lys_Place_des_beguines_-_356495_-_onroerenderfgoed.jpg
+credit: Photo d'illustration (la place des Béguines, à Aire-sur-la-Lys) : Charlier, Georges / Wikimedia Commons (CC BY 4.0)
+source: Le Journal des Entreprises
+---
+AIRE-SUR-LA-LYS
