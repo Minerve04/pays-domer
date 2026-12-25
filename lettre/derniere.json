@@ -1,5 +1,5 @@
 {
- "fabrication": "2026-12-18T11:12:55.790Z",
+ "fabrication": "2026-12-25T09:07:51.097Z",
  "agenda": [
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-parcours-de-visite-du-musee-sandelin-saint-omer-fr-3946094/",
@@ -8,22 +8,6 @@
    "d2": "2026-12-31",
    "c": "Saint-Omer",
    "l": "Musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/animation-press-start-saint-omer-fr-5512062/",
-   "t": "ANIMATION | Press Start",
-   "d1": "2026-01-02",
-   "d2": "2026-12-22",
-   "c": "Saint-Omer",
-   "l": "Bibliothèque d'Agglomération du Pays de Saint-Omer - 40 Rue Gambetta (accès rue du lycée)"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/cafe-polyglotte-de-saint-omer-saint-omer-fr-4196018/",
-   "t": "Café polyglotte de Saint-Omer",
-   "d1": "2026-01-06",
-   "d2": "2026-12-29",
-   "c": "Saint-Omer",
-   "l": "Café de France ou Le Dream's - Place Victor Hugo ou 2rue du Minck"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-genie-du-vivant-reinventer-demain-au-musee-sandelin-saint-omer-fr-6317055/",
@@ -40,22 +24,6 @@
    "d2": "2026-12-31",
    "c": "Wizernes",
    "l": "La Coupole - Rue A. Clabaux"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/famille-dans-le-creux-de-mon-oreille-0-3-ans-saint-omer-fr-6796958/",
-   "t": "FAMILLE | \"Dans le creux de mon oreille\" (0-3 ans)",
-   "d1": "2026-09-23",
-   "d2": "2027-01-09",
-   "c": "Saint-Omer",
-   "l": "Bibliothèque d'Agglomération du Pays de Saint-Omer - 40 Rue Gambetta (accès rue du lycée)"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-pausart-rdv-micro-folie-des-8-ans-saint-omer-fr-5512066/",
-   "t": "ATELIER | \"Paus'Art\" rdv Micro-Folie (dès 8 ans)",
-   "d1": "2026-09-26",
-   "d2": "2027-01-20",
-   "c": "Saint-Omer",
-   "l": "Bibliothèque d'Agglomération du Pays de Saint-Omer - 40 Rue Gambetta (accès rue du lycée)"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-balade-en-bateau-traditionnel-dans-le-marais-audomarois-saint-martin-au-laert-fr-5310211/",
@@ -114,38 +82,6 @@
    "l": "La Coupole - Rue A. Clabaux"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-les-ateliers-de-la-station-a-aire-sur-la-lys-aire-sur-la-lys-fr-5560900/",
-   "t": "ATELIER | Les ateliers de La Station à Aire-sur-la-Lys",
-   "d1": "2026-12-01",
-   "d2": "2026-12-22",
-   "c": "Aire-sur-la-Lys",
-   "l": "Aire-sur-la-Lys"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/collecte-de-jouets-a-aire-sur-la-lys-aire-sur-la-lys-fr-6939566/",
-   "t": "Collecte de jouets à Aire-sur-la-Lys",
-   "d1": "2026-12-01",
-   "d2": "2026-12-24",
-   "c": "Aire-sur-la-Lys",
-   "l": "Bureau d'Information Touristique - Le Bailliage - Grand-Place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-les-ateliers-de-la-station-a-therouanne-therouanne-fr-5563138/",
-   "t": "ATELIER | Les ateliers de la Station à Thérouanne",
-   "d1": "2026-12-04",
-   "d2": "2026-12-18",
-   "c": "Thérouanne",
-   "l": "Maison de la Morinie - Place de la Morinie"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/train-touristique-trains-de-la-magie-de-noel-complet-arques-fr-6885578/",
-   "t": "TRAIN TOURISTIQUE | Trains de la Magie de Noël [COMPLET]",
-   "d1": "2026-12-05",
-   "d2": "2026-12-20",
-   "c": "Arques",
-   "l": "Chemin de Fer Touristique - Gare d'Arques  - Accès petite vitesse"
-  },
-  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-aket-kubic-nos-reves-dados-au-coeur-des-cultures-urbaines-des-annees-90-saint-omer-fr-6848832/",
    "t": "EXPO | Aket Kubic \"Nos rêves d'ados\", au coeur des Cultures Urbaines des années 90",
    "d1": "2026-12-10",
@@ -154,1103 +90,287 @@
    "l": "Chapelle des Jésuites - Rue du Lycée"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-darques-arques-fr-5272878/",
-   "t": "Marché de Noël d'Arques",
-   "d1": "2026-12-11",
-   "d2": "2026-12-20",
-   "c": "Arques",
-   "l": "Place Roger Salengro"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/un-noel-au-clos-de-lange-eperlecques-fr-6864771/",
-   "t": "Un Noël au Clos de l'Ange",
-   "d1": "2026-12-11",
-   "d2": "2026-12-20",
-   "c": "Éperlecques",
-   "l": "Le Clos de l'Ange - 52 Rue de Bleue Maison"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/cine-de-noel-asterix-le-royaume-de-nubie-fauquembergues-fr-6939565/",
-   "t": "CINÉ DE NOËL | \"Astérix le royaume de Nubie\"",
-   "d1": "2026-12-18",
-   "d2": "2026-12-18",
-   "c": "Fauquembergues",
-   "l": "Enerlya - 30 avenue Roland Huguet"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-chansons-pour-passer-lhiver-fauquembergues-fr-6939577/",
-   "t": "CONCERT | Chansons pour passer l'hiver",
-   "d1": "2026-12-18",
-   "d2": "2026-12-18",
-   "c": "Fauquembergues",
-   "l": "Auberge de l’arc en ciel - 22 Rue de Fruges"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-concert-de-noel-avec-la-chorale-les-baladins-saint-martin-au-laert-fr-6958180/",
-   "t": "CONCERT | Concert de Noël avec la chorale Les Baladins",
-   "d1": "2026-12-18",
-   "d2": "2026-12-18",
-   "c": "Saint-Martin-au-Laërt",
-   "l": "église Saint-Martin"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/evenement-salon-des-createurs-saint-omer-fr-6939575/",
-   "t": "EVENEMENT | Salon des Créateurs",
-   "d1": "2026-12-18",
-   "d2": "2026-12-23",
-   "c": "Saint-Omer",
-   "l": "Moulin à Café - Place Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/festivites-village-de-noel-artisans-et-createurs-a-saint-omer-saint-omer-fr-6167519/",
-   "t": "FESTIVITÉS | Village de Noël artisans et créateurs à Saint-Omer",
-   "d1": "2026-12-18",
-   "d2": "2026-12-24",
-   "c": "Saint-Omer",
-   "l": "Place du Maréchal Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-du-lycee-sainte-marie-daire-sur-la-lys-aire-sur-la-lys-fr-6947082/",
-   "t": "Marché de Noël du Lycée Sainte-Marie d'Aire-sur-la-Lys",
-   "d1": "2026-12-18",
-   "d2": "2026-12-18",
-   "c": "Aire-sur-la-Lys",
-   "l": "Lycée Sainte-Marie - 52, Rue d'Isbergues"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/rando-randonnee-de-11-km-ce-vendredi-a-moringhem-saint-omer-fr-6853303/",
-   "t": "RANDO | Randonnée de 11 km ce vendredi à Moringhem",
-   "d1": "2026-12-18",
-   "d2": "2026-12-18",
-   "c": "Saint-Omer",
-   "l": "Parking de la Maison des Associations - Allée des glacis"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/animation-defile-de-tracteurs-illumines-a-therouanne-therouanne-fr-6889815/",
-   "t": "ANIMATION | Défilé de tracteurs illuminés à Thérouanne",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Thérouanne",
-   "l": "Parking de la Salle des Fêtes"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-sur-les-traces-du-pere-noel-3-6-ans-saint-omer-fr-6913798/",
-   "t": "ATELIER | Sur les traces du Père Noël (3-6 ans)",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Saint-Omer",
-   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-photo-balade-argentique-saint-omer-fr-6966505/",
-   "t": "ATELIER PHOTO | Balade argentique",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Saint-Omer",
-   "l": "Rendez-vous Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-chansons-pour-les-tout-petits-saint-omer-fr-6939568/",
-   "t": "CONCERT | Chansons pour les tout petits",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Saint-Omer",
-   "l": "Le Moulin à Café - Place Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-chansons-pour-passer-lhiver-saint-omer-fr-6939569/",
-   "t": "CONCERT | Chansons pour passer l'hiver",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Saint-Omer",
-   "l": "Le Moulin à Café - Place Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-blendecques-blendecques-fr-5262651/",
-   "t": "Marché de Noël de Blendecques",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Blendecques",
-   "l": "Parking du Football"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-la-residence-saint-jean-saint-omer-fr-6956298/",
-   "t": "Marché de Noël de la Résidence Saint-Jean",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Saint-Omer",
-   "l": "Résidence Saint-Jean"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-vaudringhem-vaudringhem-fr-6867118/",
-   "t": "Marché de Noël de Vaudringhem",
-   "d1": "2026-12-19",
-   "d2": "2026-12-19",
-   "c": "Vaudringhem",
-   "l": "Châpiteau et cour de l'école - Derrière la Mairie"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/portes-ouvertes-portes-ouvertes-de-noel-aire-sur-la-lys-fr-6930960/",
-   "t": "PORTES OUVERTES | Portes ouvertes de Noël",
-   "d1": "2026-12-19",
-   "d2": "2026-12-20",
-   "c": "Aire-sur-la-Lys",
-   "l": "CréAtelier des PaPillons - 3 Grand place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-concert-de-noel-par-le-choeur-de-notre-dame-saint-omer-fr-6893330/",
-   "t": "CONCERT | Concert de Noël par le Choeur de Notre-Dame",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-gospel-for-life-tribute-to-celine-dion-saint-omer-fr-6841769/",
+   "t": "CONCERT | \"Gospel for Life\" tribute to Céline Dion",
+   "d1": "2026-12-27",
+   "d2": "2026-12-27",
    "c": "Saint-Omer",
    "l": "Cathédrale Notre-Dame - Enclos Notre Dame"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/fete-de-noel-au-chateau-du-gros-tison-thiembronne-fr-6923178/",
-   "t": "Fête de Noël au Château du Gros Tison",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
-   "c": "Thiembronne",
-   "l": "Château du Gros Tison - 3 Rue du Gros Tison"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/marche-de-noel-de-rebergues-rebergues-fr-6114732/",
-   "t": "Marché de Noël de Rebergues",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
-   "c": "Rebergues",
-   "l": "Salle des Fêtes"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/rando-randonnee-de-1152-km-ce-dimanche-a-wardrecques-saint-omer-fr-6895480/",
-   "t": "RANDO | Randonnée de 11,52 km ce dimanche à Wardrecques",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
-   "c": "Saint-Omer",
-   "l": "Parking de la Maison des Associations - Allée des glacis"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/rdv-de-la-comtesse-noel-au-18e-siecle-des-8-ans-saint-omer-fr-6144714/",
-   "t": "RDV de la Comtesse | \"Noël au 18e siècle\" (dès 8 ans)",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
-   "c": "Saint-Omer",
-   "l": "Musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/saison-merveilleuse-magie-et-enchantement-aux-passages-merveilleux-tout-public-saint-omer-fr-6861827/",
-   "t": "SAISON MERVEILLEUSE | \"Magie et enchantement\" aux Passages Merveilleux (tout public)",
-   "d1": "2026-12-20",
-   "d2": "2026-12-20",
-   "c": "Saint-Omer",
-   "l": "Jardin de l'Office de tourisme  -  Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-mon-beau-sapin-3-10-ans-saint-omer-fr-6928117/",
-   "t": "ATELIER | Mon beau sapin (3-10 ans)",
-   "d1": "2026-12-21",
-   "d2": "2026-12-28",
-   "c": "Saint-Omer",
-   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-de-noel-a-therouanne-therouanne-fr-6947080/",
-   "t": "Concert de Noël à Thérouanne",
-   "d1": "2026-12-21",
-   "d2": "2026-12-21",
-   "c": "Thérouanne",
-   "l": "Eglise de Thérouanne"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/conte-de-noel-pagaille-sur-les-rails-a-enerlya-fauquembergues-fr-6817444/",
-   "t": "CONTE DE NOËL | \"Pagaille sur les rails\" à Enerlya",
-   "d1": "2026-12-21",
-   "d2": "2026-12-21",
-   "c": "Fauquembergues",
-   "l": "Enerlya - 30 avenue Roland Huguet"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-atelier-de-noel-aire-sur-la-lys-fr-6930959/",
-   "t": "ATELIER | Atelier de Noël",
-   "d1": "2026-12-22",
-   "d2": "2026-12-23",
-   "c": "Aire-sur-la-Lys",
-   "l": "CréAtelier des PaPillons - 3 Grand place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-ciel-de-noel-6-10-ans-wizernes-fr-6939574/",
-   "t": "ATELIER | Ciel de Noël (6-10 ans)",
-   "d1": "2026-12-22",
-   "d2": "2026-12-22",
-   "c": "Wizernes",
-   "l": "La Coupole, Centre d'Histoire - Rue A. Clabaux"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lhiver-et-les-oiseaux-3-10-ans-saint-omer-fr-6928118/",
-   "t": "ATELIER | L'hiver et les oiseaux (3-10 ans)",
-   "d1": "2026-12-22",
-   "d2": "2026-12-29",
-   "c": "Saint-Omer",
-   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-enluminure-de-noel-des-6-ans-saint-omer-fr-6908114/",
-   "t": "ATELIER | Enluminure de Noël (dès 6 ans)",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/experience-visuelle-projection-du-film-le-pole-express-saint-omer-fr-6913796/",
+   "t": "EXPERIENCE VISUELLE | Projection du film \"Le Pôle express\"",
+   "d1": "2026-12-27",
+   "d2": "2026-12-27",
    "c": "Saint-Omer",
    "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lart-de-recycler-pour-offrir-3-10-ans-saint-omer-fr-6928120/",
-   "t": "ATELIER | L'art de recycler pour offrir (3-10 ans)",
-   "d1": "2026-12-23",
-   "d2": "2026-12-30",
-   "c": "Saint-Omer",
-   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/les-grands-bouts-dchou-en-musique-au-musee-3-5-ans-saint-omer-fr-6920170/",
-   "t": "LES GRANDS BOUTS D'CHOU | En musique au musée (3-5 ans)",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-famille-loisirs-fetes-et-spectacles-des-8-ans-saint-omer-fr-6920171/",
+   "t": "VISITE FAMILLE | Loisirs, fêtes et spectacles (dès 8 ans)",
+   "d1": "2026-12-27",
+   "d2": "2026-12-27",
    "c": "Saint-Omer",
    "l": "musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/spectacle-le-gardien-de-la-magie-de-noel-longuenesse-fr-6944958/",
-   "t": "SPECTACLE | Le Gardien de la magie de Noël",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
-   "c": "Longuenesse",
-   "l": "Salle des Fêtes"
   }
  ],
  "immo": {
-  "commune": "Aire-sur-la-Lys",
-  "slug": "aire-sur-la-lys",
+  "commune": "Thérouanne",
+  "slug": "therouanne",
   "an": 2025,
-  "fin": "2025-12-30",
+  "fin": "2025-12-23",
   "maisons": {
-   "n": 92,
-   "prix": 127500,
-   "m2": 1486.3636363636365
+   "n": 9,
+   "prix": 160000,
+   "m2": 1416.6666666666667
   },
   "apparts": {
-   "n": 7,
-   "prix": 71000,
-   "m2": 1052.6315789473683
+   "n": 0,
+   "prix": 0,
+   "m2": 0
   }
- },
- "palmares": {
-  "an": 2025,
-  "communes": [
-   {
-    "nom": "Thérouanne",
-    "slug": "therouanne",
-    "pop": 1165,
-    "n": 9,
-    "prix": 160000,
-    "m2": 1416.6666666666667
-   },
-   {
-    "nom": "Wizernes",
-    "slug": "wizernes",
-    "pop": 3361,
-    "n": 31,
-    "prix": 153300,
-    "m2": 1707.2727272727273
-   },
-   {
-    "nom": "Éperlecques",
-    "slug": "eperlecques",
-    "pop": 3790,
-    "n": 25,
-    "prix": 163000,
-    "m2": 1765
-   },
-   {
-    "nom": "Blendecques",
-    "slug": "blendecques",
-    "pop": 5077,
-    "n": 71,
-    "prix": 126500,
-    "m2": 1413.0434782608695
-   },
-   {
-    "nom": "Aire-sur-la-Lys",
-    "slug": "aire-sur-la-lys",
-    "pop": 9856,
-    "n": 92,
-    "prix": 127500,
-    "m2": 1486.3636363636365
-   },
-   {
-    "nom": "Arques",
-    "slug": "arques",
-    "pop": 9547,
-    "n": 102,
-    "prix": 133500,
-    "m2": 1614.1439205955335
-   },
-   {
-    "nom": "Fauquembergues",
-    "slug": "fauquembergues",
-    "pop": 949,
-    "n": 6,
-    "prix": 105700,
-    "m2": 1115.5563743551952
-   },
-   {
-    "nom": "Clairmarais",
-    "slug": "clairmarais",
-    "pop": 601,
-    "n": 3,
-    "prix": 212000,
-    "m2": 1927.2727272727273
-   },
-   {
-    "nom": "Saint-Martin-lez-Tatinghem",
-    "slug": "saint-martin-lez-tatinghem",
-    "pop": 5992,
-    "n": 44,
-    "prix": 153000,
-    "m2": 1814.2705958971019
-   },
-   {
-    "nom": "Longuenesse",
-    "slug": "longuenesse",
-    "pop": 11039,
-    "n": 81,
-    "prix": 145000,
-    "m2": 1637.7777777777778
-   },
-   {
-    "nom": "Saint-Omer",
-    "slug": "saint-omer",
-    "pop": 14954,
-    "n": 101,
-    "prix": 130000,
-    "m2": 1428.5714285714287
-   },
-   {
-    "nom": "Fléchin",
-    "slug": "flechin",
-    "pop": 476,
-    "n": 4,
-    "prix": 117500,
-    "m2": 970.7056475284725
-   },
-   {
-    "nom": "Saint-Martin-d'Hardinghem",
-    "slug": "saint-martin-d-hardinghem",
-    "pop": 270,
-    "n": 4,
-    "prix": 115130,
-    "m2": 1269.672131147541
-   },
-   {
-    "nom": "Nort-Leulinghem",
-    "slug": "nort-leulinghem",
-    "pop": 265,
-    "n": 3,
-    "prix": 140000,
-    "m2": 1272.7272727272727
-   },
-   {
-    "nom": "Serques",
-    "slug": "serques",
-    "pop": 1235,
-    "n": 6,
-    "prix": 113000,
-    "m2": 1847.9554865424432
-   },
-   {
-    "nom": "Febvin-Palfart",
-    "slug": "febvin-palfart",
-    "pop": 607,
-    "n": 4,
-    "prix": 153090,
-    "m2": 1383.77694470478
-   },
-   {
-    "nom": "Moringhem",
-    "slug": "moringhem",
-    "pop": 569,
-    "n": 6,
-    "prix": 214000,
-    "m2": 1558.7822671156005
-   },
-   {
-    "nom": "Avroult",
-    "slug": "avroult",
-    "pop": 543,
-    "n": 4,
-    "prix": 139150,
-    "m2": 1366.5279162512463
-   },
-   {
-    "nom": "Zouafques",
-    "slug": "zouafques",
-    "pop": 599,
-    "n": 3,
-    "prix": 259000,
-    "m2": 1833.3333333333333
-   },
-   {
-    "nom": "Mentque-Nortbécourt",
-    "slug": "mentque-nortbecourt",
-    "pop": 664,
-    "n": 5,
-    "prix": 209000,
-    "m2": 1615.3846153846155
-   },
-   {
-    "nom": "Erny-Saint-Julien",
-    "slug": "erny-saint-julien",
-    "pop": 340,
-    "n": 0,
-    "prix": 0,
-    "m2": 0
-   },
-   {
-    "nom": "Heuringhem",
-    "slug": "heuringhem",
-    "pop": 1430,
-    "n": 6,
-    "prix": 167420,
-    "m2": 1658.1632653061224
-   },
-   {
-    "nom": "Dennebrœucq",
-    "slug": "dennebroeucq",
-    "pop": 393,
-    "n": 0,
-    "prix": 0,
-    "m2": 0
-   },
-   {
-    "nom": "Wardrecques",
-    "slug": "wardrecques",
-    "pop": 1345,
-    "n": 5,
-    "prix": 205500,
-    "m2": 1461.497005988024
-   },
-   {
-    "nom": "Campagne-lès-Wardrecques",
-    "slug": "campagne-les-wardrecques",
-    "pop": 1329,
-    "n": 4,
-    "prix": 271400,
-    "m2": 1970.7646176911544
-   },
-   {
-    "nom": "Tilques",
-    "slug": "tilques",
-    "pop": 1106,
-    "n": 8,
-    "prix": 130375,
-    "m2": 1469.6344574663158
-   },
-   {
-    "nom": "Racquinghem",
-    "slug": "racquinghem",
-    "pop": 2284,
-    "n": 21,
-    "prix": 149000,
-    "m2": 1500
-   },
-   {
-    "nom": "Coyecques",
-    "slug": "coyecques",
-    "pop": 605,
-    "n": 5,
-    "prix": 114100,
-    "m2": 1342.3529411764705
-   },
-   {
-    "nom": "Bayenghem-lès-Éperlecques",
-    "slug": "bayenghem-les-eperlecques",
-    "pop": 1036,
-    "n": 4,
-    "prix": 152400,
-    "m2": 1404.4871794871797
-   },
-   {
-    "nom": "Quiestède",
-    "slug": "quiestede",
-    "pop": 679,
-    "n": 3,
-    "prix": 155000,
-    "m2": 1987.179487179487
-   },
-   {
-    "nom": "Moulle",
-    "slug": "moulle",
-    "pop": 1194,
-    "n": 3,
-    "prix": 199500,
-    "m2": 2142.8571428571427
-   },
-   {
-    "nom": "Helfaut",
-    "slug": "helfaut",
-    "pop": 1752,
-    "n": 10,
-    "prix": 177900,
-    "m2": 1787.1391076115485
-   },
-   {
-    "nom": "Tournehem-sur-la-Hem",
-    "slug": "tournehem-sur-la-hem",
-    "pop": 1397,
-    "n": 4,
-    "prix": 121400,
-    "m2": 1454.2977528089887
-   },
-   {
-    "nom": "Nordausques",
-    "slug": "nordausques",
-    "pop": 1283,
-    "n": 8,
-    "prix": 164800,
-    "m2": 1893.8604353393087
-   },
-   {
-    "nom": "Houlle",
-    "slug": "houlle",
-    "pop": 1137,
-    "n": 9,
-    "prix": 167340,
-    "m2": 1902.34375
-   },
-   {
-    "nom": "Roquetoire",
-    "slug": "roquetoire",
-    "pop": 2016,
-    "n": 7,
-    "prix": 145000,
-    "m2": 1868.095238095238
-   },
-   {
-    "nom": "Delettes",
-    "slug": "delettes",
-    "pop": 1146,
-    "n": 5,
-    "prix": 214800,
-    "m2": 1518.348623853211
-   },
-   {
-    "nom": "Beaumetz-lès-Aire",
-    "slug": "beaumetz-les-aire",
-    "pop": 224,
-    "n": 3,
-    "prix": 73500,
-    "m2": 769.2307692307693
-   },
-   {
-    "nom": "Audincthun",
-    "slug": "audincthun",
-    "pop": 690,
-    "n": 2,
-    "prix": 166000,
-    "m2": 1562.2310057092666
-   },
-   {
-    "nom": "Mametz",
-    "slug": "mametz",
-    "pop": 2000,
-    "n": 9,
-    "prix": 90000,
-    "m2": 1052.6315789473683
-   },
-   {
-    "nom": "Bomy",
-    "slug": "bomy",
-    "pop": 630,
-    "n": 6,
-    "prix": 144800,
-    "m2": 1587.126762126762
-   },
-   {
-    "nom": "Renty",
-    "slug": "renty",
-    "pop": 608,
-    "n": 9,
-    "prix": 147000,
-    "m2": 1542.857142857143
-   },
-   {
-    "nom": "Saint-Augustin",
-    "slug": "saint-augustin",
-    "pop": 898,
-    "n": 4,
-    "prix": 215000,
-    "m2": 1768.8729399255717
-   },
-   {
-    "nom": "Merck-Saint-Liévin",
-    "slug": "merck-saint-lievin",
-    "pop": 661,
-    "n": 8,
-    "prix": 110000,
-    "m2": 1485.8597285067874
-   },
-   {
-    "nom": "Wittes",
-    "slug": "wittes",
-    "pop": 988,
-    "n": 5,
-    "prix": 187250,
-    "m2": 1720
-   },
-   {
-    "nom": "Laires",
-    "slug": "laires",
-    "pop": 368,
-    "n": 2,
-    "prix": 188850,
-    "m2": 1621.9184430027804
-   },
-   {
-    "nom": "Ecques",
-    "slug": "ecques",
-    "pop": 2226,
-    "n": 8,
-    "prix": 210660,
-    "m2": 2109.2672413793102
-   },
-   {
-    "nom": "Salperwick",
-    "slug": "salperwick",
-    "pop": 531,
-    "n": 3,
-    "prix": 20000,
-    "m2": 1000
-   },
-   {
-    "nom": "Bellinghem",
-    "slug": "bellinghem",
-    "pop": 1081,
-    "n": 6,
-    "prix": 199425,
-    "m2": 1960.9166666666665
-   },
-   {
-    "nom": "Hallines",
-    "slug": "hallines",
-    "pop": 1210,
-    "n": 9,
-    "prix": 141360,
-    "m2": 1646.341463414634
-   },
-   {
-    "nom": "Thiembronne",
-    "slug": "thiembronne",
-    "pop": 826,
-    "n": 9,
-    "prix": 72000,
-    "m2": 1018.5185185185185
-   },
-   {
-    "nom": "Enquin-lez-Guinegatte",
-    "slug": "enquin-lez-guinegatte",
-    "pop": 1618,
-    "n": 20,
-    "prix": 122500,
-    "m2": 1191.3934869631073
-   },
-   {
-    "nom": "Reclinghem",
-    "slug": "reclinghem",
-    "pop": 240,
-    "n": 3,
-    "prix": 80000,
-    "m2": 888.8888888888889
-   }
-  ]
- },
- "meteo": [
-  {
-   "d": "2026-12-18",
-   "code": 51,
-   "tmin": 8,
-   "tmax": 10.4,
-   "pluie": 80,
-   "rafales": 45
-  },
-  {
-   "d": "2026-12-19",
-   "code": 53,
-   "tmin": 7.7,
-   "tmax": 11,
-   "pluie": 100,
-   "rafales": 61.9
-  },
-  {
-   "d": "2026-12-20",
-   "code": 61,
-   "tmin": 7.3,
-   "tmax": 10.2,
-   "pluie": 72,
-   "rafales": 53.6
-  },
-  {
-   "d": "2026-12-21",
-   "code": 53,
-   "tmin": 6.3,
-   "tmax": 8.3,
-   "pluie": 79,
-   "rafales": 45.7
-  },
-  {
-   "d": "2026-12-22",
-   "code": 51,
-   "tmin": 4.2,
-   "tmax": 7.8,
-   "pluie": 61,
-   "rafales": 39.2
-  },
-  {
-   "d": "2026-12-23",
-   "code": 3,
-   "tmin": 4.9,
-   "tmax": 10.3,
-   "pluie": 27,
-   "rafales": 37.8
-  },
-  {
-   "d": "2026-12-24",
-   "code": 2,
-   "tmin": 6.8,
-   "tmax": 11.1,
-   "pluie": 20,
-   "rafales": 53.3
-  },
-  {
-   "d": "2026-12-25",
-   "code": 3,
-   "tmin": 5.1,
-   "tmax": 9.6,
-   "pluie": 11,
-   "rafales": 26.3
-  }
- ],
- "question": {
-  "tag": "20261218",
-  "q": {
-   "id": "q1",
-   "q": "Que voulez-vous lire en plus dans cette lettre ?",
-   "choix": [
-    "Les travaux et la circulation",
-    "Les offres d'emploi",
-    "Les bonnes tables"
-   ]
-  },
-  "actif": true,
-  "avant": null
- },
- "photo": {
-  "commune": "Aire-sur-la-Lys",
-  "titre": "Aire-sur-la-Lys.- Moulin le Comte 2022 (façade)",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Aire-sur-la-Lys.-_Moulin_le_Comte_2022_%28fa%C3%A7ade%29.jpg/1280px-Aire-sur-la-Lys.-_Moulin_le_Comte_2022_%28fa%C3%A7ade%29.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Aire-sur-la-Lys.-_Moulin_le_Comte_2022_(fa%C3%A7ade).jpg",
-  "auteur": "Pierre André Leclercq",
-  "licence": "CC BY-SA 4.0"
- },
- "carburant": {
-  "stations": 14,
-  "items": [
-   {
-    "nom": "Gazole",
-    "prix": 1.856,
-    "adresse": "1, rue des Madeleines",
-    "ville": "Saint-Omer",
-    "maj": "2026-12-18T00:01:00+00:00"
-   },
-   {
-    "nom": "SP95-E10",
-    "prix": 1.789,
-    "adresse": "1, rue des Madeleines",
-    "ville": "Saint-Omer",
-    "maj": "2026-12-18T00:01:00+00:00"
-   },
-   {
-    "nom": "SP98",
-    "prix": 1.909,
-    "adresse": "1, rue des Madeleines",
-    "ville": "Saint-Omer",
-    "maj": "2026-12-18T00:01:00+00:00"
-   }
-  ]
  },
  "aa": {
   "serie": [
-   509,
    514,
-   516,
-   518,
-   517,
-   517,
-   518,
-   522,
-   523,
-   522,
-   523,
-   523,
-   521,
-   520,
-   519,
-   520,
-   519,
-   518,
-   518,
-   518,
-   518,
-   518,
-   518,
-   516,
-   517,
-   516,
+   512,
+   513,
+   513,
    513,
    510,
+   510,
+   512,
    513,
-   514,
-   515,
-   514,
-   517,
-   516,
-   514,
-   516,
-   515,
-   516,
-   514,
+   510,
+   511,
+   510,
+   510,
+   512,
    511,
    512,
-   515,
+   511,
+   511,
    514,
-   515,
+   511,
+   507,
+   512,
+   510,
+   511,
+   509,
+   514,
+   511,
+   511,
+   512,
    517,
-   517,
+   518,
+   519,
+   519,
+   519,
    517,
    519,
+   517,
+   515,
+   518,
+   514,
+   514,
+   516,
+   515,
+   513,
+   513,
+   515,
+   515,
+   515,
+   516,
+   516,
+   514,
+   515,
+   511,
+   516,
+   515,
+   519,
+   516,
+   515,
+   515,
+   521,
+   519,
+   518,
+   560,
+   546,
+   540,
+   519,
+   518,
+   517,
+   521,
+   521,
    524,
-   522,
-   522,
-   525,
-   523,
-   524,
-   525,
-   526,
+   529,
+   532,
+   528,
+   528,
+   528,
    527,
    526,
-   524,
-   526,
-   525,
-   523,
    522,
+   521,
+   519,
+   518,
+   518,
+   518,
+   517,
+   521,
+   519,
+   517,
+   518,
+   517,
+   518,
+   519,
+   519,
+   518,
+   520,
+   528,
+   526,
+   527,
+   532,
+   533,
+   530,
+   533,
+   535,
+   533,
+   532,
+   528,
+   528,
+   527,
+   525,
+   524,
+   524,
+   525,
+   520,
+   523,
+   520,
+   521,
+   521,
    519,
    520,
    519,
    518,
    518,
+   517,
+   517,
+   515,
+   517,
+   517,
+   516,
+   516,
+   517,
    519,
-   517,
-   517,
-   516,
-   517,
-   516,
+   458,
+   547,
+   538,
+   505,
    514,
-   526,
+   519,
+   518,
+   520,
+   520,
+   524,
+   524,
+   522,
    521,
-   517,
    519,
-   516,
-   516,
-   516,
-   514,
-   515,
+   519,
+   519,
+   519,
+   518,
+   519,
    517,
+   518,
    515,
+   519,
+   518,
+   518,
+   517,
    516,
-   514,
+   516,
+   516,
    515,
    518,
+   514,
+   515,
+   515,
    516,
-   516,
-   516,
-   515,
-   514,
    515,
    515,
-   512,
-   513,
-   514,
-   513,
-   515,
-   514,
-   515,
-   513,
-   513,
-   512,
-   510,
-   509,
-   511,
-   511,
-   514,
-   515,
-   515,
-   514,
-   513,
-   513,
-   512,
-   513,
-   514,
-   514,
-   513,
-   513,
-   513,
-   513,
-   513,
-   514,
-   512,
-   511,
-   515,
-   513,
-   511,
-   510,
-   512,
-   514,
-   511,
-   512,
-   513,
-   513,
-   511,
-   513,
-   513,
-   511,
-   513,
-   513,
-   514,
-   512,
-   511,
-   513,
-   514,
-   516,
-   517,
+   519,
+   518,
    517,
    515,
-   515,
+   518,
+   518,
+   514,
    514,
    513,
-   511,
-   510,
-   509,
-   509,
-   510,
-   510,
-   509,
-   511,
-   512,
-   514,
-   513,
-   510,
-   510,
-   512,
-   514,
-   513,
-   511,
-   510,
-   512,
-   513,
-   515,
-   512,
-   513,
-   511,
-   514,
-   512,
-   513
+   518,
+   518,
+   518,
+   516
   ],
-  "mm": 513,
+  "mm": 516,
   "cm7": 0,
-  "date": "2026-12-18T11:00:00Z",
+  "date": "2026-12-25T08:50:00Z",
   "niv": 0
  },
  "entreprises": {
   "crea": [
    {
+    "nom": "BORALEX SAINT-THOME",
+    "commune": "Blendecques",
+    "enseigne": "",
+    "act": "exploitation et vente d'énergies renouvelables"
+   },
+   {
+    "nom": "BOULANGERIE PÂTISSERIE PERRINE ET SERGE",
+    "commune": "Wittes",
+    "enseigne": "",
+    "act": ""
+   },
+   {
+    "nom": "PLANET BOWLING",
+    "commune": "Saint-Martin-lez-Tatinghem",
+    "enseigne": "",
+    "act": ""
+   },
+   {
+    "nom": "FD INVESTISSEMENTS",
+    "commune": "Aire-sur-la-Lys",
+    "enseigne": "",
+    "act": "prise de participation dans toutes sociétés commerciales, civiles et industrielles"
+   },
+   {
     "nom": "BORALEX LESPERON - LA FAYETTE",
     "commune": "Blendecques",
-    "act": "exploitation et vente d'énergies renouvelables"
-   },
-   {
-    "nom": "SAINT O'TACOS",
-    "commune": "Saint-Omer",
-    "act": "gérer et exploiter des établissements de restauration de type rapide, offrant une…"
-   },
-   {
-    "nom": "MARIARQUES",
-    "commune": "Arques",
-    "act": "acquisition, propriété, administration, mise en valeur et exploitation par bail ou…"
-   },
-   {
-    "nom": "BORALEX CHAUSSE MAGAUT",
-    "commune": "Blendecques",
+    "enseigne": "",
     "act": "exploitation et vente d'énergies renouvelables"
    }
   ],
-  "ventes": [
-   {
-    "nom": "SNC DELGOSS",
-    "commune": "Aire-sur-la-Lys",
-    "act": "café, brasserie, débit de tabacs, pmu, française des jeux, dépôt journaux"
-   }
-  ]
+  "ventes": []
  },
  "radar": {
-  "conseils": [
-   {
-    "c": "Saint-Omer",
-    "t": "Conseil municipal du 5 décembre 2026",
-    "d": "2026-12-05",
-    "u": "https://www.ville-saint-omer.fr/"
-   },
-   {
-    "c": "Aire-sur-la-Lys",
-    "t": "Compte rendu du 30 septembre 2026",
-    "d": "2026-09-30",
-    "u": "https://www.ville-airesurlalys.fr/votre-mairie/reunions-du-conseil/"
-   }
-  ],
+  "conseils": [],
   "enquetes": [
    {
     "t": "Projet de déclassement d'une parcelle à Saint-Omer",
     "c": "Saint-Omer",
-    "p": "Publié le 11 décembre 2026",
+    "p": "En cours (publié le 2026-12-11)",
     "u": "https://www.ca-pso.fr/enquete-publique/declassement-saint-omer/"
    },
    {
     "t": "Projet de modification du PLUI de l'ex-CCCF",
-    "c": "CAPSO",
-    "p": "Publié le 20 novembre 2026",
+    "c": "CAPSO (ex-CCCF)",
+    "p": "En cours (publié le 2026-11-20)",
     "u": "https://www.ca-pso.fr/enquete-publique/plui-cccf-5/"
    }
   ],
-  "maj": "2026-12-14"
+  "maj": "2026-12-24"
  },
- "jeu": {
-  "q": {
-   "q": "Combien d'emplois compte l'Audomarois ?",
-   "choix": [
-    "28 400",
-    "48 400",
-    "68 400"
-   ],
-   "r": "48 400",
-   "detail": "48 400 emplois.",
-   "source": "L'Audomarois en chiffres nº 5"
-  },
-  "hier": null
- }
+ "revue": null
 }

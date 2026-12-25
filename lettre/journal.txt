@@ -1,13 +1,10 @@
-2026-12-18T11:12:55.790Z
-agenda : 53 liens, 53 événements datés
+2026-12-25T09:07:51.097Z
+agenda : 14 liens, 14 événements datés
 dvf : 2026 : HTTP 404
-dvf : Aire-sur-la-Lys 2025 : 92 maisons, 7 appartements, jusqu'au 2025-12-30
-palmares : 2025 : 33 communes avec au moins cinq ventes de maisons, 0 sans fichier
-meteo : 2026-12-18 code 51 8/10.4 ; 2026-12-19 code 53 7.7/11 ; 2026-12-20 code 61 7.3/10.2 ; 2026-12-21 code 53 6.3/8.3 ; 2026-12-22 code 51 4.2/7.8 ; 2026-12-23 code 3 4.9/10.3 ; 2026-12-24 code 2 6.8/11.1 ; 2026-12-25 code 3 5.1/9.6
-question : q1 ; semaine précédente : ?
-photo : Aire-sur-la-Lys.- Moulin le Comte 2022 (façade) — Pierre André Leclercq, CC BY-SA 4.0
-carburant : 14 stations dans l'agglo, 3 carburants
-aa : 184 points de courbe
-aa : 513 mm, 0 cm en sept jours, vigilance ?
-entreprises : 376 annonces lues, 4 créations, 1 ventes de fonds depuis le 2026-12-08
-radar : 2 conseils, 2 enquêtes (veille du 2026-12-14)
+dvf : Thérouanne 2025 : 9 maisons, 0 appartements, jusqu'au 2025-12-23
+aa : vigilance indisponible : fetch failed
+aa : 181 points de courbe
+aa : 516 mm, 0 cm en sept jours, vigilance ?
+entreprises : 290 annonces lues, 5 créations, 0 ventes de fonds depuis le 2026-12-15
+radar : 0 conseils, 2 enquêtes (veille du 2026-12-24)
+revue : ÉCHEC, rubrique omise : HTTP 429
