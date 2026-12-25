@@ -1,10 +1,10 @@
-2026-12-25T09:07:51.097Z
+2026-12-25T11:39:21.537Z
 agenda : 14 liens, 14 événements datés
 dvf : 2026 : HTTP 404
 dvf : Thérouanne 2025 : 9 maisons, 0 appartements, jusqu'au 2025-12-23
 aa : vigilance indisponible : fetch failed
 aa : 181 points de courbe
-aa : 516 mm, 0 cm en sept jours, vigilance ?
+aa : 515 mm, 0 cm en sept jours, vigilance ?
 entreprises : 290 annonces lues, 5 créations, 0 ventes de fonds depuis le 2026-12-15
 radar : 0 conseils, 2 enquêtes (veille du 2026-12-24)
-revue : ÉCHEC, rubrique omise : HTTP 429
+revue : 4 liens retenus sur 7
