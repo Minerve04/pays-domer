@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Friday 25 December
+titre: L'EuroVélo 5 se prolonge sur 3,5 km à Arques
+chapo: L'itinéraire cyclable EuroVélo 5 s'agrandit de 3,5 kilomètres à Arques entre la zone multimodale et une ancienne voie ferrée.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Coucher_soleil_%C3%A0_l%27%C3%A9tang_de_Malh%C3%B4ve.jpg/1280px-Coucher_soleil_%C3%A0_l%27%C3%A9tang_de_Malh%C3%B4ve.jpg
+credit: Photo d'illustration (l'étang de Malhôve au coucher du soleil, à Arques) : Ville Arques / Wikimedia Commons (CC BY-SA 4.0)
+source: Nord Littoral
+---
+ARQUES
