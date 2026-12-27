@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Sunday 27 December
+titre: À Arques, du théâtre de qualité à 7 euros l'année
+chapo: La commune propose des représentations de théâtre toute l'année au tarif de 7 euros le billet.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ascenseur_%C3%A0_Bateaux_des_Fontinettes.jpg/1280px-Ascenseur_%C3%A0_Bateaux_des_Fontinettes.jpg
+credit: Photo d'illustration (l'ascenseur à bateaux des Fontinettes, à Arques) : Steve Knight / Wikimedia Commons (CC BY 2.0)
+source: La Voix du Nord
+---
+ARQUES
