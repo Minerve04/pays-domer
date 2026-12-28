@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Monday 28 December
+titre: Hausse du prix de la cantine à Blendecques
+chapo: Le tarif de la cantine scolaire augmente à Blendecques, plusieurs années après le vote initial de la mairie.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/BLENDECQUES_CHATEAU_du_WESTHOVE.jpg/1280px-BLENDECQUES_CHATEAU_du_WESTHOVE.jpg
+credit: Photo d'illustration (le château du Westhove, à Blendecques) : Leroypy / Wikimedia Commons (CC BY-SA 4.0)
+source: Delta FM
+---
+BLENDECQUES
