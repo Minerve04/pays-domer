@@ -1,0 +1,174 @@
+{
+ "rubrique": "L'Audomarois en chiffres",
+ "slides": [
+  {
+   "type": "cover",
+   "numero": "10",
+   "serie": "Série · La démographie",
+   "kicker": "Le jeu du jeudi · répondez en commentaire",
+   "titre": "600, 900 ou 1 200 ?",
+   "titleSize": 104,
+   "sousTitre": "naissances dans l'Audomarois en 2025",
+   "teasers": [
+    {
+     "n": "A",
+     "l": "600 naissances"
+    },
+    {
+     "n": "B",
+     "l": "900 naissances"
+    },
+    {
+     "n": "C",
+     "l": "1 200 naissances"
+    }
+   ]
+  },
+  {
+   "type": "kpi",
+   "fond": "marine",
+   "surtitre": "La réponse : B",
+   "chiffre": "913",
+   "unite": "naissances en 2025",
+   "reperes": [
+    {
+     "n": "1 082",
+     "l": "décès domiciliés dans l'agglomération en 2025"
+    },
+    {
+     "n": "999",
+     "l": "naissances à la maternité de Saint-Omer en 2024"
+    }
+   ],
+   "texte": "Dans les 53 communes de l'agglomération, 913 bébés sont nés en 2025. **Les décès l'emportent sur les naissances : 169 de plus.**",
+   "source": "Sources : INSEE, état civil au 1er janvier 2026 · Centre hospitalier de la région de Saint-Omer"
+  },
+  {
+   "type": "teal",
+   "surtitre": "Une population qui recule",
+   "chiffre": "104 207",
+   "taille": 200,
+   "unite": "habitants",
+   "accroche": "L'agglomération a perdu 1 536 habitants entre 2017 et 2023, après un demi-siècle de croissance ininterrompue.",
+   "reperes": [
+    {
+     "n": "105 743",
+     "l": "habitants en 2017, le point haut"
+    },
+    {
+     "n": "−0,2 %",
+     "l": "par an en moyenne entre 2017 et 2023"
+    }
+   ],
+   "source": "Source : INSEE, recensements de la population 2017 et 2023, CA du Pays de Saint-Omer"
+  },
+  {
+   "type": "bars",
+   "surtitre": "Moins de naissances, plus de départs",
+   "chiffre": "10,3 ‰",
+   "taille": 220,
+   "unite": "taux de natalité",
+   "sousUnite": "naissances pour 1 000 habitants, 2017-2023",
+   "barres": [
+    {
+     "l": "1968-1975",
+     "pct": 1,
+     "v": "20,8 ‰"
+    },
+    {
+     "l": "1990-1999",
+     "pct": 0.68,
+     "v": "14,1 ‰"
+    },
+    {
+     "l": "2012-2017",
+     "pct": 0.6,
+     "v": "12,4 ‰"
+    },
+    {
+     "l": "2017-2023",
+     "pct": 0.5,
+     "v": "10,3 ‰",
+     "fort": true
+    }
+   ],
+   "texte": "Le taux de natalité a été divisé par deux depuis les années 1970. **Les départs l'emportent désormais sur les arrivées : −0,3 % par an.**",
+   "source": "Source : INSEE, évolution et structure de la population 2023, CA du Pays de Saint-Omer"
+  },
+  {
+   "type": "stats",
+   "surtitre": "Un habitant sur cinq a 65 ans ou plus",
+   "chiffre": "20,2 %",
+   "unite": "de 65 ans ou plus\nen 2023",
+   "stats": [
+    {
+     "n": "15,0 %",
+     "l": "de 65 ans ou plus en 2012"
+    },
+    {
+     "n": "21 055",
+     "l": "personnes de 65 ans ou plus"
+    },
+    {
+     "n": "5 262",
+     "l": "personnes de 80 ans ou plus"
+    },
+    {
+     "n": "18,0 %",
+     "l": "de moins de 15 ans, contre 19,8 % en 2012"
+    }
+   ],
+   "texte": "En onze ans, l'agglomération compte ≈ 5 500 seniors de plus et ≈ 1 800 enfants de moins. **Le vieillissement est la tendance de fond.**",
+   "source": "Source : INSEE, recensements de la population 2012 et 2023, CA du Pays de Saint-Omer"
+  },
+  {
+   "type": "cards",
+   "surtitre": "Et demain ? L'arrondissement à l'horizon 2070",
+   "cartes": [
+    {
+     "kicker": "Projection 2070",
+     "chiffre": "−19 %",
+     "unite": "d'habitants dans l'arrondissement entre 2023 et 2070",
+     "n2": "≈ 25 000",
+     "l2": "habitants\nen moins"
+    },
+    {
+     "kicker": "Seniors",
+     "chiffre": "30 %",
+     "unite": "de 65 ans ou plus en 2070",
+     "n2": "19,2 %",
+     "l2": "en 2022,\n13 % en 1999"
+    }
+   ],
+   "texte": "Projection de l'INSEE pour l'arrondissement de Saint-Omer, 89 communes et 128 300 habitants, si les tendances se prolongent. **Un scénario tendanciel, pas une fatalité.**",
+   "source": "Source : Insee Flash Hauts-de-France nº 181, juillet 2026"
+  },
+  {
+   "type": "sources",
+   "titre": "Chaque chiffre\na une source.",
+   "sources": [
+    {
+     "n": "02",
+     "t": "INSEE, comparateur de territoires, CA du Pays de Saint-Omer : naissances et décès domiciliés 2025, état civil au 1er janvier 2026 · CH de la région de Saint-Omer, chiffres clés 2024"
+    },
+    {
+     "n": "03",
+     "t": "INSEE, recensements de la population 2017 et 2023, populations municipales de la CA du Pays de Saint-Omer"
+    },
+    {
+     "n": "04",
+     "t": "INSEE, « Évolution et structure de la population en 2023 », CA du Pays de Saint-Omer : taux de natalité et soldes par période depuis 1968"
+    },
+    {
+     "n": "05",
+     "t": "INSEE, recensements de la population 2012 et 2023, population par grandes tranches d'âge, CA du Pays de Saint-Omer"
+    },
+    {
+     "n": "06",
+     "t": "Insee Flash Hauts-de-France nº 181, « L'arrondissement de Saint-Omer, entre nature et spécialisation industrielle », 1er juillet 2026"
+    }
+   ],
+   "prochain": "Saint-Omer en chiffres : le budget 2027"
+  }
+ ]
+}
