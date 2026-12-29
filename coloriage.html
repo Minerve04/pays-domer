@@ -25,6 +25,7 @@ button{width:100%;min-height:50px;font-size:18px;font-weight:700;color:#fff;back
 button:hover{background:#255962}button:disabled{opacity:.6;cursor:default}
 .note{font-size:13px;color:#5C6B64;margin:12px 0 0}
 #msg{font-weight:600;margin:14px 0 0}
+#dl{display:block;margin-top:14px;padding:13px;text-align:center;font-weight:700;color:#fff;background:#2F6E78;border-radius:8px;text-decoration:none}
 .piege{position:absolute;left:-9999px}
 footer{text-align:center;font-size:13px;color:#5C6B64;padding:24px 16px 36px}
 footer a{color:#2F6E78}
@@ -48,8 +49,9 @@ footer a{color:#2F6E78}
 <input id="email" name="email" type="email" required autocomplete="email" placeholder="prenom@exemple.fr">
 <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="accord"><input id="ok" type="checkbox" required><span>J'accepte de recevoir la lettre de Pays d'Omer, chaque vendredi : agenda et bons plans de l'Audomarois. Désinscription en un clic.</span></label>
-<button id="b" type="submit">Recevoir le cahier par e-mail</button>
+<button id="b" type="submit">M'abonner et recevoir le cahier</button>
 <p id="msg" role="status"></p>
+<a id="dl" href="/cahier/l-audomarois-en-couleur.pdf" download hidden>Télécharger le cahier (PDF)</a>
 <p class="note">Votre adresse ne sert qu'à l'envoi du cahier et de la lettre. Elle n'est jamais partagée.</p>
 </form>
 </div>
@@ -65,7 +67,8 @@ b.disabled=true;m.textContent='Envoi en cours…';
 try{
 await fetch('https://hook.eu1.make.com/w1nr8b7taft1kbhzqudlqwxh4d1g175i',{method:'POST',mode:'no-cors',body:new URLSearchParams({email:f.email.value.trim(),consentement:'oui',source:'page-coloriage'})});
 f.querySelectorAll('label,input,button,.note').forEach(x=>x.hidden=true);
-m.textContent='C\'est parti ! Le cahier arrive dans votre boîte e-mail d\'ici quelques minutes. Pensez à regarder dans les courriers indésirables.';
+m.textContent='C\'est parti ! Vous pouvez télécharger le cahier ci-dessous. Une copie part aussi par e-mail : pensez à regarder dans les courriers indésirables.';
+document.getElementById('dl').hidden=false;
 }catch(err){b.disabled=false;m.textContent='L\'envoi n\'a pas fonctionné. Réessayez dans un instant.';}
 });
 }
