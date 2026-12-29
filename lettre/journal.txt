@@ -1,8 +1,9 @@
 2026-12-25T05:00:00.000Z
-agenda : 31 liens, 31 événements datés
+agenda : 18 liens, 18 événements datés
 dvf : 2026 : HTTP 404
 dvf : Thérouanne 2025 : 9 maisons, 0 appartements, jusqu'au 2025-12-23
-aa : pas de mesure récente
-entreprises : 189 annonces lues, 1 créations, 0 ventes de fonds depuis le 2026-12-15
-radar : 4 conseils, 1 enquêtes (veille du 2026-12-21)
-revue : 4 liens retenus sur 6
+aa : 171 points de courbe
+aa : 509 mm, 0 cm en sept jours, vigilance ?
+entreprises : 431 annonces lues, 5 créations, 0 ventes de fonds depuis le 2026-12-15
+radar : 3 conseils, 2 enquêtes (veille du 2026-12-28)
+revue : 4 liens retenus sur 7

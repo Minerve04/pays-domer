@@ -11,14 +11,6 @@
    "l": "Musée Sandelin - 14 rue Carnot"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/animation-press-start-saint-omer-fr-5512062/",
-   "t": "ANIMATION | Press Start",
-   "d1": "2026-01-02",
-   "d2": "2026-12-22",
-   "c": "Saint-Omer",
-   "l": "Bibliothèque d'Agglomération du Pays de Saint-Omer - 40 Rue Gambetta (accès rue du lycée)"
-  },
-  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/cafe-polyglotte-de-saint-omer-saint-omer-fr-4196018/",
    "t": "Café polyglotte de Saint-Omer",
    "d1": "2026-01-06",
@@ -41,6 +33,14 @@
    "d2": "2026-12-31",
    "c": "Wizernes",
    "l": "La Coupole - Rue A. Clabaux"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/yogart-seance-yoga-au-milieu-des-oeuvres-du-musee-sandelin-saint-omer-fr-4903361/",
+   "t": "YOG’ART | Séance yoga au milieu des oeuvres du musée Sandelin",
+   "d1": "2026-09-06",
+   "d2": "2027-02-07",
+   "c": "Saint-Omer",
+   "l": "Musée Sandelin - 14 rue Carnot"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-balade-en-bateau-traditionnel-dans-le-marais-audomarois-saint-martin-au-laert-fr-5310211/",
@@ -99,100 +99,12 @@
    "l": "La Coupole - Rue A. Clabaux"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-les-ateliers-de-la-station-a-aire-sur-la-lys-aire-sur-la-lys-fr-5560900/",
-   "t": "ATELIER | Les ateliers de La Station à Aire-sur-la-Lys",
-   "d1": "2026-12-01",
-   "d2": "2026-12-22",
-   "c": "Aire-sur-la-Lys",
-   "l": "Aire-sur-la-Lys"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/collecte-de-jouets-a-aire-sur-la-lys-aire-sur-la-lys-fr-6939566/",
-   "t": "Collecte de jouets à Aire-sur-la-Lys",
-   "d1": "2026-12-01",
-   "d2": "2026-12-24",
-   "c": "Aire-sur-la-Lys",
-   "l": "Bureau d'Information Touristique - Le Bailliage - Grand-Place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-aket-kubic-nos-reves-dados-au-coeur-des-cultures-urbaines-des-annees-90-saint-omer-fr-6848832/",
-   "t": "EXPO | Aket Kubic \"Nos rêves d'ados\", au coeur des Cultures Urbaines des années 90",
-   "d1": "2026-12-10",
-   "d2": "2026-12-10",
-   "c": "Saint-Omer",
-   "l": "Chapelle des Jésuites - Rue du Lycée"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/evenement-salon-des-createurs-saint-omer-fr-6939575/",
-   "t": "EVENEMENT | Salon des Créateurs",
-   "d1": "2026-12-18",
-   "d2": "2026-12-23",
-   "c": "Saint-Omer",
-   "l": "Moulin à Café - Place Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/festivites-village-de-noel-artisans-et-createurs-a-saint-omer-saint-omer-fr-6167519/",
-   "t": "FESTIVITÉS | Village de Noël artisans et créateurs à Saint-Omer",
-   "d1": "2026-12-18",
-   "d2": "2026-12-24",
-   "c": "Saint-Omer",
-   "l": "Place du Maréchal Foch"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-mon-beau-sapin-3-10-ans-saint-omer-fr-6928117/",
-   "t": "ATELIER | Mon beau sapin (3-10 ans)",
-   "d1": "2026-12-21",
-   "d2": "2026-12-28",
-   "c": "Saint-Omer",
-   "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-de-noel-a-therouanne-therouanne-fr-6947080/",
-   "t": "Concert de Noël à Thérouanne",
-   "d1": "2026-12-21",
-   "d2": "2026-12-21",
-   "c": "Thérouanne",
-   "l": "Eglise de Thérouanne"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/conte-de-noel-pagaille-sur-les-rails-a-enerlya-fauquembergues-fr-6817444/",
-   "t": "CONTE DE NOËL | \"Pagaille sur les rails\" à Enerlya",
-   "d1": "2026-12-21",
-   "d2": "2026-12-21",
-   "c": "Fauquembergues",
-   "l": "Enerlya - 30 avenue Roland Huguet"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-atelier-de-noel-aire-sur-la-lys-fr-6930959/",
-   "t": "ATELIER | Atelier de Noël",
-   "d1": "2026-12-22",
-   "d2": "2026-12-23",
-   "c": "Aire-sur-la-Lys",
-   "l": "CréAtelier des PaPillons - 3 Grand place"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-ciel-de-noel-6-10-ans-wizernes-fr-6939574/",
-   "t": "ATELIER | Ciel de Noël (6-10 ans)",
-   "d1": "2026-12-22",
-   "d2": "2026-12-22",
-   "c": "Wizernes",
-   "l": "La Coupole, Centre d'Histoire - Rue A. Clabaux"
-  },
-  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lhiver-et-les-oiseaux-3-10-ans-saint-omer-fr-6928118/",
    "t": "ATELIER | L'hiver et les oiseaux (3-10 ans)",
    "d1": "2026-12-22",
    "d2": "2026-12-29",
    "c": "Saint-Omer",
    "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-enluminure-de-noel-des-6-ans-saint-omer-fr-6908114/",
-   "t": "ATELIER | Enluminure de Noël (dès 6 ans)",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
-   "c": "Saint-Omer",
-   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
   },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-lart-de-recycler-pour-offrir-3-10-ans-saint-omer-fr-6928120/",
@@ -203,52 +115,36 @@
    "l": "Office de tourisme de Saint-Omer - 7 Place Victor Hugo"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/les-grands-bouts-dchou-en-musique-au-musee-3-5-ans-saint-omer-fr-6920170/",
-   "t": "LES GRANDS BOUTS D'CHOU | En musique au musée (3-5 ans)",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
-   "c": "Saint-Omer",
-   "l": "musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/spectacle-le-gardien-de-la-magie-de-noel-longuenesse-fr-6944958/",
-   "t": "SPECTACLE | Le Gardien de la magie de Noël",
-   "d1": "2026-12-23",
-   "d2": "2026-12-23",
-   "c": "Longuenesse",
-   "l": "Salle des Fêtes"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-gospel-for-life-tribute-to-celine-dion-saint-omer-fr-6841769/",
-   "t": "CONCERT | \"Gospel for Life\" tribute to Céline Dion",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
-   "c": "Saint-Omer",
-   "l": "Cathédrale Notre-Dame - Enclos Notre Dame"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/experience-visuelle-projection-du-film-le-pole-express-saint-omer-fr-6913796/",
-   "t": "EXPERIENCE VISUELLE | Projection du film \"Le Pôle express\"",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
-   "c": "Saint-Omer",
-   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-famille-loisirs-fetes-et-spectacles-des-8-ans-saint-omer-fr-6920171/",
-   "t": "VISITE FAMILLE | Loisirs, fêtes et spectacles (dès 8 ans)",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
-   "c": "Saint-Omer",
-   "l": "musée Sandelin - 14 rue Carnot"
-  },
-  {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/stage-vacances-le-nid-dhiver-des-oiseaux-du-marais-6-14-ans-saint-martin-au-laert-fr-6944959/",
    "t": "STAGE VACANCES | Le Nid d'Hiver des Oiseaux du Marais (6-14 ans)",
    "d1": "2026-12-28",
    "d2": "2026-12-30",
    "c": "Saint-Martin-au-Laërt",
    "l": "L'Atelier des Chéris - 5 place du Rivage"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/atelier-carte-de-voeux-pop-up-saint-omer-fr-6913797/",
+   "t": "ATELIER | Carte de vœux pop-up",
+   "d1": "2026-12-30",
+   "d2": "2026-12-30",
+   "c": "Saint-Omer",
+   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-jeu-jumelee-genie-du-vivant-7-11-ans-saint-omer-fr-6920164/",
+   "t": "VISITE JEU JUMELÉE | Génie du Vivant (7-11 ans)",
+   "d1": "2026-12-30",
+   "d2": "2026-12-30",
+   "c": "Saint-Omer",
+   "l": "musée Sandelin - 14 rue Carnot"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-concert-de-nouvel-an-saint-omer-fr-6089645/",
+   "t": "CONCERT | Concert de Nouvel An",
+   "d1": "2027-01-03",
+   "d2": "2027-01-03",
+   "c": "Saint-Omer",
+   "l": "Salle Vauban - Allée des Glacis"
   }
  ]
 }
