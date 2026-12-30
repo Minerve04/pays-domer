@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Wednesday 30 December
+titre: Report de la tarification incitative
+chapo: La tarification incitative des déchets sur le territoire de la CAPSO est reportée à 2028 selon Nord Littoral.
+photo: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Bac%C3%B4ves%2C_sur_le_canal_du_haut-pont_%C3%A0_Saint-Omer.jpg/1280px-Bac%C3%B4ves%2C_sur_le_canal_du_haut-pont_%C3%A0_Saint-Omer.jpg
+credit: Photo d'illustration (des bacôves sur le canal du Haut-Pont, à Saint-Omer) : Felouch Kotek / Wikimedia Commons (CC BY-SA 4.0)
+source: Nord Littoral
+---
+SAINT-OMER
