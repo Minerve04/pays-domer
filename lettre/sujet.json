@@ -1,16 +1,16 @@
 {
  "_mode_d_emploi": "Le sujet n'apparaît que dans la lettre du jour indiqué dans « pour » (AAAA-MM-JJ). Sans sujet valable, la lettre s'ouvre sur les titres de la presse locale. « echeance » (facultatif) affiche la grande date à gauche avec le compte à rebours. Chaque fait doit venir de la source citée.",
- "pour": "2026-12-25",
- "etiquette": "L’eau change de main",
- "objet": "Au 1er janvier, un seul gestionnaire pour l’eau de l’agglo",
- "titre": "L’eau du robinet de toute l’agglo passe à un seul gestionnaire",
- "chapo": "Au 1<sup>er</sup> janvier, Véolia, via la Société des eaux de Saint-Omer, gère l’eau potable du Pays de Saint-Omer pour dix ans. Un contrat unique remplace les délégations héritées d’avant la création de la Capso.",
+ "pour": "2027-01-01",
+ "etiquette": "Déchèterie : badge exigé",
+ "objet": "Déchèteries : sans le Pass déchets, la barrière reste fermée",
+ "titre": "Le Pass déchets devient obligatoire pour entrer en déchèterie",
+ "chapo": "Depuis le 1<sup>er</sup> janvier, il faut présenter sa carte pour accéder aux six déchèteries du territoire. La Capso l’a distribuée dans les boîtes aux lettres des foyers de l’agglo.",
  "echeance": "2027-01-01",
  "changements": [
-  { "v": "2027–2030", "t": "une légère hausse du prix, le temps d’aligner les tarifs" },
-  { "v": "Un tarif", "t": "identique ensuite pour tous, selon la tranche de consommation" },
-  { "v": "3 réservoirs", "t": "rénovés, et des compteurs relevés à distance" }
+  { "v": "26 passages", "t": "gratuits par an et par foyer, décomptés à chaque venue" },
+  { "v": "2 € l’entrée", "t": "au-delà, ajoutés à la TEOMi 2028 sur la taxe foncière, rien sur place" },
+  { "v": "Carte perdue ?", "t": "contactez la Capso : appli Montri, ca-pso.fr ou 0800 676 053" }
  ],
- "source": "Décidé au conseil de la Capso du 18 décembre 2025",
- "lien": "https://www.lagazettefrance.fr/article/capso-gestion-de-l-eau-et-creation-d-un-tiers-lieu-a-l-ordre-du-jour"
+ "source": "Annoncé par la Capso dans Terre d’agglo n°17, décembre 2026",
+ "lien": "https://www.ca-pso.fr/wp-content/uploads/2026/12/17_TERREDAGGLO_WEB.pdf"
 }
