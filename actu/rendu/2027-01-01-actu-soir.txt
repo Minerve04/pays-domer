@@ -1,0 +1,10 @@
+creneau: soir
+categorie: vie-locale
+date: Friday 1 January
+titre: Élection d'Antonin Marquant comme personnalité de l'année
+chapo: Antonin Marquant a été élu personnalité de l'année 2026 par les lecteurs du journal Nord Littoral.
+photo: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Marais_Audomarois_-_1.jpg/1280px-Marais_Audomarois_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+credit: Photo : Hagen de Merak / Wikimedia Commons (CC BY-SA 2.5)
+source: Nord Littoral
+---
+AUDOMAROIS
