@@ -1,71 +1,7 @@
 {
- "maj": "2026-12-25T11:39:21.537Z",
+ "maj": "2027-01-01T05:00:26.047Z",
  "source": "https://www.tourisme-saintomer.com",
  "evenements": [
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-parcours-de-visite-du-musee-sandelin-saint-omer-fr-3946094/",
-   "t": "VISITE │ Parcours de visite du musée Sandelin",
-   "d1": "2026-01-01",
-   "d2": "2026-12-31",
-   "c": "Saint-Omer",
-   "l": "Musée Sandelin - 14 rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-genie-du-vivant-reinventer-demain-au-musee-sandelin-saint-omer-fr-6317055/",
-   "t": "EXPO |\"Génie du vivant : Réinventer demain\" au musée Sandelin",
-   "d1": "2026-05-22",
-   "d2": "2027-02-07",
-   "c": "Saint-Omer",
-   "l": "Musée Sandelin - 14 Rue Carnot"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-les-mondes-du-soleil-a-la-coupole-wizernes-fr-6535083/",
-   "t": "EXPO | \"Les mondes du Soleil\" à La Coupole",
-   "d1": "2026-06-21",
-   "d2": "2026-12-31",
-   "c": "Wizernes",
-   "l": "La Coupole - Rue A. Clabaux"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-balade-en-bateau-traditionnel-dans-le-marais-audomarois-saint-martin-au-laert-fr-5310211/",
-   "t": "VISITE | Balade en bateau traditionnel dans le marais audomarois",
-   "d1": "2026-10-01",
-   "d2": "2027-01-01",
-   "c": "Saint-Martin-au-Laërt",
-   "l": "La Maison du Marais - 36 Avenue du Maréchal Joffre"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/saison-merveilleuse-la-saison-merveilleuse-fete-ses-10-ans-saint-omer-fr-6864774/",
-   "t": "SAISON MERVEILLEUSE | La Saison Merveilleuse fête ses 10 ans !!!",
-   "d1": "2026-11-07",
-   "d2": "2027-02-13",
-   "c": "Saint-Omer",
-   "l": "Office de Tourisme et des Congrès Pays de St-Omer - 7 Place Victor Hugo"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/exposition-artotheque-a-enerlya-fauquembergues-fr-6817447/",
-   "t": "EXPOSITION | Artothèque à enerlya",
-   "d1": "2026-11-09",
-   "d2": "2026-12-30",
-   "c": "Fauquembergues",
-   "l": "Enerlya - 30 avenue Roland Huguet"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-visitez-laventure-sous-marais-a-la-maison-du-marais-saint-martin-au-laert-fr-5310212/",
-   "t": "EXPO | Visitez \"L'Aventure Sous-Marais\" à la Maison du Marais",
-   "d1": "2026-11-24",
-   "d2": "2026-12-31",
-   "c": "Saint-Martin-au-Laërt",
-   "l": "La Maison du Marais - 36 Avenue du Maréchal Joffre"
-  },
-  {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/evenement-festivites-de-noel-a-saint-omer-saint-omer-fr-6951439/",
-   "t": "ÉVÉNEMENT | Festivités de Noël à Saint-Omer",
-   "d1": "2026-11-27",
-   "d2": "2026-12-30",
-   "c": "Saint-Omer",
-   "l": "Place du Maréchal Foch"
-  },
   {
    "u": "https://www.tourisme-saintomer.com/sortir/agenda/maison-du-pere-noel-a-wittes-wittes-fr-4492164/",
    "t": "Maison du Père-Noël à Wittes",
@@ -83,36 +19,44 @@
    "l": "La Coupole - Rue A. Clabaux"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-aket-kubic-nos-reves-dados-au-coeur-des-cultures-urbaines-des-annees-90-saint-omer-fr-6848832/",
-   "t": "EXPO | Aket Kubic \"Nos rêves d'ados\", au coeur des Cultures Urbaines des années 90",
-   "d1": "2026-12-10",
-   "d2": "2026-12-10",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/expo-genie-du-vivant-reinventer-demain-au-musee-sandelin-saint-omer-fr-6317055/",
+   "t": "EXPO |\"Génie du vivant : Réinventer demain\" au musée Sandelin",
+   "d1": "2027-01-01",
+   "d2": "2027-02-07",
    "c": "Saint-Omer",
-   "l": "Chapelle des Jésuites - Rue du Lycée"
+   "l": "Musée Sandelin - 14 Rue Carnot"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-gospel-for-life-tribute-to-celine-dion-saint-omer-fr-6841769/",
-   "t": "CONCERT | \"Gospel for Life\" tribute to Céline Dion",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/saison-merveilleuse-la-saison-merveilleuse-fete-ses-10-ans-saint-omer-fr-6864774/",
+   "t": "SAISON MERVEILLEUSE | La Saison Merveilleuse fête ses 10 ans !!!",
+   "d1": "2027-01-01",
+   "d2": "2027-02-13",
    "c": "Saint-Omer",
-   "l": "Cathédrale Notre-Dame - Enclos Notre Dame"
+   "l": "Office de Tourisme et des Congrès Pays de St-Omer - 7 Place Victor Hugo"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/experience-visuelle-projection-du-film-le-pole-express-saint-omer-fr-6913796/",
-   "t": "EXPERIENCE VISUELLE | Projection du film \"Le Pôle express\"",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
-   "c": "Saint-Omer",
-   "l": "Maison du Patrimoine  - 7 Enclos Notre Dame"
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-balade-en-bateau-traditionnel-dans-le-marais-audomarois-saint-martin-au-laert-fr-5310211/",
+   "t": "VISITE | Balade en bateau traditionnel dans le marais audomarois",
+   "d1": "2027-01-01",
+   "d2": "2027-01-01",
+   "c": "Saint-Martin-au-Laërt",
+   "l": "La Maison du Marais - 36 Avenue du Maréchal Joffre"
   },
   {
-   "u": "https://www.tourisme-saintomer.com/sortir/agenda/visite-famille-loisirs-fetes-et-spectacles-des-8-ans-saint-omer-fr-6920171/",
-   "t": "VISITE FAMILLE | Loisirs, fêtes et spectacles (dès 8 ans)",
-   "d1": "2026-12-27",
-   "d2": "2026-12-27",
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/concert-concert-de-nouvel-an-saint-omer-fr-6089645/",
+   "t": "CONCERT | Concert de Nouvel An",
+   "d1": "2027-01-03",
+   "d2": "2027-01-03",
    "c": "Saint-Omer",
-   "l": "musée Sandelin - 14 rue Carnot"
+   "l": "Salle Vauban - Allée des Glacis"
+  },
+  {
+   "u": "https://www.tourisme-saintomer.com/sortir/agenda/yogart-seance-yoga-au-milieu-des-oeuvres-du-musee-sandelin-saint-omer-fr-4903361/",
+   "t": "YOG’ART | Séance yoga au milieu des oeuvres du musée Sandelin",
+   "d1": "2027-01-03",
+   "d2": "2027-02-07",
+   "c": "Saint-Omer",
+   "l": "Musée Sandelin - 14 rue Carnot"
   }
  ]
 }

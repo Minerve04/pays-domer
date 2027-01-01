@@ -1,10 +1,10 @@
-2026-12-25T11:39:21.537Z
-agenda : 14 liens, 14 événements datés
+2027-01-01T05:00:26.047Z
+agenda : 7 liens, 7 événements datés
+dvf : 2027 : HTTP 404
 dvf : 2026 : HTTP 404
-dvf : Thérouanne 2025 : 9 maisons, 0 appartements, jusqu'au 2025-12-23
-aa : vigilance indisponible : fetch failed
-aa : 181 points de courbe
-aa : 515 mm, 0 cm en sept jours, vigilance ?
-entreprises : 290 annonces lues, 5 créations, 0 ventes de fonds depuis le 2026-12-15
-radar : 0 conseils, 2 enquêtes (veille du 2026-12-24)
-revue : 4 liens retenus sur 7
+dvf : Blendecques 2025 : 71 maisons, 1 appartements, jusqu'au 2025-12-26
+aa : 183 points de courbe
+aa : 581 mm, 7 cm en sept jours, vigilance ?
+entreprises : 303 annonces lues, 5 créations, 0 ventes de fonds depuis le 2026-12-22
+radar : 2 conseils, 2 enquêtes (veille du 2026-12-31)
+revue : ÉCHEC, rubrique omise : HTTP 429
